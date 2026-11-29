@@ -78,6 +78,8 @@ L'utilisateur veut des jeux **variés et créatifs**. Pour en ajouter un :
 Jeux ajoutés :
 - `etoile` (22/11) : plaque dorée percée d'une étoile à 5 branches sur 4 colonnes ; molle, la pâte ressort
   en boudin étoilé (façon pâte à modeler) et tombe dans le trou. Caméra plus haute pour voir l'étoile.
+- `tamis` (29/11) : passoire, plaque percée de 19 petits trous ; molle, la pâte ressort en dizaines de
+  spaghettis légèrement évasés (objets séparés, longueur = volume passé) qui tombent dans le trou.
 
 ## Publication manuelle
 

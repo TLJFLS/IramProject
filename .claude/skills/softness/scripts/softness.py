@@ -22,11 +22,17 @@ R0, HC = 0.45, 2.6          # rayon, hauteur
 PLANE = 1.26                # dessus des scies (ou haut du tube)
 GAP = 0.2                   # rayon du passage entre les 4 scies (ou rayon intérieur du tube)
 HOLE = 0.56                 # rayon du trou du socle
-GAME = "scies"              # "scies", "tube", "grille", "engrenages" ou "etoile"
+GAME = "scies"              # "scies", "tube", "grille", "engrenages", "etoile" ou "tamis"
 STYLE = "rose"              # "rose" (socle hexagonal) ou "marbre" (marbre gris, bagues dorées, rayons de lumière)
 TUBE_IN, TUBE_TOP = 0.3, 1.9
 GEAR_R, GEAR_X, GEAR_Z = 0.7, 0.75, 1.55   # rayon des engrenages, écart au centre, hauteur de l'axe
 STAR_RO, STAR_RI, STAR_TOP = 0.54, 0.22, 1.85  # filière étoile : rayons des pointes / des creux, dessus de la plaque
+
+
+SIEVE_R, SIEVE_TH = 0.07, 0.22  # rayon des trous de la passoire, épaisseur de la plaque
+SIEVE_HOLES = [(0.0, 0.0)] + [(0.2 * math.cos(k * math.pi / 3), 0.2 * math.sin(k * math.pi / 3)) for k in range(6)] \
+    + [(0.36 * math.cos(k * math.pi / 6), 0.36 * math.sin(k * math.pi / 6)) for k in range(12)]
+STRANDS = []  # spaghettis (cylindre + bout arrondi) de la passoire
 
 
 def star_r(theta):
@@ -50,6 +56,8 @@ def set_game(game):
         GAP = 0.09
     elif game == "etoile":  # plaque percée d'une étoile : la pâte ressort en boudin étoilé
         PLANE, GAP = STAR_TOP, STAR_RO
+    elif game == "tamis":  # passoire : la pâte ressort en dizaines de spaghettis
+        PLANE, GAP = STAR_TOP, SIEVE_R
 NT, NC, NB = 48, 12, 26     # segments autour, anneaux par demi-sphère, anneaux du corps
 
 
@@ -228,13 +236,16 @@ def deform(st):
             q = q_of(VF[low] / max(f, 1e-9))
             z[low] = PLANE - Hl + q * Hl - st["drop"]
             rad[low] = Rl * shape(q) * (SF[low] if GAME == "etoile" else 1.0)
+            if GAME == "tamis":  # la partie passée est dans les spaghettis : on la cache dans la plaque
+                z[low] = PLANE - SIEVE_TH / 2
+                rad[low] = np.minimum(rad[low], R0)
         up = ~low
         if up.any():
             q = q_of((VF[up] - f) / max(1 - f, 1e-9))
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -441,6 +452,27 @@ def build_scene(color, res, samples):
             bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=GEAR_Z - GEAR_R * 0.6,
                                                 location=(side * GEAR_X, -0.5, (GEAR_Z - GEAR_R * 0.6) / 2))
             bpy.context.object.data.materials.append(chrome)
+    if GAME == "tamis":  # passoire : plaque percée de 19 petits trous
+        plate_mat = mat("plaque", (0.95, 0.95, 0.97), 0.15, 1.0)
+        th = SIEVE_TH
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.3, depth=th, location=(0, 0, STAR_TOP - th / 2))
+        plate = bpy.context.object
+        cutters = []
+        for hx, hy in SIEVE_HOLES:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=SIEVE_R, depth=2, location=(hx, hy, STAR_TOP))
+            cutters.append(bpy.context.object)
+        bpy.ops.object.select_all(action="DESELECT")
+        for c in cutters:
+            c.select_set(True)
+        bpy.context.view_layer.objects.active = cutters[0]
+        bpy.ops.object.join()
+        scut = bpy.context.object
+        mod = plate.modifiers.new("trous", "BOOLEAN")
+        mod.operation, mod.object = "DIFFERENCE", scut
+        bpy.context.view_layer.objects.active = plate
+        bpy.ops.object.modifier_apply(modifier="trous")
+        bpy.data.objects.remove(scut)
+        bpy.ops.object.shade_flat()
     if GAME == "etoile":  # plaque dorée épaisse percée d'une étoile, posée sur 4 colonnes
         plate_mat = mat("plaque", (0.95, 0.95, 0.97), 0.15, 1.0)
         th = 0.22
@@ -461,6 +493,7 @@ def build_scene(color, res, samples):
         bpy.context.view_layer.objects.active = plate
         bpy.ops.object.modifier_apply(modifier="etoile")
         bpy.data.objects.remove(scut)
+    if GAME in ("etoile", "tamis"):
         plate.data.materials.clear()
         plate.data.materials.append(plate_mat)
         bpy.ops.mesh.primitive_torus_add(major_radius=1.3, minor_radius=0.06, major_segments=128, location=(0, 0, STAR_TOP - th / 2))
@@ -494,7 +527,7 @@ def build_scene(color, res, samples):
     teeth = 12
     bm = bmesh.new()
     pts = []
-    if GAME in ("tube", "grille", "engrenages", "etoile"):
+    if GAME in ("tube", "grille", "engrenages", "etoile", "tamis"):
         teeth = 0
     step = 2 * math.pi / max(teeth, 1)
     for k in range(teeth):
@@ -511,7 +544,7 @@ def build_scene(color, res, samples):
     blade_mesh = bpy.data.meshes.new("scie")
     bm.to_mesh(blade_mesh)
     bm.free()
-    for k, (sx, sy) in enumerate([] if GAME in ("tube", "grille", "engrenages", "etoile") else [(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+    for k, (sx, sy) in enumerate([] if GAME in ("tube", "grille", "engrenages", "etoile", "tamis") else [(1, 1), (-1, 1), (-1, -1), (1, -1)]):
         o = bpy.data.objects.new(f"scie{k}", blade_mesh)
         sc.collection.objects.link(o)
         o.location = (sx * dpos, sy * dpos, PLANE - 0.04 - (0.045 if k % 2 else 0.0))
@@ -532,6 +565,18 @@ def build_scene(color, res, samples):
     m.node_tree.links.new(n.outputs["Fac"], bump.inputs["Height"])
     m.node_tree.links.new(bump.outputs["Normal"], m.node_tree.nodes["Principled BSDF"].inputs["Normal"])
     me.materials.append(m)
+    STRANDS.clear()
+    if GAME == "tamis":  # un spaghetti par trou : tube + bout arrondi, même matière que l'objet
+        for k, (hx, hy) in enumerate(SIEVE_HOLES):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=SIEVE_R * 0.93, depth=1, location=(hx, hy, 0))
+            cyl = bpy.context.object
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=16, ring_count=8, radius=SIEVE_R * 0.93, location=(hx, hy, 0))
+            tip = bpy.context.object
+            for o in (cyl, tip):
+                o.data.materials.append(m)
+                bpy.context.view_layer.objects.active = o
+                bpy.ops.object.shade_smooth()
+            STRANDS.append((cyl, tip, 0.85 + 0.3 * ((k * 0.618) % 1.0), hx, hy))
     for p in me.polygons:
         p.use_smooth = True
     # fond, lumières, caméra
@@ -548,11 +593,11 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME == "etoile" else (0, -8.2, 3.1))
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 1.75 if GAME in ("tube", "engrenages", "etoile") else 1.45))
+    target = Vector((0, 0, 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -580,7 +625,27 @@ def build_scene(color, res, samples):
 
 def render_frame(cap, blades, s, t, gt, path):
     import bpy
-    co = deform(state(s, t)).astype(np.float32).ravel()
+    from mathutils import Vector
+    st = state(s, t)
+    co = deform(st).astype(np.float32).ravel()
+    if STRANDS:  # longueur des spaghettis = volume passé / section des trous
+        f = 0.0 if (st["free"] or not st["hit"]) else st["f"]
+        tot = sum(k for _, _, k, _, _ in STRANDS)
+        top = PLANE - SIEVE_TH
+        for cyl, tip, k, hx, hy in STRANDS:
+            L = f * VOL * k / tot / (math.pi * (SIEVE_R * 0.93) ** 2)
+            vis = L > 0.01
+            cyl.hide_render = tip.hide_render = not vis
+            if vis:  # légèrement évasés vers l'extérieur et qui ondulent, comme des spaghettis
+                r = math.hypot(hx, hy)
+                phi = math.atan2(hy, hx) if r > 1e-6 else 0.0
+                tilt = 0.1 * r / 0.36 + 0.03 * math.sin(4.0 * t + 7 * hx + 5 * hy) * min(1.0, L)
+                d = Vector((math.sin(tilt) * math.cos(phi), math.sin(tilt) * math.sin(phi), -math.cos(tilt)))
+                p0 = Vector((hx, hy, top - st["drop"]))
+                cyl.scale.z = L
+                cyl.location = p0 + d * (L / 2)
+                cyl.rotation_euler = (-d).to_track_quat("Z", "Y").to_euler()
+                tip.location = p0 + d * L
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
     for k, b in enumerate(blades):
@@ -760,7 +825,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
@@ -775,11 +840,11 @@ def main():
     global STYLE
     STYLE = a.style or ("marbre" if a.game == "engrenages" else "rose")
     global NT
-    if a.game == "etoile":
+    if a.game in ("etoile", "tamis"):
         NT = 60  # multiple de 10 : les 5 pointes de l'étoile tombent sur des sommets
     if a.objet == "bille":
         init_object(0.6, 1.2)
-    elif a.game == "etoile":
+    elif a.game in ("etoile", "tamis"):
         init_object(R0, HC)
     set_game(a.game)
     if a.remux:
