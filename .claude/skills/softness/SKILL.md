@@ -80,6 +80,12 @@ Jeux ajoutés :
   en boudin étoilé (façon pâte à modeler) et tombe dans le trou. Caméra plus haute pour voir l'étoile.
 - `tamis` (29/11) : passoire, plaque percée de 19 petits trous ; molle, la pâte ressort en dizaines de
   spaghettis légèrement évasés (objets séparés, longueur = volume passé) qui tombent dans le trou.
+- `tuyaux` (05/12) : embouchure dorée au-dessus d'un tuyau de verre en zigzag (3 longueurs + demi-tours) ;
+  la pâte part en boudin (longueur = volume passé / section) qui va plus loin à chaque palier ; à 100 %
+  elle traverse tout le tuyau et tombe dans le trou du socle.
+- `spirale` (05/12) : même principe dans un tire-bouchon de verre de 2 tours autour d'un mât doré.
+  Le chemin est construit dans `build_path()` (transport parallèle) ; le boudin est un seul maillage
+  (bouts arrondis) recalculé à chaque image. `daily.py` sort en priorité les jeux les moins vus.
 
 ## Publication manuelle
 

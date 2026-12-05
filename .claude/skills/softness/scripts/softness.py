@@ -22,7 +22,7 @@ R0, HC = 0.45, 2.6          # rayon, hauteur
 PLANE = 1.26                # dessus des scies (ou haut du tube)
 GAP = 0.2                   # rayon du passage entre les 4 scies (ou rayon intérieur du tube)
 HOLE = 0.56                 # rayon du trou du socle
-GAME = "scies"              # "scies", "tube", "grille", "engrenages", "etoile" ou "tamis"
+GAME = "scies"              # "scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux" ou "spirale"
 STYLE = "rose"              # "rose" (socle hexagonal) ou "marbre" (marbre gris, bagues dorées, rayons de lumière)
 TUBE_IN, TUBE_TOP = 0.3, 1.9
 GEAR_R, GEAR_X, GEAR_Z = 0.7, 0.75, 1.55   # rayon des engrenages, écart au centre, hauteur de l'axe
@@ -33,6 +33,78 @@ SIEVE_R, SIEVE_TH = 0.07, 0.22  # rayon des trous de la passoire, épaisseur de 
 SIEVE_HOLES = [(0.0, 0.0)] + [(0.2 * math.cos(k * math.pi / 3), 0.2 * math.sin(k * math.pi / 3)) for k in range(6)] \
     + [(0.36 * math.cos(k * math.pi / 6), 0.36 * math.sin(k * math.pi / 6)) for k in range(12)]
 STRANDS = []  # spaghettis (cylindre + bout arrondi) de la passoire
+PIPE_R = 0.26                   # rayon intérieur des tuyaux de verre (tuyaux / spirale)
+PIPE_TOP = {"tuyaux": 3.15, "spirale": 3.3}
+PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
+WORM = []                        # boudin de pâte qui voyage dans le tuyau
+
+
+def _arc(c, r, a0, a1, n=40):
+    """Arc de cercle dans le plan xz (centre c=(x,z), angles en radians)."""
+    return [(c[0] + r * math.cos(a), 0.0, c[1] + r * math.sin(a)) for a in np.linspace(a0, a1, n)]
+
+
+def build_path(game):
+    """Chemin 3D du tuyau, échantillonné finement, avec repère qui ne vrille pas (transport parallèle)."""
+    top = PIPE_TOP[game]
+    pts = [(0.0, 0.0, top + 1.0), (0.0, 0.0, top)]   # prolongé au-dessus de l'embouchure (cachée dans la pâte)
+    if game == "tuyaux":  # zigzag : 3 longueurs horizontales reliées par des demi-tours
+        B, X = 0.45, 0.9
+        z1 = top - 0.15 - B
+        pts += [(0.0, 0.0, top - 0.15)]
+        pts += _arc((B, top - 0.15), B, math.pi, 1.5 * math.pi)
+        pts += [(X, 0.0, z1)]
+        pts += _arc((X, z1 - B), B, 0.5 * math.pi, -0.5 * math.pi)
+        z2 = z1 - 2 * B
+        pts += [(-X, 0.0, z2)]
+        pts += _arc((-X, z2 - B), B, 0.5 * math.pi, 1.5 * math.pi)
+        z3 = z2 - 2 * B
+        pts += [(-B, 0.0, z3)]
+        pts += _arc((-B, z3 - B), B, 0.5 * math.pi, 0.0)
+        pts += [(0.0, 0.0, -3.0)]
+    else:  # spirale : tire-bouchon de 2 tours autour d'un mât doré (axe derrière l'embouchure)
+        Rh, P, turns, u0 = 0.72, 1.1, 2, 0.5
+        w = 2 * math.pi / P                       # vitesse angulaire pour une descente de 1 par unité de u
+        U = 2 * math.pi * turns / w + u0          # départ et arrivée en douceur (vertical -> hélice -> vertical)
+        th = 0.0
+        for u in np.arange(0.004, U, 0.004):
+            g = min(1.0, u / u0, (U - u) / u0)
+            th += w * g * g * (3 - 2 * g) * 0.004
+            pts.append((Rh * math.sin(th), Rh - Rh * math.cos(th), top - u))
+        pts += [(0.0, 0.0, -3.0)]
+    P0 = np.array(pts, dtype=float)
+    seg = np.linalg.norm(np.diff(P0, axis=0), axis=1)
+    keep = np.concatenate([[True], seg > 1e-6])
+    P0 = P0[keep]
+    seg = np.linalg.norm(np.diff(P0, axis=0), axis=1)
+    sa = np.concatenate([[0.0], np.cumsum(seg)])
+    S = np.arange(0.0, sa[-1], 0.01)
+    Pf = np.stack([np.interp(S, sa, P0[:, i]) for i in range(3)], axis=1)
+    for _ in range(6):  # lissage léger des raccords
+        Pf[1:-1] = 0.25 * Pf[:-2] + 0.5 * Pf[1:-1] + 0.25 * Pf[2:]
+    seg = np.linalg.norm(np.diff(Pf, axis=0), axis=1)
+    S = np.concatenate([[0.0], np.cumsum(seg)])
+    T = np.gradient(Pf, axis=0)
+    T /= np.linalg.norm(T, axis=1, keepdims=True)
+    N = np.zeros_like(T)
+    n = np.array([0.0, 1.0, 0.0])
+    for i in range(len(T)):
+        n = n - np.dot(n, T[i]) * T[i]
+        if np.linalg.norm(n) < 1e-6:
+            n = np.cross(T[i], [1.0, 0.0, 0.0])
+        n /= np.linalg.norm(n)
+        N[i] = n
+    s_mouth = S[np.argmax(Pf[:, 2] <= top)]
+    PATH.update(P=Pf, S=S - s_mouth, T=T, N=N, Bn=np.cross(T, N))
+    PATH["end"] = S[np.nonzero(Pf[:, 2] >= 0.0)[0][-1]] - s_mouth  # sortie dans le socle
+
+
+def path_frame(s):
+    S = PATH["S"]
+    i = np.clip(np.searchsorted(S, s), 1, len(S) - 1)
+    w = np.clip((s - S[i - 1]) / np.maximum(S[i] - S[i - 1], 1e-9), 0, 1)[:, None]
+    lerp = lambda A: A[i - 1] * (1 - w) + A[i] * w
+    return lerp(PATH["P"]), lerp(PATH["N"]), lerp(PATH["Bn"])
 
 
 def star_r(theta):
@@ -58,6 +130,9 @@ def set_game(game):
         PLANE, GAP = STAR_TOP, STAR_RO
     elif game == "tamis":  # passoire : la pâte ressort en dizaines de spaghettis
         PLANE, GAP = STAR_TOP, SIEVE_R
+    elif game in ("tuyaux", "spirale"):  # la pâte part en boudin dans un long tuyau de verre courbé
+        PLANE, GAP = PIPE_TOP[game], PIPE_R
+        build_path(game)
 NT, NC, NB = 48, 12, 26     # segments autour, anneaux par demi-sphère, anneaux du corps
 
 
@@ -151,7 +226,7 @@ def state(s, t):
     st["a"] = a_eq * ease(tau / 0.08) + amp * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME == "tube" else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale") else 0.25
     if s < hard:
         h1 = (hard - s) * 1.9
         e = 0.42
@@ -173,6 +248,27 @@ def state(s, t):
             st["jy"] = 0.010 * math.sin(61 * tau + 2)
         return st
     st["free"] = False
+    if GAME in ("tuyaux", "spirale"):
+        pts = [(0.1, 0.0), (0.2, 0.08), (0.5, 0.35), (0.75, 0.7), (0.95, 0.9)]
+        fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
+        x = max(0.0, tau - 0.1)
+        if fmax < 1.0:
+            rate = 0.25 + 0.9 * s
+            st["f"] = fmax * (1 - math.exp(-rate * x / max(fmax, 1e-3)))
+            st["jx"] = 0.004 * math.sin(41 * tau)
+        else:
+            rate = 1.3
+            st["f"] = min(1.0, x * rate)
+            done = 1.0 / rate + 0.1
+            slide = 0.0
+            if tau > done:
+                tp = tau - done
+                st["slide"] = (rate, tp)
+                slide = VOL / (math.pi * PIPE_R ** 2) * rate * tp + 2.5 * tp * tp
+            head = -PIPE_R + st["f"] * VOL / (math.pi * PIPE_R ** 2) + slide
+            st["drop"] = max(0.0, head - PATH["end"])  # la pâte tombe dans le trou du socle (pour le « gloup »)
+        st["bl"] = 1.0
+        return st
     if GAME == "tube":
         pts = [(0.1, 0.0), (0.2, 0.04), (0.5, 0.15), (0.75, 0.32), (0.95, 0.6)]
         fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
@@ -224,7 +320,7 @@ def deform(st):
         if Vu > 1e-6:
             Ru = min(Ru, 1.25 * (3 * Vu / (4 * math.pi)) ** (1 / 3))
         Hu = Vu / (math.pi * Ru ** 2 * KC) if Vu > 1e-9 else 0.0
-        Rl = GAP if GAME in ("tube", "etoile") else min(R0 * st["bl"], HOLE * 0.9)
+        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale") else min(R0 * st["bl"], HOLE * 0.9)
         if Vl > 1e-9:
             Rl = min(Rl, 1.1 * (3 * Vl / (4 * math.pi)) ** (1 / 3))
         af = AF if GAME == "etoile" else 1.0
@@ -239,13 +335,16 @@ def deform(st):
             if GAME == "tamis":  # la partie passée est dans les spaghettis : on la cache dans la plaque
                 z[low] = PLANE - SIEVE_TH / 2
                 rad[low] = np.minimum(rad[low], R0)
+            if GAME in ("tuyaux", "spirale"):  # la partie passée est dans le boudin : cachée dans l'embouchure
+                z[low] = PLANE - 0.05
+                rad[low] = np.minimum(rad[low], GAP * 0.9)
         up = ~low
         if up.any():
             q = q_of((VF[up] - f) / max(1 - f, 1e-9))
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -521,13 +620,69 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    if GAME in ("tuyaux", "spirale"):  # long tuyau de verre courbé, embouchure dorée, supports dorés
+        glass = bpy.data.materials.new("verre")
+        glass.use_nodes = True
+        gb = glass.node_tree.nodes["Principled BSDF"]
+        gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
+        gb.inputs["Roughness"].default_value = 0.02
+        gb.inputs["Alpha"].default_value = 0.2
+        gb.inputs["Coat Weight"].default_value = 1.0
+        S_, P_ = PATH["S"], PATH["P"]
+        sel = (S_ >= -0.02) & (S_ <= PATH["end"] + 0.02)
+        pp = P_[sel][::4]
+        cu = bpy.data.curves.new("tuyau", "CURVE")
+        cu.dimensions = "3D"
+        cu.bevel_depth = PIPE_R + 0.04
+        cu.bevel_resolution = 6
+        cu.use_fill_caps = False
+        sp = cu.splines.new("POLY")
+        sp.points.add(len(pp) - 1)
+        for i, q in enumerate(pp):
+            sp.points[i].co = (q[0], q[1], q[2], 1)
+        tubo = bpy.data.objects.new("tuyau", cu)
+        sc.collection.objects.link(tubo)
+        cu.materials.append(glass)
+        tubo.data.splines[0].use_smooth = True
+        # embouchure : disque doré percé sur lequel l'objet se pose
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.62, depth=0.12, location=(0, 0, PLANE - 0.06))
+        collar = bpy.context.object
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=PIPE_R, depth=1, location=(0, 0, PLANE))
+        hc = bpy.context.object
+        cm = collar.modifiers.new("trou", "BOOLEAN")
+        cm.operation, cm.object = "DIFFERENCE", hc
+        bpy.context.view_layer.objects.active = collar
+        bpy.ops.object.modifier_apply(modifier="trou")
+        bpy.data.objects.remove(hc)
+        collar.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        # bagues dorées le long du tuyau
+        for sr in np.arange(0.9, PATH["end"] - 0.3, 1.25 if GAME == "tuyaux" else 2.2):
+            q, nn, bb = path_frame(np.array([sr]))
+            tng = np.cross(nn[0], bb[0])
+            bpy.ops.mesh.primitive_torus_add(major_radius=PIPE_R + 0.05, minor_radius=0.035, location=tuple(q[0]))
+            o = bpy.context.object
+            o.rotation_euler = Vector(tuple(tng)).to_track_quat("Z", "Y").to_euler()
+            o.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+        if GAME == "tuyaux":  # mât derrière l'embouchure
+            mast = [(0.0, 0.62, PLANE)]
+        else:  # mât central de la spirale, boule dorée au sommet
+            mast = [(0.0, PIPE_R * 0 + 0.72, PLANE + 0.35)]
+        for mx, my, mz in mast:
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.07, depth=mz, location=(mx, my, mz / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.13, location=(mx, my, mz))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
     # 4 scies
     Rb = 0.95
     dpos = (Rb + GAP) / math.sqrt(2)
     teeth = 12
     bm = bmesh.new()
     pts = []
-    if GAME in ("tube", "grille", "engrenages", "etoile", "tamis"):
+    if GAME != "scies":
         teeth = 0
     step = 2 * math.pi / max(teeth, 1)
     for k in range(teeth):
@@ -544,7 +699,7 @@ def build_scene(color, res, samples):
     blade_mesh = bpy.data.meshes.new("scie")
     bm.to_mesh(blade_mesh)
     bm.free()
-    for k, (sx, sy) in enumerate([] if GAME in ("tube", "grille", "engrenages", "etoile", "tamis") else [(1, 1), (-1, 1), (-1, -1), (1, -1)]):
+    for k, (sx, sy) in enumerate([] if GAME != "scies" else [(1, 1), (-1, 1), (-1, -1), (1, -1)]):
         o = bpy.data.objects.new(f"scie{k}", blade_mesh)
         sc.collection.objects.link(o)
         o.location = (sx * dpos, sy * dpos, PLANE - 0.04 - (0.045 if k % 2 else 0.0))
@@ -577,6 +732,28 @@ def build_scene(color, res, samples):
                 bpy.context.view_layer.objects.active = o
                 bpy.ops.object.shade_smooth()
             STRANDS.append((cyl, tip, 0.85 + 0.3 * ((k * 0.618) % 1.0), hx, hy))
+    WORM.clear()
+    if GAME in ("tuyaux", "spirale"):  # boudin : anneaux (bout arrondi, corps, bout arrondi) + 2 pôles
+        nw, kc, mb = 24, 8, 220
+        nr = 2 * kc + mb
+        wv = [(0, 0, 0)] * (nr * nw + 2)
+        wf = []
+        ix = lambda r, k: 1 + r * nw + (k % nw)
+        for k in range(nw):
+            wf.append((0, ix(0, k + 1), ix(0, k)))
+            wf.append((ix(nr - 1, k), ix(nr - 1, k + 1), nr * nw + 1))
+        for r in range(nr - 1):
+            for k in range(nw):
+                wf.append((ix(r, k), ix(r, k + 1), ix(r + 1, k + 1), ix(r + 1, k)))
+        wme = bpy.data.meshes.new("boudin")
+        wme.from_pydata(wv, [], wf)
+        wme.update()
+        for pl in wme.polygons:
+            pl.use_smooth = True
+        wme.materials.append(m)
+        wo = bpy.data.objects.new("boudin", wme)
+        sc.collection.objects.link(wo)
+        WORM.append((wo, nw, kc, mb))
     for p in me.polygons:
         p.use_smooth = True
     # fond, lumières, caméra
@@ -593,11 +770,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.2, 3.1))
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else
+                              (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale") else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -606,8 +784,8 @@ def build_scene(color, res, samples):
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6 if GAME == "tube" else 0
-    if GAME == "tube":
+    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale") else 0
+    if GAME in ("tube", "tuyaux", "spirale"):
         sc.cycles.max_bounces = 8
     sc.cycles.adaptive_threshold = 0.05
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -646,6 +824,32 @@ def render_frame(cap, blades, s, t, gt, path):
                 cyl.location = p0 + d * (L / 2)
                 cyl.rotation_euler = (-d).to_track_quat("Z", "Y").to_euler()
                 tip.location = p0 + d * L
+    if WORM:  # boudin dans le tuyau : longueur = volume passé / section du tuyau
+        wo, nw, kc, mb = WORM[0]
+        f = 0.0 if (st["free"] or not st["hit"]) else st["f"]
+        Lfull = VOL / (math.pi * PIPE_R ** 2)
+        r = PIPE_R * 0.96
+        Lw = f * Lfull
+        s_tail = -r
+        if "slide" in st:  # entièrement passée : le boudin file dans le tuyau en accélérant
+            rate, tp = st["slide"]
+            s_tail += Lfull * rate * tp + 2.5 * tp * tp
+        cap.hide_render = bool(f >= 0.999)
+        wo.hide_render = bool(Lw < 0.02 or s_tail > PATH["end"] + 0.5)
+        if not wo.hide_render:
+            re = min(r, Lw / 2)
+            ph = np.linspace(0, math.pi / 2, kc + 1)[1:]
+            ws = [re * (1 - np.cos(ph)), np.linspace(re, Lw - re, mb + 2)[1:-1], (Lw - re * (1 - np.cos(ph)))[::-1]]
+            rs = [re * np.sin(ph), np.full(mb, re), (re * np.sin(ph))[::-1]]
+            w = np.concatenate([[0.0]] + ws + [[Lw]])
+            rr = np.concatenate([[0.0]] + rs + [[0.0]])
+            q, nn, bb = path_frame(s_tail + w)
+            al = np.linspace(0, 2 * math.pi, nw, endpoint=False)
+            ring = q[1:-1, None, :] + rr[1:-1, None, None] * (np.cos(al)[None, :, None] * nn[1:-1, None, :]
+                                                              + np.sin(al)[None, :, None] * bb[1:-1, None, :])
+            V = np.concatenate([q[:1], ring.reshape(-1, 3), q[-1:]])
+            wo.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
+            wo.data.update()
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
     for k, b in enumerate(blades):
@@ -825,7 +1029,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
