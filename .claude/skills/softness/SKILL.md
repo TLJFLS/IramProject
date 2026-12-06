@@ -87,6 +87,10 @@ Jeux ajoutés :
   Le chemin est construit dans `build_path()` (transport parallèle) ; le boudin est un seul maillage
   (bouts arrondis) recalculé à chaque image. `daily.py` sort en priorité les jeux les moins vus.
 
+- `escalier` (06/12) : escalier de marbre blanc flottant (nez et tiges dorés) sous l'embouchure ; la pâte
+  sort en boudin, descend la 1re volée, tombe du palier en faisant demi-tour, descend la 2e volée et, à 100 %,
+  plonge dans le trou du socle. Chemin plus court que le boudin : `PATH["stop"]` limite les paliers < 100 %.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :

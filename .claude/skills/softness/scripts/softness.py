@@ -34,7 +34,9 @@ SIEVE_HOLES = [(0.0, 0.0)] + [(0.2 * math.cos(k * math.pi / 3), 0.2 * math.sin(k
     + [(0.36 * math.cos(k * math.pi / 6), 0.36 * math.sin(k * math.pi / 6)) for k in range(12)]
 STRANDS = []  # spaghettis (cylindre + bout arrondi) de la passoire
 PIPE_R = 0.26                   # rayon intérieur des tuyaux de verre (tuyaux / spirale)
-PIPE_TOP = {"tuyaux": 3.15, "spirale": 3.3}
+PIPE_TOP = {"tuyaux": 3.15, "spirale": 3.3, "escalier": 3.3}
+ESC_A = [(-0.45, 0.35, 2.55), (0.35, 0.68, 2.35), (0.68, 1.0, 2.15)]   # marches (x début, x fin, z dessus)
+ESC_B = [(0.5, 1.0, 1.4), (0.26, 0.5, 1.2)]                           # 2e volée, descend vers la gauche
 PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
 WORM = []                        # boudin de pâte qui voyage dans le tuyau
 
@@ -62,6 +64,25 @@ def build_path(game):
         pts += [(-B, 0.0, z3)]
         pts += _arc((-B, z3 - B), B, 0.5 * math.pi, 0.0)
         pts += [(0.0, 0.0, -3.0)]
+    elif game == "escalier":  # escaliers de marbre flottants : 1re volée vers la droite, chute, 2e volée vers la gauche
+        r, B = PIPE_R, 0.3
+        zA = [z for _, _, z in ESC_A]
+        pts += [(0.0, 0.0, zA[0] + r + B)]
+        pts += _arc((B, zA[0] + r + B), B, math.pi, 1.5 * math.pi, 20)
+        for k in range(len(ESC_A) - 1):  # marche : on suit le dessus puis on glisse par-dessus le nez
+            xe = ESC_A[k][1]
+            pts += [(xe - 0.05, 0.0, zA[k] + r), (xe + 0.45, 0.0, zA[k + 1] + r)]
+        E, zE = ESC_A[-1][1], zA[-1]
+        Bu = 0.4
+        zB = [z for _, _, z in ESC_B]
+        pts += _arc((E, zE), r, 0.5 * math.pi, 0.0, 20)           # bascule par-dessus le bout du palier
+        pts += _arc((E + r - Bu, zB[0] + r + Bu), Bu, 0.0, -0.5 * math.pi, 30)  # chute et demi-tour
+        for k in range(len(ESC_B) - 1):
+            xe = ESC_B[k][0]
+            pts += [(xe + 0.05, 0.0, zB[k] + r), (xe - 0.45, 0.0, zB[k + 1] + r)]
+        xl = ESC_B[-1][0]
+        pts += _arc((xl, zB[-1]), r, 0.5 * math.pi, math.pi, 20)    # dernier nez puis chute dans le trou
+        pts += [(0.0, 0.0, -3.0)]
     else:  # spirale : tire-bouchon de 2 tours autour d'un mât doré (axe derrière l'embouchure)
         Rh, P, turns, u0 = 0.72, 1.1, 2, 0.5
         w = 2 * math.pi / P                       # vitesse angulaire pour une descente de 1 par unité de u
@@ -80,7 +101,7 @@ def build_path(game):
     sa = np.concatenate([[0.0], np.cumsum(seg)])
     S = np.arange(0.0, sa[-1], 0.01)
     Pf = np.stack([np.interp(S, sa, P0[:, i]) for i in range(3)], axis=1)
-    for _ in range(6):  # lissage léger des raccords
+    for _ in range(40 if game == "escalier" else 6):  # lissage des raccords
         Pf[1:-1] = 0.25 * Pf[:-2] + 0.5 * Pf[1:-1] + 0.25 * Pf[2:]
     seg = np.linalg.norm(np.diff(Pf, axis=0), axis=1)
     S = np.concatenate([[0.0], np.cumsum(seg)])
@@ -97,6 +118,10 @@ def build_path(game):
     s_mouth = S[np.argmax(Pf[:, 2] <= top)]
     PATH.update(P=Pf, S=S - s_mouth, T=T, N=N, Bn=np.cross(T, N))
     PATH["end"] = S[np.nonzero(Pf[:, 2] >= 0.0)[0][-1]] - s_mouth  # sortie dans le socle
+    PATH["stop"] = 1e9
+    if game == "escalier":  # aux paliers < 100 %, le bout du boudin s'arrête avant la dernière chute
+        PATH["stop"] = S[np.argmax((Pf[:, 2] < ESC_B[-1][2] + 0.1) & (Pf[:, 0] < 0.2))] - s_mouth - 0.35
+
 
 
 def path_frame(s):
@@ -130,7 +155,7 @@ def set_game(game):
         PLANE, GAP = STAR_TOP, STAR_RO
     elif game == "tamis":  # passoire : la pâte ressort en dizaines de spaghettis
         PLANE, GAP = STAR_TOP, SIEVE_R
-    elif game in ("tuyaux", "spirale"):  # la pâte part en boudin dans un long tuyau de verre courbé
+    elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
         PLANE, GAP = PIPE_TOP[game], PIPE_R
         build_path(game)
 NT, NC, NB = 48, 12, 26     # segments autour, anneaux par demi-sphère, anneaux du corps
@@ -226,7 +251,7 @@ def state(s, t):
     st["a"] = a_eq * ease(tau / 0.08) + amp * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier") else 0.25
     if s < hard:
         h1 = (hard - s) * 1.9
         e = 0.42
@@ -248,9 +273,12 @@ def state(s, t):
             st["jy"] = 0.010 * math.sin(61 * tau + 2)
         return st
     st["free"] = False
-    if GAME in ("tuyaux", "spirale"):
+    if GAME in ("tuyaux", "spirale", "escalier"):
         pts = [(0.1, 0.0), (0.2, 0.08), (0.5, 0.35), (0.75, 0.7), (0.95, 0.9)]
         fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
+        Lf = VOL / (math.pi * PIPE_R ** 2)
+        if fmax < 1.0:  # chemin plus court que le boudin (escalier) : on garde la progression visible
+            fmax *= min(1.0, (PATH["stop"] + PIPE_R) / (0.9 * Lf))
         x = max(0.0, tau - 0.1)
         if fmax < 1.0:
             rate = 0.25 + 0.9 * s
@@ -320,7 +348,7 @@ def deform(st):
         if Vu > 1e-6:
             Ru = min(Ru, 1.25 * (3 * Vu / (4 * math.pi)) ** (1 / 3))
         Hu = Vu / (math.pi * Ru ** 2 * KC) if Vu > 1e-9 else 0.0
-        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale") else min(R0 * st["bl"], HOLE * 0.9)
+        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale", "escalier") else min(R0 * st["bl"], HOLE * 0.9)
         if Vl > 1e-9:
             Rl = min(Rl, 1.1 * (3 * Vl / (4 * math.pi)) ** (1 / 3))
         af = AF if GAME == "etoile" else 1.0
@@ -335,7 +363,7 @@ def deform(st):
             if GAME == "tamis":  # la partie passée est dans les spaghettis : on la cache dans la plaque
                 z[low] = PLANE - SIEVE_TH / 2
                 rad[low] = np.minimum(rad[low], R0)
-            if GAME in ("tuyaux", "spirale"):  # la partie passée est dans le boudin : cachée dans l'embouchure
+            if GAME in ("tuyaux", "spirale", "escalier"):  # la partie passée est dans le boudin : cachée dans l'embouchure
                 z[low] = PLANE - 0.05
                 rad[low] = np.minimum(rad[low], GAP * 0.9)
         up = ~low
@@ -344,7 +372,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale", "escalier"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -620,30 +648,47 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
-    if GAME in ("tuyaux", "spirale"):  # long tuyau de verre courbé, embouchure dorée, supports dorés
-        glass = bpy.data.materials.new("verre")
-        glass.use_nodes = True
-        gb = glass.node_tree.nodes["Principled BSDF"]
-        gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
-        gb.inputs["Roughness"].default_value = 0.02
-        gb.inputs["Alpha"].default_value = 0.2
-        gb.inputs["Coat Weight"].default_value = 1.0
-        S_, P_ = PATH["S"], PATH["P"]
-        sel = (S_ >= -0.02) & (S_ <= PATH["end"] + 0.02)
-        pp = P_[sel][::4]
-        cu = bpy.data.curves.new("tuyau", "CURVE")
-        cu.dimensions = "3D"
-        cu.bevel_depth = PIPE_R + 0.04
-        cu.bevel_resolution = 6
-        cu.use_fill_caps = False
-        sp = cu.splines.new("POLY")
-        sp.points.add(len(pp) - 1)
-        for i, q in enumerate(pp):
-            sp.points[i].co = (q[0], q[1], q[2], 1)
-        tubo = bpy.data.objects.new("tuyau", cu)
-        sc.collection.objects.link(tubo)
-        cu.materials.append(glass)
-        tubo.data.splines[0].use_smooth = True
+    if GAME in ("tuyaux", "spirale", "escalier"):  # long tuyau de verre courbé, embouchure dorée, supports dorés
+        if GAME == "escalier":  # dalles de marbre blanc flottantes, nez dorés, tiges dorées
+            wm = mat("marbre blanc", (0.93, 0.91, 0.88), 0.22)
+            for (x0, x1, z) in ESC_A + ESC_B:
+                bpy.ops.mesh.primitive_cube_add(size=1, location=((x0 + x1) / 2, 0, z - 0.08), scale=(x1 - x0, 1.1, 0.16))
+                o = bpy.context.object
+                bv = o.modifiers.new("biseau", "BEVEL")
+                bv.width, bv.segments = 0.02, 3
+                o.data.materials.append(wm)
+                bpy.ops.object.shade_smooth()
+                xn = x1 if (x0, x1, z) in ESC_A else x0
+                bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.05, depth=1.14, location=(xn, 0, z - 0.03),
+                                                    rotation=(math.pi / 2, 0, 0))
+                bpy.context.object.data.materials.append(gold)
+                bpy.ops.object.shade_smooth()
+                bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.03, depth=z - 0.16, location=((x0 + x1) / 2, 0.6, (z - 0.16) / 2))
+                bpy.context.object.data.materials.append(gold)
+        else:
+            glass = bpy.data.materials.new("verre")
+            glass.use_nodes = True
+            gb = glass.node_tree.nodes["Principled BSDF"]
+            gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
+            gb.inputs["Roughness"].default_value = 0.02
+            gb.inputs["Alpha"].default_value = 0.2
+            gb.inputs["Coat Weight"].default_value = 1.0
+            S_, P_ = PATH["S"], PATH["P"]
+            sel = (S_ >= -0.02) & (S_ <= PATH["end"] + 0.02)
+            pp = P_[sel][::4]
+            cu = bpy.data.curves.new("tuyau", "CURVE")
+            cu.dimensions = "3D"
+            cu.bevel_depth = PIPE_R + 0.04
+            cu.bevel_resolution = 6
+            cu.use_fill_caps = False
+            sp = cu.splines.new("POLY")
+            sp.points.add(len(pp) - 1)
+            for i, q in enumerate(pp):
+                sp.points[i].co = (q[0], q[1], q[2], 1)
+            tubo = bpy.data.objects.new("tuyau", cu)
+            sc.collection.objects.link(tubo)
+            cu.materials.append(glass)
+            tubo.data.splines[0].use_smooth = True
         # embouchure : disque doré percé sur lequel l'objet se pose
         bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.62, depth=0.12, location=(0, 0, PLANE - 0.06))
         collar = bpy.context.object
@@ -654,10 +699,11 @@ def build_scene(color, res, samples):
         bpy.context.view_layer.objects.active = collar
         bpy.ops.object.modifier_apply(modifier="trou")
         bpy.data.objects.remove(hc)
+        collar.data.materials.clear()
         collar.data.materials.append(gold)
         bpy.ops.object.shade_smooth()
         # bagues dorées le long du tuyau
-        for sr in np.arange(0.9, PATH["end"] - 0.3, 1.25 if GAME == "tuyaux" else 2.2):
+        for sr in (np.arange(0.9, PATH["end"] - 0.3, 1.25 if GAME == "tuyaux" else 2.2) if GAME != "escalier" else []):
             q, nn, bb = path_frame(np.array([sr]))
             tng = np.cross(nn[0], bb[0])
             bpy.ops.mesh.primitive_torus_add(major_radius=PIPE_R + 0.05, minor_radius=0.035, location=tuple(q[0]))
@@ -667,6 +713,8 @@ def build_scene(color, res, samples):
             bpy.ops.object.shade_smooth()
         if GAME == "tuyaux":  # mât derrière l'embouchure
             mast = [(0.0, 0.62, PLANE)]
+        elif GAME == "escalier":  # mât à gauche, hors de l'axe du trou
+            mast = [(-0.56, 0.25, PLANE - 0.06)]
         else:  # mât central de la spirale, boule dorée au sommet
             mast = [(0.0, PIPE_R * 0 + 0.72, PLANE + 0.35)]
         for mx, my, mz in mast:
@@ -733,7 +781,7 @@ def build_scene(color, res, samples):
                 bpy.ops.object.shade_smooth()
             STRANDS.append((cyl, tip, 0.85 + 0.3 * ((k * 0.618) % 1.0), hx, hy))
     WORM.clear()
-    if GAME in ("tuyaux", "spirale"):  # boudin : anneaux (bout arrondi, corps, bout arrondi) + 2 pôles
+    if GAME in ("tuyaux", "spirale", "escalier"):  # boudin : anneaux (bout arrondi, corps, bout arrondi) + 2 pôles
         nw, kc, mb = 24, 8, 220
         nr = 2 * kc + mb
         wv = [(0, 0, 0)] * (nr * nw + 2)
@@ -771,11 +819,11 @@ def build_scene(color, res, samples):
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
     bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else
-                              (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale") else (0, -8.2, 3.1))
+                              (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale") else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -784,8 +832,8 @@ def build_scene(color, res, samples):
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale") else 0
-    if GAME in ("tube", "tuyaux", "spirale"):
+    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier") else 0
+    if GAME in ("tube", "tuyaux", "spirale", "escalier"):
         sc.cycles.max_bounces = 8
     sc.cycles.adaptive_threshold = 0.05
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -1029,7 +1077,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
