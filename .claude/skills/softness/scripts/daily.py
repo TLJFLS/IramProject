@@ -50,7 +50,9 @@ def pick(day, log):
     rnd.shuffle(combos)
     # les jeux les moins vus ces 10 derniers jours passent en premier (les nouveaux jeux sortent vite)
     seen = {g: sum(1 for e in log[-30:] if e["game"] == g) for g in GAMES}
-    combos.sort(key=lambda c: seen[c[0]])
+    # jamais les mêmes jeux que la veille (sinon les 3 plus récents tournent en boucle)
+    last = {e["game"] for e in log[-3:]}
+    combos.sort(key=lambda c: (c[0] in last, seen[c[0]]))
     chosen = []
     for c in combos:  # 3 jeux différents et 3 couleurs différentes dans la journée
         if all(c[0] != x[0] and c[1] != x[1] for x in chosen):
