@@ -37,6 +37,8 @@ PIPE_R = 0.26                   # rayon intérieur des tuyaux de verre (tuyaux /
 PIPE_TOP = {"tuyaux": 3.15, "spirale": 3.3, "escalier": 3.3}
 ESC_A = [(-0.45, 0.35, 2.55), (0.35, 0.68, 2.35), (0.68, 1.0, 2.15)]   # marches (x début, x fin, z dessus)
 ESC_B = [(0.5, 1.0, 1.4), (0.26, 0.5, 1.2)]                           # 2e volée, descend vers la gauche
+PRESS_TOP, PRESS_HOLE = 2.0, 0.4   # presse : dessus de la plaque, rayon du trou
+PRESS = []                          # tête de presse + tige (déplacées à chaque image)
 PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
 WORM = []                        # boudin de pâte qui voyage dans le tuyau
 
@@ -155,6 +157,8 @@ def set_game(game):
         PLANE, GAP = STAR_TOP, STAR_RO
     elif game == "tamis":  # passoire : la pâte ressort en dizaines de spaghettis
         PLANE, GAP = STAR_TOP, SIEVE_R
+    elif game == "presse":  # presse hydraulique : la tête descend et pousse l'objet à travers la plaque
+        PLANE, GAP = PRESS_TOP, PRESS_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
         PLANE, GAP = PIPE_TOP[game], PIPE_R
         build_path(game)
@@ -231,6 +235,25 @@ def ease(x):
     return x * x * (3 - 2 * x)
 
 
+PRESS_V, PRESS_WAIT, PRESS_GAP = 2.5, 0.2, 1.2
+
+
+def press_aeq(s):
+    return 0.03 + 0.08 * s  # sous la presse l'objet garde sa forme jusqu'au contact
+
+
+def press_tc(s):
+    """Temps (après l'impact) où la tête de presse touche le haut de l'objet (légèrement tassé)."""
+    return PRESS_WAIT + (PRESS_GAP + HC * (1 - 1 / (1 + press_aeq(s)) ** 2)) / PRESS_V
+
+
+def press_z(t, top):
+    """Bas de la tête de presse : descend à vitesse constante et s'arrête sur la pâte (ou sur la plaque)."""
+    t_hit = math.sqrt(2 * 1.25 / 9.8)
+    anim = PLANE + HC + PRESS_GAP - PRESS_V * max(0.0, t - t_hit - PRESS_WAIT)
+    return max(anim, top if top > PLANE else PLANE)
+
+
 def state(s, t):
     """Paramètres de forme pour la softness s (0..1) au temps t de l'essai."""
     g = 9.8
@@ -249,9 +272,11 @@ def state(s, t):
     amp = 0.03 + 0.55 * s
     w = 26 - 16 * s
     st["a"] = a_eq * ease(tau / 0.08) + amp * math.exp(-5.5 * tau) * math.sin(w * tau)
+    if GAME == "presse":
+        st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse") else 0.25
     if s < hard:
         h1 = (hard - s) * 1.9
         e = 0.42
@@ -269,10 +294,32 @@ def state(s, t):
             st["free"] = False
         if not st["free"]:
             st["bottom"] = PLANE
+            if GAME == "presse" and tau > press_tc(s):  # la presse bute sur l'objet dur et l'écrase à peine
+                st["a"] = max(st["a"], 0.05 * ease((tau - press_tc(s)) / 0.15))
             st["jx"] = 0.012 * math.sin(53 * tau) + 0.007 * math.sin(77 * tau + 1)
             st["jy"] = 0.010 * math.sin(61 * tau + 2)
         return st
     st["free"] = False
+    if GAME == "presse":
+        tc = press_tc(s)
+        pts = [(0.1, 0.0), (0.2, 0.1), (0.5, 0.4), (0.75, 0.72), (0.95, 1.0)]
+        fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
+        x = max(0.0, tau - tc)
+        if tau > tc:
+            st["a"] = max(st["a"], 0.08 * ease(x / 0.15))
+        if fmax < 1.0:
+            rate = 0.6 + 1.2 * s
+            st["f"] = fmax * (1 - math.exp(-rate * x / max(fmax, 1e-3)))
+            st["jx"] = 0.004 * math.sin(41 * tau)
+        else:
+            rate = 1.1
+            st["f"] = min(1.0, x * rate)
+            done = tc + 1.0 / rate
+            if tau > done:
+                tp = tau - done
+                st["drop"] = 1.2 * tp + 0.5 * g * tp * tp
+        st["bl"] = 1.0
+        return st
     if GAME in ("tuyaux", "spirale", "escalier"):
         pts = [(0.1, 0.0), (0.2, 0.08), (0.5, 0.35), (0.75, 0.7), (0.95, 0.9)]
         fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
@@ -348,7 +395,7 @@ def deform(st):
         if Vu > 1e-6:
             Ru = min(Ru, 1.25 * (3 * Vu / (4 * math.pi)) ** (1 / 3))
         Hu = Vu / (math.pi * Ru ** 2 * KC) if Vu > 1e-9 else 0.0
-        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale", "escalier") else min(R0 * st["bl"], HOLE * 0.9)
+        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale", "escalier", "presse") else min(R0 * st["bl"], HOLE * 0.9)
         if Vl > 1e-9:
             Rl = min(Rl, 1.1 * (3 * Vl / (4 * math.pi)) ** (1 / 3))
         af = AF if GAME == "etoile" else 1.0
@@ -372,7 +419,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale", "escalier"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -648,6 +695,49 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    PRESS.clear()
+    if GAME == "presse":  # plaque dorée percée sur 4 colonnes, bâti en acier, tête de presse + tige
+        steel = mat("acier", (0.8, 0.82, 0.86), 0.15, 1.0)
+        th = 0.2
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.3, depth=th, location=(0, 0, PRESS_TOP - th / 2))
+        plate = bpy.context.object
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=PRESS_HOLE, depth=2, location=(0, 0, PRESS_TOP))
+        hc = bpy.context.object
+        pm = plate.modifiers.new("trou", "BOOLEAN")
+        pm.operation, pm.object = "DIFFERENCE", hc
+        bpy.context.view_layer.objects.active = plate
+        bpy.ops.object.modifier_apply(modifier="trou")
+        bpy.data.objects.remove(hc)
+        plate.data.materials.clear()
+        plate.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        for k in range(4):
+            ang = math.pi / 4 + k * math.pi / 2
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=PRESS_TOP - th,
+                                                location=(1.12 * math.cos(ang), 1.12 * math.sin(ang), (PRESS_TOP - th) / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+        ztop = PRESS_TOP + 5.2
+        for cx in (-1.25, 1.25):  # montants du bâti
+            bpy.ops.mesh.primitive_cube_add(size=1, location=(cx, 0.35, (PRESS_TOP + ztop) / 2), scale=(0.2, 0.2, ztop - PRESS_TOP))
+            bpy.context.object.data.materials.append(steel)
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, 0.35, ztop), scale=(2.7, 0.3, 0.35))
+        bpy.context.object.data.materials.append(steel)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=0.78, depth=0.32, location=(0, 0, 0))
+        head = bpy.context.object
+        bv = head.modifiers.new("biseau", "BEVEL")
+        bv.width, bv.segments = 0.03, 3
+        head.data.materials.append(steel)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=0.78, minor_radius=0.04, major_segments=96, location=(0, 0, 0))
+        ring = bpy.context.object
+        ring.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=0.16, depth=8, location=(0, 0, 0))
+        rod = bpy.context.object
+        rod.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        PRESS.extend([head, ring, rod])
     if GAME in ("tuyaux", "spirale", "escalier"):  # long tuyau de verre courbé, embouchure dorée, supports dorés
         if GAME == "escalier":  # dalles de marbre blanc flottantes, nez dorés, tiges dorées
             wm = mat("marbre blanc", (0.93, 0.91, 0.88), 0.22)
@@ -818,12 +908,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.6, 4.4) if GAME == "presse" else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -900,6 +990,12 @@ def render_frame(cap, blades, s, t, gt, path):
             wo.data.update()
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
+    if PRESS:  # la tête de presse suit le haut de la pâte
+        head, ring, rod = PRESS
+        zb = press_z(t, float(co.reshape(-1, 3)[:, 2].max()))
+        head.location.z = zb + 0.16
+        ring.location.z = zb + 0.16
+        rod.location.z = zb + 0.32 + 4.0
     for k, b in enumerate(blades):
         if GAME == "engrenages":
             b.rotation_euler.y = b["sens"] * gt * 2.2 + (0.2 if b["sens"] > 0 else 0.0)
@@ -1077,7 +1173,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

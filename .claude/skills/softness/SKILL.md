@@ -91,6 +91,10 @@ Jeux ajoutés :
   sort en boudin, descend la 1re volée, tombe du palier en faisant demi-tour, descend la 2e volée et, à 100 %,
   plonge dans le trou du socle. Chemin plus court que le boudin : `PATH["stop"]` limite les paliers < 100 %.
 
+- `presse` (09/12) : presse hydraulique (bâti acier, tête et tige dorées) au-dessus d'une plaque dorée percée
+  d'un trou rond ; la tête descend, bute sur l'objet dur, et pousse l'objet mou à travers le trou (boudin qui
+  plonge dans le socle). La tête suit le haut de la pâte (`press_z`), contact calé sur `press_tc`.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :
