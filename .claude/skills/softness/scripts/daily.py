@@ -69,10 +69,12 @@ def main():
     a = ap.parse_args()
     day = datetime.date.fromisoformat(a.date) if a.date else datetime.datetime.now(TZ).date()
     log = load()
-    if any(e["date"] == day.isoformat() for e in log):
+    done = {e["slot"] for e in log if e["date"] == day.isoformat()}
+    if len(done) >= len(SLOTS):
         print("déjà fait pour", day)
         return
-    chosen = pick(day, log)
+    # reprise possible après une coupure : même tirage, on saute les créneaux déjà programmés
+    chosen = pick(day, [e for e in log if e["date"] != day.isoformat()])
     rnd = random.Random(day.toordinal() * 7)
     hooks = rnd.sample(HOOKS, len(chosen))  # une accroche différente par vidéo
     sys.path.insert(0, HERE)
@@ -81,7 +83,7 @@ def main():
         desc = hook.format(g=NAMES.get(game, "the machine")) + "\n\n" + TAGS
         out = os.path.join(ROOT, "videos", "softness", f"{day.isoformat()}_{game}_{color}_{objet}.mp4")
         print(f"{at:%d/%m %H:%M} → {game} / {color} / {objet}\n   {desc.splitlines()[0]}", flush=True)
-        if a.dry_run:
+        if a.dry_run or hour in done:
             continue
         if at < datetime.datetime.now(TZ) + datetime.timedelta(minutes=15):
             at = None  # créneau déjà passé : publication immédiate
