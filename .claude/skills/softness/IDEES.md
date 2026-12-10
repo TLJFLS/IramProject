@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12)
 
 ## À faire
 - [ ] **entonnoir** : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
@@ -21,7 +21,13 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [ ] **trampoline** : filet élastique avec un trou au centre ; dure, rebonds ; molle, elle s'étire et passe.
 - [ ] **anneau** : anneau doré qui descend le long de l'objet et l'étrangle ; molle, la pâte gonfle en
   dessous et au-dessus comme un sablier puis est coupée en deux (inspiration : « soft gold object vs moving torus »).
-- [ ] **verre** : l'objet tombe dans un verre à pied ; dure, il reste coincé sur le bord ; molle, il coule et
+- [x] **verre** (fait 10/12) : l'objet tombe dans un verre à pied ; dure, il reste coincé sur le bord ; molle, il coule et
   remplit le verre comme une gelée (inspiration : compilations « pouring into a glass » satisfying).
 - [ ] **course** : 5 objets de 0 à 100 % lâchés en même temps au-dessus de 5 trous ; lequel passe en premier ?
   (inspiration : « From 0% soft to 100% soft — who will fall into the hole first? »).
+- [ ] **ressort** : cube doré posé sous une presse qui l'écrase puis remonte ; dur, il reprend sa forme d'un coup
+  (rebond élastique) ; mou, il reste aplati en crêpe et coule par le trou (inspiration : « soft golden cube getting crushed », 80.lv).
+- [ ] **tetris** : une pièce molle tombe dans un trou en forme de L/T ; dure, elle reste sur le bord ; molle, elle épouse
+  exactement la forme et remplit le vide (inspiration : cours « soft-body Tetris » satisfying, Skillshare).
+- [ ] **fusion** : deux gouttes (deux couleurs) tombent l'une sur l'autre au-dessus du trou ; molles, elles fusionnent
+  en une goutte bicolore marbrée qui passe (inspiration : « droplets merging / mixing two colors », guides satisfying Blender).

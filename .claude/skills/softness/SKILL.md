@@ -95,6 +95,10 @@ Jeux ajoutés :
   d'un trou rond ; la tête descend, bute sur l'objet dur, et pousse l'objet mou à travers le trou (boudin qui
   plonge dans le socle). La tête suit le haut de la pâte (`press_z`), contact calé sur `press_tc`.
 
+- `verre` (10/12) : verre ballon en verre clair (pied et bord dorés) ; l'objet se pose sur la bouche étroite ; mou, il
+  coule en filet et remplit le verre comme une gelée (niveau = volume passé, ménisque qui ondule) ; à 100 % le verre
+  est plein. Le verre ne fait pas d'ombre (`visible_shadow = False`), sinon la gelée sort noire sans caustiques.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :
