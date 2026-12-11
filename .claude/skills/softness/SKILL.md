@@ -99,6 +99,10 @@ Jeux ajoutés :
   coule en filet et remplit le verre comme une gelée (niveau = volume passé, ménisque qui ondule) ; à 100 % le verre
   est plein. Le verre ne fait pas d'ombre (`visible_shadow = False`), sinon la gelée sort noire sans caustiques.
 
+- `sablier` (11/12) : deux chambres cylindriques en verre clair séparées par un col doré percé, 3 colonnes dorées ;
+  l'objet tombe dans la chambre du haut ; mou, il coule en filet par le col et remplit la chambre du bas (même code
+  de gelée que `verre`, profil cylindrique).
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :

@@ -44,6 +44,8 @@ VERRE_TOP = VERRE_ZC + VERRE_C * math.sqrt(1 - (VERRE_MOUTH / VERRE_RB) ** 2)
 _vz = np.linspace(VERRE_ZC - VERRE_C, VERRE_TOP, 2000)
 _vr2 = VERRE_RB ** 2 * np.clip(1 - ((_vz - VERRE_ZC) / VERRE_C) ** 2, 0, None)
 VERRE_V = np.concatenate([[0], np.cumsum(np.pi * (_vr2[1:] + _vr2[:-1]) / 2 * np.diff(_vz))])  # volume sous chaque niveau
+SAB_NECK, SAB_TOP, SAB_R, SAB_HOLE, SAB_Z0 = 2.0, 3.7, 0.82, 0.2, 0.1  # sablier : col, haut, rayon des chambres, trou, fond
+SAB_V = math.pi * (SAB_R * 0.985) ** 2 * (SAB_NECK - 0.15 - SAB_Z0)                 # volume de la chambre du bas
 VERRE = []                          # gelée dans le verre + filet de pâte (recalculés à chaque image)
 PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
 WORM = []                        # boudin de pâte qui voyage dans le tuyau
@@ -167,6 +169,8 @@ def set_game(game):
         PLANE, GAP = PRESS_TOP, PRESS_HOLE
     elif game == "verre":  # verre ballon : la pâte coule par la bouche et remplit le verre comme une gelée
         PLANE, GAP = VERRE_TOP, VERRE_MOUTH
+    elif game == "sablier":  # sablier : l'objet tombe dans la chambre du haut, la pâte coule par le col
+        PLANE, GAP = SAB_NECK, SAB_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
         PLANE, GAP = PIPE_TOP[game], PIPE_R
         build_path(game)
@@ -284,7 +288,7 @@ def state(s, t):
         st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier") else 0.25
     if s < hard:
         h1 = (hard - s) * 1.9
         e = 0.42
@@ -328,7 +332,7 @@ def state(s, t):
                 st["drop"] = 1.2 * tp + 0.5 * g * tp * tp
         st["bl"] = 1.0
         return st
-    if GAME == "verre":
+    if GAME in ("verre", "sablier"):
         pts = [(0.1, 0.0), (0.2, 0.08), (0.5, 0.35), (0.75, 0.7), (0.95, 1.0)]
         fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
         x = max(0.0, tau - 0.1)
@@ -419,8 +423,10 @@ def deform(st):
         Ru = R0 * (1 + max(-0.1, st["a"]))
         if Vu > 1e-6:
             Ru = min(Ru, 1.25 * (3 * Vu / (4 * math.pi)) ** (1 / 3))
+        if GAME == "sablier":  # la pâte reste dans la chambre de verre du haut
+            Ru = min(Ru, SAB_R * 0.95)
         Hu = Vu / (math.pi * Ru ** 2 * KC) if Vu > 1e-9 else 0.0
-        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale", "escalier", "presse", "verre") else min(R0 * st["bl"], HOLE * 0.9)
+        Rl = GAP if GAME in ("tube", "etoile", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier") else min(R0 * st["bl"], HOLE * 0.9)
         if Vl > 1e-9:
             Rl = min(Rl, 1.1 * (3 * Vl / (4 * math.pi)) ** (1 / 3))
         af = AF if GAME == "etoile" else 1.0
@@ -438,6 +444,9 @@ def deform(st):
             if GAME in ("tuyaux", "spirale", "escalier"):  # la partie passée est dans le boudin : cachée dans l'embouchure
                 z[low] = PLANE - 0.05
                 rad[low] = np.minimum(rad[low], GAP * 0.9)
+            if GAME == "sablier":  # la partie passée est dans le col doré (le filet et la gelée en bas la montrent)
+                z[low] = PLANE - 0.1
+                rad[low] = np.minimum(rad[low], GAP * 0.9)
             if GAME == "verre":  # la partie passée est dans le verre : la pâte s'effile en filet sous la bouche
                 qn = VF[low] / max(f, 1e-9)
                 z[low] = PLANE - 0.22 * (1 - qn)
@@ -448,7 +457,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -809,6 +818,56 @@ def build_scene(color, res, samples):
                                          major_segments=96, location=(0, 0, VERRE_TOP))
         bpy.context.object.data.materials.append(gold)
         bpy.ops.object.shade_smooth()
+    if GAME == "sablier":  # deux chambres de verre clair, col doré percé, 3 colonnes et plateaux dorés
+        sglass = bpy.data.materials.new("verre")
+        sglass.use_nodes = True
+        gb = sglass.node_tree.nodes["Principled BSDF"]
+        gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
+        gb.inputs["Roughness"].default_value = 0.02
+        gb.inputs["Transmission Weight"].default_value = 1.0
+        gb.inputs["IOR"].default_value = 1.08
+        e = 0.035
+        for z0, z1 in ((SAB_Z0, SAB_NECK - 0.15), (SAB_NECK, SAB_TOP)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=SAB_R + e, depth=z1 - z0, location=(0, 0, (z0 + z1) / 2))
+            cyl = bpy.context.object
+            bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=SAB_R, depth=z1 - z0 + 1, location=(0, 0, (z0 + z1) / 2))
+            inn = bpy.context.object
+            md = cyl.modifiers.new("creux", "BOOLEAN")
+            md.operation, md.object = "DIFFERENCE", inn
+            bpy.context.view_layer.objects.active = cyl
+            bpy.ops.object.modifier_apply(modifier="creux")
+            bpy.data.objects.remove(inn)
+            cyl.data.materials.clear()
+            cyl.data.materials.append(sglass)
+            bpy.ops.object.shade_smooth()
+            cyl.visible_shadow = False  # sans caustiques, le verre rendrait la gelée noire
+        # plateau du bas, col percé, anneau du haut (dorés)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.12, depth=SAB_Z0, location=(0, 0, SAB_Z0 / 2))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.12, depth=0.15, location=(0, 0, SAB_NECK - 0.075))
+        neck = bpy.context.object
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=SAB_HOLE, depth=1, location=(0, 0, SAB_NECK))
+        hc = bpy.context.object
+        md = neck.modifiers.new("trou", "BOOLEAN")
+        md.operation, md.object = "DIFFERENCE", hc
+        bpy.context.view_layer.objects.active = neck
+        bpy.ops.object.modifier_apply(modifier="trou")
+        bpy.data.objects.remove(hc)
+        neck.data.materials.clear()
+        neck.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=SAB_R + 0.02, minor_radius=0.05, major_segments=96, location=(0, 0, SAB_TOP))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        for k in range(3):
+            ang = math.pi / 2 + k * 2 * math.pi / 3
+            px, py = 1.0 * math.cos(ang), 1.0 * math.sin(ang)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.055, depth=SAB_TOP, location=(px, py, SAB_TOP / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=12, radius=0.1, location=(px, py, SAB_TOP))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
     if GAME in ("tuyaux", "spirale", "escalier"):  # long tuyau de verre courbé, embouchure dorée, supports dorés
         if GAME == "escalier":  # dalles de marbre blanc flottantes, nez dorés, tiges dorées
             wm = mat("marbre blanc", (0.93, 0.91, 0.88), 0.22)
@@ -963,7 +1022,7 @@ def build_scene(color, res, samples):
         wo = bpy.data.objects.new("boudin", wme)
         sc.collection.objects.link(wo)
         WORM.append((wo, nw, kc, mb))
-    if GAME == "verre":  # gelée : surface de révolution (fond arrondi qui suit le verre, dessus en ménisque) + filet
+    if GAME in ("verre", "sablier"):  # gelée : surface de révolution (fond arrondi qui suit le verre, dessus en ménisque) + filet
         na, nw_, ntop = 48, 24, 10
         nr = nw_ + ntop - 1
         jf = []
@@ -1003,12 +1062,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.6, 4.4) if GAME in ("presse", "verre") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1017,8 +1076,8 @@ def build_scene(color, res, samples):
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre") else 0
-    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre"):
+    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier") else 0
+    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier"):
         sc.cycles.max_bounces = 8
     sc.cycles.adaptive_threshold = 0.05
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -1089,15 +1148,26 @@ def render_frame(cap, blades, s, t, gt, path):
         st0 = state(s, max(0.0, t - 0.04))
         f0 = 0.0 if (st0["free"] or not st0["hit"]) else st0["f"]
         flow = max(0.0, (f - f0) / 0.04)
-        Vf = f * 0.9 * VERRE_V[-1]
+        sab = GAME == "sablier"
+        Vf = f * (0.85 * SAB_V if sab else 0.9 * VERRE_V[-1])
         cap.hide_render = bool(f >= 0.999)
         jo.hide_render = bool(Vf < 0.002)
-        L = float(np.interp(Vf, VERRE_V, _vz))
+        if sab:
+            L = SAB_Z0 + Vf / (math.pi * (SAB_R * 0.985) ** 2)
+        else:
+            L = float(np.interp(Vf, VERRE_V, _vz))
         if not jo.hide_render:
-            phL = math.acos(np.clip((VERRE_ZC - L) / VERRE_C, -1, 1))
-            ph = phL * np.arange(1, nw_ + 1) / nw_
-            rw = 0.985 * VERRE_RB * np.sin(ph)
-            zw = VERRE_ZC - VERRE_C * np.cos(ph) + 0.006
+            if sab:  # chambre cylindrique : fond plat à angle arrondi, parois droites
+                u = np.arange(1, nw_ + 1) / nw_
+                rc = min(0.08, (L - SAB_Z0) / 2)
+                rw = np.where(u < 0.3, SAB_R * 0.985 - rc + rc * np.sin(u / 0.3 * math.pi / 2), SAB_R * 0.985)
+                zw = np.where(u < 0.3, SAB_Z0 + rc - rc * np.cos(u / 0.3 * math.pi / 2),
+                              SAB_Z0 + rc + (L - SAB_Z0 - rc) * (u - 0.3) / 0.7)
+            else:
+                phL = math.acos(np.clip((VERRE_ZC - L) / VERRE_C, -1, 1))
+                ph = phL * np.arange(1, nw_ + 1) / nw_
+                rw = 0.985 * VERRE_RB * np.sin(ph)
+                zw = VERRE_ZC - VERRE_C * np.cos(ph) + 0.006
             rho = np.linspace(1, 0, ntop + 1)[1:-1]
             wob = min(1.0, flow / 0.5)
             zt = L + 0.025 * rho ** 4 + 0.015 * wob * np.sin(14 * rho - 11 * t) * (1 - rho) + 0.03 * wob * np.exp(-(rho / 0.18) ** 2)
@@ -1107,11 +1177,12 @@ def render_frame(cap, blades, s, t, gt, path):
             ring = np.stack([rr[:, None] * np.cos(al)[None, :], rr[:, None] * np.sin(al)[None, :],
                              np.repeat(zz[:, None], na, axis=1)], axis=2).reshape(-1, 3)
             zc_top = L + 0.03 * wob
-            V = np.concatenate([[[0, 0, VERRE_ZC - VERRE_C + 0.006]], ring, [[0, 0, zc_top]]])
+            zbot = SAB_Z0 + 0.002 if sab else VERRE_ZC - VERRE_C + 0.006
+            V = np.concatenate([[[0, 0, zbot]], ring, [[0, 0, zc_top]]])
             jo.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
             jo.data.update()
-        rs = 0.13 * min(1.0, math.sqrt(flow / 0.35))
-        ztop = PLANE - 0.2 - st["drop"]
+        rs = (0.12 if sab else 0.13) * min(1.0, math.sqrt(flow / 0.35))
+        ztop = (PLANE - 0.15 if sab else PLANE - 0.2) - st["drop"]
         stream.hide_render = bool(rs < 0.012 or ztop < L + 0.02 or f <= 0.0)
         if not stream.hide_render:
             stream.scale = (rs, rs, ztop - L + 0.03)
@@ -1301,7 +1372,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
