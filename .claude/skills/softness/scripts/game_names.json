@@ -1,10 +1,11 @@
 {
- "etoile": "the star press",
- "tamis": "the sieve",
- "tuyaux": "the twisty pipes",
- "spirale": "the spiral",
- "escalier": "the floating stairs",
- "presse": "the hydraulic press",
- "verre": "the wine glass",
- "sablier": "the hourglass"
+  "etoile": "the star press",
+  "tamis": "the sieve",
+  "tuyaux": "the twisty pipes",
+  "spirale": "the spiral",
+  "escalier": "the floating stairs",
+  "presse": "the hydraulic press",
+  "verre": "the wine glass",
+  "sablier": "the hourglass",
+  "trampoline": "the trampoline"
 }

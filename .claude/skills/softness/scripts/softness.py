@@ -49,6 +49,8 @@ SAB_V = math.pi * (SAB_R * 0.985) ** 2 * (SAB_NECK - 0.15 - SAB_Z0)             
 VERRE = []                          # gelée dans le verre + filet de pâte (recalculés à chaque image)
 PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
 WORM = []                        # boudin de pâte qui voyage dans le tuyau
+TRAMP_Z, TRAMP_R, TRAMP_HOLE = 1.5, 1.3, 0.22  # trampoline : hauteur de la toile, rayon, trou central
+TRAMP = []                       # toile élastique + bague du trou (déformées à chaque image)
 
 
 def _arc(c, r, a0, a1, n=40):
@@ -171,6 +173,8 @@ def set_game(game):
         PLANE, GAP = VERRE_TOP, VERRE_MOUTH
     elif game == "sablier":  # sablier : l'objet tombe dans la chambre du haut, la pâte coule par le col
         PLANE, GAP = SAB_NECK, SAB_HOLE
+    elif game == "trampoline":  # toile élastique percée au centre : dure, l'objet rebondit ; molle, il passe
+        PLANE, GAP = TRAMP_Z, TRAMP_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
         PLANE, GAP = PIPE_TOP[game], PIPE_R
         build_path(game)
@@ -266,6 +270,26 @@ def press_z(t, top):
     return max(anim, top if top > PLANE else PLANE)
 
 
+def tramp_dip(s, t, st):
+    """Enfoncement de la toile du trampoline : bosse à chaque choc + affaissement sous le poids."""
+    hits = impacts(s)
+    if s >= 0.55:
+        hits = hits[:-1]  # pas le choc au fond du trou
+    D = 0.0
+    for ti, k in hits:
+        x = t - ti
+        if 0 < x < 0.18:
+            D += 0.6 * k * math.sin(math.pi * x / 0.18)
+    if st["hit"] and not st["free"]:
+        g = 9.8
+        tau = t - math.sqrt(2 * 1.25 / g)
+        sag = (0.08 + 0.5 * min(1.0, max(0.0, st["a"]))) * (1 - st["f"])
+        D += sag * ease(tau / 0.12)
+        if st["f"] >= 0.999 and st["drop"] > 0:  # la toile se détend et vibre une fois l'objet passé
+            D = 0.0
+    return D
+
+
 def state(s, t):
     """Paramètres de forme pour la softness s (0..1) au temps t de l'essai."""
     g = 9.8
@@ -288,10 +312,10 @@ def state(s, t):
         st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline") else 0.25
     if s < hard:
-        h1 = (hard - s) * 1.9
-        e = 0.42
+        h1 = (hard - s) * (6.0 if GAME == "trampoline" else 1.9)  # la toile renvoie l'objet dur bien plus haut
+        e = 0.55 if GAME == "trampoline" else 0.42
         tt, h = tau, h1
         while h > 0.004:
             T = 2 * math.sqrt(2 * h / g)
@@ -733,6 +757,50 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    TRAMP.clear()
+    if GAME == "trampoline":  # toile noire élastique tendue dans un cadre doré, ressorts dorés, 6 pieds dorés
+        nr, na_ = 28, 128
+        rs_ = TRAMP_HOLE + (TRAMP_R - TRAMP_HOLE) * np.linspace(0, 1, nr) ** 1.3
+        al = np.linspace(0, 2 * math.pi, na_, endpoint=False)
+        verts = [(r * math.cos(a), r * math.sin(a), PLANE) for r in rs_ for a in al]
+        faces = [(i * na_ + j, i * na_ + (j + 1) % na_, (i + 1) * na_ + (j + 1) % na_, (i + 1) * na_ + j)
+                 for i in range(nr - 1) for j in range(na_)]
+        me = bpy.data.meshes.new("toile")
+        me.from_pydata(verts, [], faces)
+        tob = bpy.data.objects.new("toile", me)
+        sc.collection.objects.link(tob)
+        tm = bpy.data.materials.new("toile")
+        tm.use_nodes = True
+        tnt = tm.node_tree
+        tb = tnt.nodes["Principled BSDF"]
+        tb.inputs["Roughness"].default_value = 0.55
+        tb.inputs["Base Color"].default_value = (0.015, 0.025, 0.07, 1)  # toile bleu nuit
+        tb.inputs["Sheen Weight"].default_value = 0.12
+        me.materials.append(tm)
+        for poly in me.polygons:
+            poly.use_smooth = True
+        sol = tob.modifiers.new("ep", "SOLIDIFY")
+        sol.thickness = 0.03
+        bpy.ops.mesh.primitive_torus_add(major_radius=TRAMP_R + 0.17, minor_radius=0.07, major_segments=128, location=(0, 0, PLANE))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=TRAMP_HOLE + 0.015, minor_radius=0.025, major_segments=64, location=(0, 0, PLANE))
+        hr = bpy.context.object
+        hr.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        for k in range(32):  # ressorts entre la toile et le cadre
+            a = 2 * math.pi * k / 32
+            rm = TRAMP_R + 0.08
+            bpy.ops.mesh.primitive_cylinder_add(vertices=10, radius=0.018, depth=0.17, location=(rm * math.cos(a), rm * math.sin(a), PLANE),
+                                                rotation=(0, math.pi / 2, a))
+            bpy.context.object.data.materials.append(chrome)
+        for k in range(6):
+            a = 2 * math.pi * k / 6 + math.pi / 6
+            rl = TRAMP_R + 0.17
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=PLANE, location=(rl * math.cos(a), rl * math.sin(a), PLANE / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+        TRAMP.extend([tob, hr, np.array(verts, dtype=np.float64)])
     PRESS.clear()
     if GAME == "presse":  # plaque dorée percée sur 4 colonnes, bâti en acier, tête de presse + tige
         steel = mat("acier", (0.8, 0.82, 0.86), 0.15, 1.0)
@@ -1062,12 +1130,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 1.75 if GAME in ("tube", "engrenages", "etoile", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1187,6 +1255,21 @@ def render_frame(cap, blades, s, t, gt, path):
         if not stream.hide_render:
             stream.scale = (rs, rs, ztop - L + 0.03)
             stream.location = (0, 0, (ztop + L) / 2)
+    if TRAMP:  # la toile s'enfonce sous l'objet (choc, puis poids) et l'objet descend avec elle
+        tob, hr, base = TRAMP
+        D = tramp_dip(s, t, st)
+        co = co.reshape(-1, 3)
+        co[:, 2] -= D
+        co = co.ravel()
+        rr = np.hypot(base[:, 0], base[:, 1])
+        rc = 0.5 if st["hit"] and not st["free"] else 0.3
+        w = np.clip(np.log(TRAMP_R / np.maximum(rr, 1e-3)) / math.log(TRAMP_R / rc), 0, 1)
+        w = w * w * (3 - 2 * w)
+        V = base.copy()
+        V[:, 2] = PLANE - D * w
+        tob.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
+        tob.data.update()
+        hr.location.z = PLANE - D + 0.005
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
     if PRESS:  # la tête de presse suit le haut de la pâte
@@ -1253,13 +1336,14 @@ def impacts(s):
     g = 9.8
     t_hit = math.sqrt(2 * 1.25 / g)
     hits = [(t_hit, 1.0 - 0.55 * s)]
-    hard = 0.1 if GAME == "tube" else 0.25
+    hard = 0.1 if GAME in ("tube", "trampoline") else 0.25
+    tr = GAME == "trampoline"
     if s < hard:  # rebonds : un choc à chaque retombée
-        h = (hard - s) * 1.9
+        h = (hard - s) * (6.0 if tr else 1.9)
         h0, t = h, t_hit
         while h > 0.004:
             t += 2 * math.sqrt(2 * h / g)
-            h *= 0.42 ** 2
+            h *= (0.55 if tr else 0.42) ** 2
             if h > 0.004:
                 hits.append((t, (1.0 - 0.55 * s) * math.sqrt(h / h0) * 0.8))
     # choc sourd au fond du trou quand la capsule passe entièrement
@@ -1372,7 +1456,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

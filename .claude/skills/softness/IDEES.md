@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12)
 
 ## À faire
 - [ ] **entonnoir** : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
@@ -18,7 +18,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [ ] **emporte-pièce** : emporte-pièce en cœur ; molle, la pâte ressort en forme de cœur.
 - [x] **sablier** (fait 11/12) : sablier de verre au col étroit ; la pâte molle s'écoule comme du miel du haut vers le bas.
 - [ ] **toboggan** : toboggan ouvert avec bosses et looping ; la pâte molle glisse en ruban jusqu'au trou.
-- [ ] **trampoline** : filet élastique avec un trou au centre ; dure, rebonds ; molle, elle s'étire et passe.
+- [x] **trampoline** (fait 12/12) : filet élastique avec un trou au centre ; dure, rebonds ; molle, elle s'étire et passe.
 - [ ] **anneau** : anneau doré qui descend le long de l'objet et l'étrangle ; molle, la pâte gonfle en
   dessous et au-dessus comme un sablier puis est coupée en deux (inspiration : « soft gold object vs moving torus »).
 - [x] **verre** (fait 10/12) : l'objet tombe dans un verre à pied ; dure, il reste coincé sur le bord ; molle, il coule et
@@ -36,3 +36,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   d'Andreas Wannerstedt, Yanko Design).
 - [ ] **gonfle** : l'objet est posé au-dessus d'un trou et une pompe dorée le gonfle ; dur, il ne bouge pas ; mou, il
   enfle comme un ballon et s'écoule par le trou (inspiration : « inflating abstract shape 3D loop », Envato).
+- [ ] **tuyau souple** : tuyau de caoutchouc transparent plus étroit que l'objet ; on voit le tuyau gonfler comme un
+  serpent qui avale, la bosse descend jusqu'au trou (inspiration : « ball moving through a bulging pipe », 3D World).
+- [ ] **coussin à bosses** : l'objet roule sur un tapis de sphères qui s'enfoncent sous lui comme des touches ; mou, il
+  épouse les bosses et coule entre elles (inspiration : « Sphere bumping / squeezing », Superhive Market).

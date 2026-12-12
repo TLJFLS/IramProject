@@ -103,6 +103,10 @@ Jeux ajoutés :
   l'objet tombe dans la chambre du haut ; mou, il coule en filet par le col et remplit la chambre du bas (même code
   de gelée que `verre`, profil cylindrique).
 
+- `trampoline` (12/12) : toile bleu nuit tendue dans un cadre doré (ressorts chromés, 6 pieds dorés), petit trou
+  au centre ; la toile s'enfonce à chaque choc (`tramp_dip`) et l'objet descend avec elle ; dur, il rebondit très
+  haut ; mou, il s'affaisse dans la toile et passe par le trou vers le socle.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :
