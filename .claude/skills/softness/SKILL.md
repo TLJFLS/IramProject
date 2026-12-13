@@ -107,6 +107,10 @@ Jeux ajoutés :
   au centre ; la toile s'enfonce à chaque choc (`tramp_dip`) et l'objet descend avec elle ; dur, il rebondit très
   haut ; mou, il s'affaisse dans la toile et passe par le trou vers le socle.
 
+- `coeur` (13/12) : emporte-pièce, même plaque chromée que `etoile` mais percée d'un grand cœur (pointe vers la caméra)
+  souligné d'un liseré doré ; mou, la pâte ressort en boudin en forme de cœur. `heart_r()` / `cut_r()` donnent le
+  contour, `shape_prof()` le profil de section ; NT = 96 pour la pointe et le creux. Caméra plus haute.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :

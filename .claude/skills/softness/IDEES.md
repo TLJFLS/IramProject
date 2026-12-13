@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12)
 
 ## À faire
 - [ ] **entonnoir** : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
@@ -15,7 +15,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [ ] **hachoir** : grille de hachoir à viande ; la pâte ressort en dizaines de petits boudins qui s'enroulent.
 - [ ] **pics** : planche de clous dorés ; dure, l'objet rebondit ; molle, il s'enfonce et passe entre les pics.
 - [ ] **ventilateur** : hélice qui tourne sous une grille ; la pâte molle est découpée en tranches qui volent.
-- [ ] **emporte-pièce** : emporte-pièce en cœur ; molle, la pâte ressort en forme de cœur.
+- [x] **emporte-pièce** (fait 13/12, jeu `coeur`) : emporte-pièce en cœur ; molle, la pâte ressort en forme de cœur.
 - [x] **sablier** (fait 11/12) : sablier de verre au col étroit ; la pâte molle s'écoule comme du miel du haut vers le bas.
 - [ ] **toboggan** : toboggan ouvert avec bosses et looping ; la pâte molle glisse en ruban jusqu'au trou.
 - [x] **trampoline** (fait 12/12) : filet élastique avec un trou au centre ; dure, rebonds ; molle, elle s'étire et passe.
@@ -40,3 +40,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   serpent qui avale, la bosse descend jusqu'au trou (inspiration : « ball moving through a bulging pipe », 3D World).
 - [ ] **coussin à bosses** : l'objet roule sur un tapis de sphères qui s'enfoncent sous lui comme des touches ; mou, il
   épouse les bosses et coule entre elles (inspiration : « Sphere bumping / squeezing », Superhive Market).
+- [ ] **ballon** : l'objet gonfle comme un ballon de baudruche en tombant, puis se dégonfle en passant par le trou ;
+  dur, il reste rond (inspiration : « From Soft to Balloon: Oddly Satisfying Blender Physics »).
+- [ ] **cœurs qui coulent** : plusieurs petits cœurs mous tombent en cascade d'une plaque à l'autre (déclinaison
+  de `coeur`, inspiration : « Flowing 3D Hearts – Oddly Satisfying Visual Loop », ~247 000 vues).
