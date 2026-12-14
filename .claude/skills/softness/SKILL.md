@@ -111,6 +111,10 @@ Jeux ajoutés :
   souligné d'un liseré doré ; mou, la pâte ressort en boudin en forme de cœur. `heart_r()` / `cut_r()` donnent le
   contour, `shape_prof()` le profil de section ; NT = 96 pour la pointe et le creux. Caméra plus haute.
 
+- `entonnoir` (14/12) : grand entonnoir en verre clair (cône + goulot court), bord et bagues dorés, 4 pieds dorés
+  en diagonale ; au-dessus du goulot la pâte épouse le cône (`FUN_K`) ; dur, l'objet reste coincé dans le cône ;
+  mou, il coule en boudin par le goulot jusqu'au trou du socle. Verre sans ombre (`visible_shadow = False`).
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :

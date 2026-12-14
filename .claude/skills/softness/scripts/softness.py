@@ -50,6 +50,8 @@ VERRE = []                          # gelée dans le verre + filet de pâte (rec
 PATH = {}                        # chemin du tuyau : points, abscisse, tangentes, normales
 WORM = []                        # boudin de pâte qui voyage dans le tuyau
 TRAMP_Z, TRAMP_R, TRAMP_HOLE = 1.5, 1.3, 0.22  # trampoline : hauteur de la toile, rayon, trou central
+FUN_NECK, FUN_GAP, FUN_TOP, FUN_RIM = 2.2, 0.2, 3.3, 1.25  # entonnoir : haut du goulot, rayon du goulot, bord, rayon du bord
+FUN_K = (FUN_RIM - FUN_GAP) / (FUN_TOP - FUN_NECK)          # pente du cône (rayon gagné par unité de hauteur)
 TRAMP = []                       # toile élastique + bague du trou (déformées à chaque image)
 
 
@@ -205,6 +207,8 @@ def set_game(game):
         PLANE, GAP = VERRE_TOP, VERRE_MOUTH
     elif game == "sablier":  # sablier : l'objet tombe dans la chambre du haut, la pâte coule par le col
         PLANE, GAP = SAB_NECK, SAB_HOLE
+    elif game == "entonnoir":  # grand entonnoir de verre : la pâte molle coule par le goulot jusqu'au trou
+        PLANE, GAP = FUN_NECK, FUN_GAP
     elif game == "trampoline":  # toile élastique percée au centre : dure, l'objet rebondit ; molle, il passe
         PLANE, GAP = TRAMP_Z, TRAMP_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
@@ -341,7 +345,7 @@ def state(s, t):
         st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "entonnoir") else 0.25
     if s < hard:
         h1 = (hard - s) * (6.0 if GAME == "trampoline" else 1.9)  # la toile renvoie l'objet dur bien plus haut
         e = 0.55 if GAME == "trampoline" else 0.42
@@ -479,7 +483,7 @@ def deform(st):
         if GAME == "sablier":  # la pâte reste dans la chambre de verre du haut
             Ru = min(Ru, SAB_R * 0.95)
         Hu = Vu / (math.pi * Ru ** 2 * KC) if Vu > 1e-9 else 0.0
-        Rl = GAP if GAME in ("tube", "etoile", "coeur", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier") else min(R0 * st["bl"], HOLE * 0.9)
+        Rl = GAP if GAME in ("tube", "etoile", "coeur", "entonnoir", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier") else min(R0 * st["bl"], HOLE * 0.9)
         if Vl > 1e-9:
             Rl = min(Rl, 1.1 * (3 * Vl / (4 * math.pi)) ** (1 / 3))
         af = AF if GAME in ("etoile", "coeur") else 1.0
@@ -510,7 +514,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "coeur", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "coeur", "entonnoir", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -520,6 +524,8 @@ def deform(st):
         nip = (z < PLANE) & (z > GEAR_Z - GEAR_R * 0.9)
         kx = np.where(nip, np.minimum(1.0, GAP / np.maximum(rad, 1e-4)), 1.0)
         rad = np.where(nip, np.minimum(rad * 1.25, 0.6), rad)
+    if GAME == "entonnoir":  # au-dessus du goulot, la pâte épouse le cône de l'entonnoir
+        rad = np.where(z >= PLANE, np.minimum(rad, GAP * 0.95 + (z - PLANE) * FUN_K * 0.97), rad)
     x = COS * rad * kx + st["jx"]
     y = SIN * rad + st["jy"]
     return np.stack([x, y, z], axis=1)
@@ -797,6 +803,48 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    if GAME == "entonnoir":  # entonnoir de verre clair (cône + goulot), bord et bague dorés, 3 pieds dorés
+        fglass = bpy.data.materials.new("verre")
+        fglass.use_nodes = True
+        gb = fglass.node_tree.nodes["Principled BSDF"]
+        gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
+        gb.inputs["Roughness"].default_value = 0.02
+        gb.inputs["Transmission Weight"].default_value = 1.0
+        gb.inputs["IOR"].default_value = 1.08
+        rg = FUN_GAP + 0.02
+        zs = np.concatenate([np.linspace(FUN_TOP, FUN_NECK + 0.08, 24), FUN_NECK + 0.08 * (1 - np.sin(np.linspace(0, math.pi / 2, 6)[1:])),
+                             np.linspace(FUN_NECK - 0.05, FUN_NECK - 0.7, 8)])
+        rs_ = np.where(zs >= FUN_NECK, rg + (zs - FUN_NECK) * FUN_K, rg)
+        na_ = 96
+        al = np.linspace(0, 2 * math.pi, na_, endpoint=False)
+        fv = [(r * math.cos(a), r * math.sin(a), z) for r, z in zip(rs_, zs) for a in al]
+        ff = [(i * na_ + j, (i + 1) * na_ + j, (i + 1) * na_ + (j + 1) % na_, i * na_ + (j + 1) % na_)
+              for i in range(len(zs) - 1) for j in range(na_)]
+        fme = bpy.data.meshes.new("entonnoir")
+        fme.from_pydata(fv, [], ff)
+        fob = bpy.data.objects.new("entonnoir", fme)
+        sc.collection.objects.link(fob)
+        fme.materials.append(fglass)
+        for poly in fme.polygons:
+            poly.use_smooth = True
+        fsol = fob.modifiers.new("ep", "SOLIDIFY")
+        fsol.thickness = 0.035
+        fob.visible_shadow = False  # sans caustiques, un verre qui fait de l'ombre rendrait la pâte noire
+        bpy.ops.mesh.primitive_torus_add(major_radius=FUN_RIM + 0.02, minor_radius=0.05, major_segments=128, location=(0, 0, FUN_TOP))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=rg + 0.04, minor_radius=0.045, major_segments=64, location=(0, 0, FUN_NECK - 0.05))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=rg + 0.03, minor_radius=0.035, major_segments=64, location=(0, 0, FUN_NECK - 0.7))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        for k in range(4):  # pieds dorés du bord jusqu'au socle, en diagonale (aucun derrière le goulot)
+            a = math.pi / 4 + k * math.pi / 2
+            x0, y0 = (FUN_RIM + 0.02) * math.cos(a), (FUN_RIM + 0.02) * math.sin(a)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=FUN_TOP, location=(x0, y0, FUN_TOP / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
     TRAMP.clear()
     if GAME == "trampoline":  # toile noire élastique tendue dans un cadre doré, ressorts dorés, 6 pieds dorés
         nr, na_ = 28, 128
@@ -1170,12 +1218,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1184,8 +1232,8 @@ def build_scene(color, res, samples):
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier") else 0
-    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier"):
+    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir") else 0
+    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir"):
         sc.cycles.max_bounces = 8
     sc.cycles.adaptive_threshold = 0.05
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -1376,7 +1424,7 @@ def impacts(s):
     g = 9.8
     t_hit = math.sqrt(2 * 1.25 / g)
     hits = [(t_hit, 1.0 - 0.55 * s)]
-    hard = 0.1 if GAME in ("tube", "trampoline") else 0.25
+    hard = 0.1 if GAME in ("tube", "trampoline", "entonnoir") else 0.25
     tr = GAME == "trampoline"
     if s < hard:  # rebonds : un choc à chaque retombée
         h = (hard - s) * (6.0 if tr else 1.9)
@@ -1496,7 +1544,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

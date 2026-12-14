@@ -4,10 +4,10 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12)
 
 ## À faire
-- [ ] **entonnoir** : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
+- [x] **entonnoir** (fait 14/12) : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
   sur le bord ; molle, elle s'étire en ruban qui tourbillonne vers le goulot et tombe dans le trou.
 - [x] **presse** (fait 09/12) : presse hydraulique dorée qui descend sur l'objet posé sur une plaque percée ; dure, la presse
   s'arrête ; molle, la pâte jaillit par les trous (inspiration : vidéos « hydraulic press vs »).
@@ -44,3 +44,8 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   dur, il reste rond (inspiration : « From Soft to Balloon: Oddly Satisfying Blender Physics »).
 - [ ] **cœurs qui coulent** : plusieurs petits cœurs mous tombent en cascade d'une plaque à l'autre (déclinaison
   de `coeur`, inspiration : « Flowing 3D Hearts – Oddly Satisfying Visual Loop », ~247 000 vues).
+- [ ] **escalier en V** : une rangée de cylindres dorés de 0 à 100 % dévale un escalier en V ; les durs rebondissent
+  de marche en marche, les mous s'étalent et coulent (inspiration : vidéo « golden cylinders V-shaped staircase », Snapchat « softness simulation »).
+- [ ] **tapis roulant** : l'objet avance sur un tapis roulant doré et passe sous une suite de rouleaux de plus en plus
+  bas ; dur, il bloque au 1er rouleau ; mou, il ressort en galette au bout et tombe dans le trou (inspiration : idée
+  « machine qui fait passer les objets dans une presse ou un convoyeur », recherche du 14/12).
