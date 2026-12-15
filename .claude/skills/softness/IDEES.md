@@ -7,6 +7,12 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12)
 
 ## À faire
+- [ ] **catapulte** (PRIORITÉ, idée de l'utilisateur 15/12) : l'objet tombe sur un bouton/levier relié à un ressort
+  qui porte une bille d'acier ; 3 plateaux de verre en escalier à côté (bas, milieu, haut) ; dur, il écrase le bouton
+  d'un coup et la bille est catapultée sur le plateau le plus haut ; plus il est mou, plus il amortit (il s'écrase en
+  galette sur le bouton) et moins la bille monte ; à 100 % la bille ne décolle presque pas. Progression inversée,
+  très lisible. Faire notre propre version (décor, couleurs, son), sans copier la vidéo d'inspiration
+  (Reel « Pressure: 15 → 50 » de Blendify : bouton mou, ressort, bille, plateaux de verre).
 - [x] **entonnoir** (fait 14/12) : grand entonnoir de verre en spirale (comme les « coin funnels ») ; dure, la bille tourne
   sur le bord ; molle, elle s'étire en ruban qui tourbillonne vers le goulot et tombe dans le trou.
 - [x] **presse** (fait 09/12) : presse hydraulique dorée qui descend sur l'objet posé sur une plaque percée ; dure, la presse
