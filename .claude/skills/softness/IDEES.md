@@ -4,10 +4,10 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12)
 
 ## À faire
-- [ ] **catapulte** (PRIORITÉ, idée de l'utilisateur 15/12) : l'objet tombe sur un bouton/levier relié à un ressort
+- [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
   qui porte une bille d'acier ; 3 plateaux de verre en escalier à côté (bas, milieu, haut) ; dur, il écrase le bouton
   d'un coup et la bille est catapultée sur le plateau le plus haut ; plus il est mou, plus il amortit (il s'écrase en
   galette sur le bouton) et moins la bille monte ; à 100 % la bille ne décolle presque pas. Progression inversée,

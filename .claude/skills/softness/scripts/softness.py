@@ -53,6 +53,12 @@ TRAMP_Z, TRAMP_R, TRAMP_HOLE = 1.5, 1.3, 0.22  # trampoline : hauteur de la toil
 FUN_NECK, FUN_GAP, FUN_TOP, FUN_RIM = 2.2, 0.2, 3.3, 1.25  # entonnoir : haut du goulot, rayon du goulot, bord, rayon du bord
 FUN_K = (FUN_RIM - FUN_GAP) / (FUN_TOP - FUN_NECK)          # pente du cône (rayon gagné par unité de hauteur)
 PICS_Z, PICS_H, PICS_GAP = 1.6, 0.38, 0.4  # planche à clous : dessus de la plaque, hauteur des pics, rayon du trou
+CATA_X0, CATA_XP, CATA_ZP, CATA_L = -0.8, 0.1, 0.75, 0.9   # catapulte : x du plateau, pivot (x, z), demi-longueur
+CATA_TH = math.radians(14)                                   # inclinaison de la bascule
+CATA_R, CATA_TUBE, CATA_BELL = 0.2, 0.29, 3.55               # rayon de la bille, du tube, bas de la cloche
+CATA_LIFT = [2.9, 1.85, 1.15, 0.55, 0.12]                       # hauteur de lancer de la bille à 0/20/50/75/100 %
+CATA = []                                                    # bascule (pivot), bille, cloche
+_cata_cache = {}
 TRAMP = []                       # toile élastique + bague du trou (déformées à chaque image)
 
 
@@ -212,6 +218,8 @@ def set_game(game):
         PLANE, GAP = FUN_NECK, FUN_GAP
     elif game == "pics":  # planche à clous dorés : dure, l'objet repose sur les pointes ; molle, il s'empale et passe
         PLANE, GAP = PICS_Z, PICS_GAP
+    elif game == "catapulte":  # bascule : l'objet tombe sur un bout, la bille d'acier part de l'autre dans un tube
+        PLANE, GAP = CATA_ZP + CATA_L * math.sin(CATA_TH) + 0.08, 0.2
     elif game == "trampoline":  # toile élastique percée au centre : dure, l'objet rebondit ; molle, il passe
         PLANE, GAP = TRAMP_Z, TRAMP_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
@@ -348,7 +356,7 @@ def state(s, t):
         st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "entonnoir") else 0.25
+    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "entonnoir", "catapulte") else 0.25
     if s < hard:
         h1 = (hard - s) * (6.0 if GAME == "trampoline" else 1.9)  # la toile renvoie l'objet dur bien plus haut
         e = 0.55 if GAME == "trampoline" else 0.42
@@ -485,6 +493,69 @@ def state(s, t):
     return st
 
 
+def cata_theta(s, t):
+    """Angle de la bascule (positif : bout de l'objet en haut). Dur : elle claque d'un coup ; mou : elle s'enfonce lentement."""
+    tau = t - math.sqrt(2 * 1.25 / 9.8)
+    if tau <= 0:
+        return CATA_TH
+    return CATA_TH - 2 * CATA_TH * ease(tau / (0.07 + 0.45 * s))
+
+
+def cata_traj(s):
+    """Trajectoire simulée de la bille (temps, hauteur) + chocs (temps, force, « cloche »)."""
+    key = round(s, 3)
+    if key in _cata_cache:
+        return _cata_cache[key]
+    g, dt = 9.8, 1 / 600
+    t_hit = math.sqrt(2 * 1.25 / g)
+    T = 0.07 + 0.45 * s
+    h = float(np.interp(s, [0, 0.2, 0.5, 0.75, 1.0], CATA_LIFT))
+    cup = lambda th: CATA_ZP - CATA_L * math.sin(th) + 0.08 + CATA_R
+    ts, zs, ev = [], [], []
+    z, vz, free, done = cup(CATA_TH), 0.0, False, False
+    t = 0.0
+    while t < 9.0:
+        th = cata_theta(s, t)
+        if not free and not done:
+            z = cup(th)
+            if t >= t_hit + T:
+                free, vz = True, math.sqrt(2 * g * h)
+        elif free:
+            vz -= g * dt
+            z += vz * dt
+            if vz > 0 and z + CATA_R >= CATA_BELL:  # ding !
+                z = CATA_BELL - CATA_R
+                ev.append((t, min(1.0, vz / 7.0), True))
+                vz = -0.3 * vz
+            c = cup(th)
+            if vz < 0 and z <= c:
+                z = c
+                if -vz > 0.6:
+                    ev.append((t, min(1.0, -vz / 9.0) * 0.6, False))
+                    vz = -0.3 * vz
+                else:
+                    free, done = False, True
+        else:
+            z = cup(th)
+        ts.append(t)
+        zs.append(z)
+        t += dt
+    _cata_cache[key] = (np.array(ts), np.array(zs), ev)
+    return _cata_cache[key]
+
+
+_state_raw2 = state
+
+
+def state(s, t):
+    st = _state_raw2(s, t)
+    if GAME == "catapulte":  # rien ne passe : l'objet s'écrase sur le plateau qui descend avec la bascule
+        st["f"], st["drop"] = 0.0, 0.0
+        st["jx"] += CATA_X0
+        st["dz"] = (CATA_ZP + CATA_L * math.sin(cata_theta(s, t)) + 0.08) - PLANE
+    return st
+
+
 def deform(st):
     """Position de chaque sommet (N x 3) pour un état donné."""
     if st["free"] or not st["hit"]:
@@ -541,6 +612,8 @@ def deform(st):
         nip = (z < PLANE) & (z > GEAR_Z - GEAR_R * 0.9)
         kx = np.where(nip, np.minimum(1.0, GAP / np.maximum(rad, 1e-4)), 1.0)
         rad = np.where(nip, np.minimum(rad * 1.25, 0.6), rad)
+    if GAME == "catapulte":
+        z = z + st.get("dz", 0.0)
     if GAME == "pics":  # la partie au-dessus de la plaque est portée par les pointes
         z = np.where(z >= PLANE - 1e-6, z + st.get("lift", 0.0), z)
     if GAME == "entonnoir":  # au-dessus du goulot, la pâte épouse le cône de l'entonnoir
@@ -822,6 +895,87 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    CATA.clear()
+    if GAME == "catapulte":  # bascule dorée sur pivot, bille d'acier, tube de verre à 3 niveaux, cloche dorée
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=HOLE + 0.12, depth=0.04, location=(0, 0, 0.02))
+        bpy.context.object.data.materials.append(gold)  # cache le trou du socle
+        bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.32, radius2=0.06, depth=CATA_ZP, location=(CATA_XP, 0, CATA_ZP / 2))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.empty_add(location=(CATA_XP, 0, CATA_ZP))
+        piv = bpy.context.object
+        parts = []
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(CATA_XP, 0, CATA_ZP + 0.02))
+        pl = bpy.context.object
+        pl.scale = (2 * CATA_L + 0.5, 0.42, 0.08)
+        pl.data.materials.append(chrome)
+        parts.append(pl)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.52, depth=0.04, location=(CATA_X0, 0, CATA_ZP + 0.08))
+        bpy.context.object.data.materials.append(gold)
+        parts.append(bpy.context.object)
+        bpy.ops.mesh.primitive_torus_add(major_radius=CATA_R * 0.95, minor_radius=0.04, location=(CATA_XP + CATA_L, 0, CATA_ZP + 0.09))
+        bpy.context.object.data.materials.append(gold)
+        parts.append(bpy.context.object)
+        bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.05, depth=0.5, location=(CATA_XP, 0, CATA_ZP), rotation=(math.pi / 2, 0, 0))
+        bpy.context.object.data.materials.append(gold)  # axe
+        for o in parts:
+            o.parent = piv
+            o.matrix_parent_inverse = piv.matrix_world.inverted()
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=CATA_R, location=(CATA_XP + CATA_L, 0, 1.0))
+        ball = bpy.context.object
+        ball.data.materials.append(chrome)
+        bpy.ops.object.shade_smooth()
+        cglass = bpy.data.materials.new("verre")
+        cglass.use_nodes = True
+        gb = cglass.node_tree.nodes["Principled BSDF"]
+        gb.inputs["Base Color"].default_value = (0.9, 0.97, 1.0, 1)
+        gb.inputs["Roughness"].default_value = 0.02
+        gb.inputs["Transmission Weight"].default_value = 1.0
+        gb.inputs["IOR"].default_value = 1.08
+        bx = CATA_XP + CATA_L
+        z0t, z1t = 1.4, CATA_BELL + 0.02
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=CATA_TUBE, depth=z1t - z0t, location=(bx, 0, (z0t + z1t) / 2))
+        tube = bpy.context.object
+        sol = tube.modifiers.new("ep", "SOLIDIFY")
+        sol.thickness = 0.025
+        tube.data.materials.append(cglass)
+        bpy.ops.object.shade_smooth()
+        tube.visible_shadow = False
+        bm_ = bmesh.new()
+        bm_.from_mesh(tube.data)
+        caps = [f for f in bm_.faces if abs(f.normal.z) > 0.9]
+        bmesh.ops.delete(bm_, geom=caps, context="FACES")
+        bm_.to_mesh(tube.data)
+        bm_.free()
+        zl = CATA_ZP + CATA_L * math.sin(CATA_TH) + 0.08 + CATA_R
+        for lv, col in zip(CATA_LIFT[3:0:-1], [(0.2, 0.8, 0.3), (1.0, 0.8, 0.1), (1.0, 0.35, 0.1)]):  # 3 niveaux
+            bpy.ops.mesh.primitive_torus_add(major_radius=CATA_TUBE + 0.04, minor_radius=0.035, location=(bx, 0, zl + lv + CATA_R))
+            bpy.context.object.data.materials.append(mat(f"niv{lv}", col, 0.3, 0.2, emit=0.6))
+            bpy.ops.object.shade_smooth()
+        for zr in (z0t, z1t):
+            bpy.ops.mesh.primitive_torus_add(major_radius=CATA_TUBE + 0.03, minor_radius=0.045, location=(bx, 0, zr))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.035, depth=CATA_BELL + 0.6, location=(bx + 0.42, 0.1, (CATA_BELL + 0.6) / 2))
+        bpy.context.object.data.materials.append(gold)  # potence
+        bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.03, depth=0.42, location=(bx + 0.21, 0.1, CATA_BELL + 0.55), rotation=(0, math.pi / 2, 0))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.empty_add(location=(bx, 0, CATA_BELL + 0.55))
+        bell_piv = bpy.context.object
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=0.34, location=(bx, 0, CATA_BELL + 0.2))
+        bell = bpy.context.object
+        bell.scale = (1, 1, 0.9)
+        bmb = bmesh.new()
+        bmb.from_mesh(bell.data)
+        bmesh.ops.delete(bmb, geom=[v for v in bmb.verts if v.co.z < -0.05], context="VERTS")
+        bmb.to_mesh(bell.data)
+        bmb.free()
+        bsol = bell.modifiers.new("ep", "SOLIDIFY")
+        bsol.thickness = 0.03
+        bell.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bell.parent = bell_piv
+        bell.matrix_parent_inverse = bell_piv.matrix_world.inverted()
+        CATA.extend([piv, ball, bell_piv])
     if GAME == "pics":  # plaque d'acier sombre percée, forêt de pics dorés, 4 pieds dorés
         steel = mat("acier_sombre", (0.2, 0.2, 0.24), 0.3, 1.0)
         th = 0.16
@@ -1286,6 +1440,9 @@ def build_scene(color, res, samples):
     sc.camera = camo
     camo.data.lens = 40
     target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
+    if GAME == "catapulte":  # cadrage décalé pour voir la bascule et toute la hauteur du tube
+        camo.location = (0.25, -8.6, 3.0)
+        target = Vector((0.25, 0, 2.4))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1294,8 +1451,8 @@ def build_scene(color, res, samples):
     sc.cycles.max_bounces = 4
     sc.cycles.diffuse_bounces = 2
     sc.cycles.glossy_bounces = 3
-    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir") else 0
-    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir"):
+    sc.cycles.transmission_bounces = 6 if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir", "catapulte") else 0
+    if GAME in ("tube", "tuyaux", "spirale", "escalier", "verre", "sablier", "entonnoir", "catapulte"):
         sc.cycles.max_bounces = 8
     sc.cycles.adaptive_threshold = 0.05
     sc.cycles.denoiser = "OPENIMAGEDENOISE"
@@ -1422,6 +1579,18 @@ def render_frame(cap, blades, s, t, gt, path):
         hr.location.z = PLANE - D + 0.005
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
+    if CATA:  # bascule, bille et cloche
+        piv, ball, bell_piv = CATA
+        th = cata_theta(s, t)
+        piv.rotation_euler.y = th
+        ts_, zs_, ev_ = cata_traj(s)
+        ball.location = (CATA_XP + CATA_L * math.cos(th), 0, float(np.interp(t, ts_, zs_)))
+        wob = 0.0
+        for te, k, is_bell in ev_:
+            if is_bell and t >= te:
+                d_ = t - te
+                wob += 0.35 * k * math.exp(-3.5 * d_) * math.sin(22 * d_)
+        bell_piv.rotation_euler.x = wob
     if PRESS:  # la tête de presse suit le haut de la pâte
         head, ring, rod = PRESS
         zb = press_z(t, float(co.reshape(-1, 3)[:, 2].max()))
@@ -1575,6 +1744,14 @@ def soundtrack(steps, seconds, sr=44100):
     rng = np.random.default_rng(3)
     for i, s in enumerate(steps):
         base = int(i * seconds * sr)
+        if GAME == "catapulte":  # choc sur la bascule + ting de la bille (clair et fort sur la cloche)
+            evs = [(impacts(s)[0][0], impacts(s)[0][1], s)] + [(te, k * (1.3 if b else 0.5), 0.0 if b else 0.3)
+                                                            for te, k, b in cata_traj(s)[2]]
+            for t_hit, strength, sft in evs:
+                snd = tok(0.6 * strength, sft, sr, rng)
+                k = base + int(t_hit * sr)
+                out[k:k + len(snd)] += snd[:max(0, n - k)]
+            continue
         for j, (t_hit, strength) in enumerate(impacts(s)):
             if j and s >= 0.25:   # pas de « toc » au fond du trou : remplacé par le gloup
                 continue
@@ -1606,7 +1783,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

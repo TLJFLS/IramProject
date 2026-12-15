@@ -119,6 +119,11 @@ Jeux ajoutés :
   4 pieds dorés ; dur, l'objet repose sur les pointes ; mou, il s'enfonce (`st["lift"]`, enveloppe `state()`),
   les clous le transpercent et la pâte passe par le trou central.
 
+- `catapulte` (15/12, idée de l'utilisateur) : bascule chromée sur pivot doré ; l'objet tombe sur le plateau doré
+  (décalé en x via `jx`), la bascule claque (dur) ou s'enfonce lentement (mou) et lance une bille d'acier dans un
+  tube de verre à 3 anneaux de niveau, cloche dorée en haut (ding si 0 %). Progression inversée : plus c'est mou,
+  moins la bille monte. Bille simulée dans `cata_traj()` ; rien ne passe (f = 0) ; son : ting de la cloche/bille.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :
