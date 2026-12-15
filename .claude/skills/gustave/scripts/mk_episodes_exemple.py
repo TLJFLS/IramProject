@@ -44,7 +44,7 @@ def episode(slug, brand, theme, hook, hook_emoji, hook_sticker, facts, caption, 
              "points": f.get("points", [])}
         if i == 2:  # gimmick
             s["lines"].append("Gustave a vérifié.")
-            s["elements"].append(E("stamp", "Gustave", text="✓ VÉRIFIÉ", x=780, y=430, color="#1f9a4a", size=64, rot=-10, anim="stamp", sfx="stamp"))
+            s["elements"].append(E("stamp", "Gustave", text="VÉRIFIÉ !", x=780, y=430, color="#1f9a4a", size=64, rot=-10, anim="stamp", sfx="stamp"))
         if i == 3:
             s["lines"].insert(0, {"say": "Accrochez vos lunettes !", "pitch": "+10Hz"})
             s["elements"].insert(0, emo("👓", "lunettes", 540, 520, 220, until="Numéro", sfx="drumroll", float=False))
