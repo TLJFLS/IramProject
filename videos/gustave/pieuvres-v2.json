@@ -1,0 +1,471 @@
+{
+  "slug": "pieuvres-v2",
+  "brand": "M. GUSTAVE · LA PIEUVRE",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Cet animal a trois cœurs… et c'est même pas le plus fou ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐙",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "cœurs",
+          "text": "3 CŒURS ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "cœurs"
+      ],
+      "punch": [
+        "cœurs"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LA PIEUVRE"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur la pieuvre…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🐙",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : la pieuvre a trois cœurs !",
+        "Deux pour les branchies, un pour tout le corps."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "trois",
+          "emoji": "🫀",
+          "x": 300,
+          "y": 560,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "trois+0.2",
+          "emoji": "🫀",
+          "x": 540,
+          "y": 520,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "trois+0.4",
+          "emoji": "🫀",
+          "x": 780,
+          "y": 560,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "cœurs",
+          "text": "3 CŒURS",
+          "x": 540,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 80,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "cœurs"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : son sang est… bleu !",
+        "Il transporte l'oxygène avec du cuivre, pas du fer."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "bleu",
+          "emoji": "💙",
+          "x": 540,
+          "y": 560,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "bleu",
+          "text": "SANG BLEU",
+          "x": 540,
+          "y": 780,
+          "color": "#2e6bff",
+          "fg": "#ffffff",
+          "size": 80,
+          "rot": 3
+        },
+        {
+          "type": "sticker",
+          "at": "cuivre",
+          "text": "CUIVRE 🟠",
+          "x": 300,
+          "y": 960,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 54,
+          "rot": -4,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "bleu"
+      ],
+      "react": [
+        "bleu"
+      ],
+      "points": []
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : les deux tiers de ses neurones sont… dans ses bras !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "neurones",
+          "emoji": "🐙",
+          "x": 540,
+          "y": 560,
+          "size": 280,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "bras",
+          "emoji": "🧠",
+          "x": 820,
+          "y": 460,
+          "size": 160,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "bras",
+          "text": "2/3 DES NEURONES DANS LES BRAS",
+          "x": 540,
+          "y": 760,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": -3,
+          "maxw": 900
+        },
+        {
+          "type": "sticker",
+          "at": "Gustave",
+          "text": "✅ VÉRIFIÉ",
+          "x": 540,
+          "y": 860,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "bras"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : une maman pieuvre a couvé ses œufs pendant 4 ans et demi…",
+        "sans jamais manger. Un record absolu chez les animaux."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "couvé",
+          "emoji": "🥚",
+          "x": 400,
+          "y": 560,
+          "size": 180,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "couvé+0.2",
+          "emoji": "🥚",
+          "x": 620,
+          "y": 540,
+          "size": 160,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "sticker",
+          "at": "ans",
+          "text": "53 MOIS",
+          "x": 540,
+          "y": 780,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 84,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "manger",
+          "text": "SANS MANGER 😳",
+          "x": 540,
+          "y": 960,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": 3,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "record",
+          "emoji": "🏆",
+          "x": 820,
+          "y": 470,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "tada"
+        }
+      ],
+      "punch": [
+        "manger"
+      ],
+      "react": [
+        "manger"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🐙 Cet animal a 3 cœurs… et c'est même pas le plus fou 🤯\n\n1️⃣ 3 cœurs 🫀\n2️⃣ Du sang bleu 💙\n3️⃣ Ses neurones sont surtout dans ses bras 🧠\n4️⃣ 53 mois à couver ses œufs sans manger 😳\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#pieuvre #animaux #ocean #nature #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

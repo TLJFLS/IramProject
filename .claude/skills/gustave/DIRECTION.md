@@ -9,9 +9,19 @@ TikTok viral, pas comme un prof qui prépare un cours : un mini-spectacle animé
   prétentieux, parfois surpris lui-même par ses découvertes. Humour naturel qui ne prend jamais le dessus sur l'info.
 - Expressions-signature récurrentes (à réutiliser dans chaque épisode) :
   - « Attendez… c'est VRAI ça ? » (réaction de surprise)
-  - « Accrochez vos lunettes ! » (avant le fait n° 3)
-  - « Gustave a vérifié. » (après un chiffre fou)
+  - « Accrochez vos lunettes ! » (avant le fait n° 4)
+  - « Gustave a vérifié. » : **toujours à la fin du fait n° 3** (+ autocollant ✅ VÉRIFIÉ + ding)
   - Fin : « Et ça, on ne vous l'apprend pas à l'école ! »
+
+## Règles fixées par l'utilisateur (15/12)
+- **4 faits** par vidéo (plus 3). Le **4e est toujours le plus choquant**.
+- Intro : « C'est Mr. Gustave : 4 faits fous sur X… et attention, le 4e va vous choquer ! »
+- Hook (0–2 s) très impactant : phrase choc qui ne dévoile pas le 4e fait.
+- Fait 4 précédé de « Accrochez vos lunettes ! » (roulement de tambour).
+- Fin : « Et ça, on ne vous l'apprend pas à l'école ! » + « Lequel t'a le plus choqué ? Dis-le en commentaire ! »
+- Sujets variés et qui font réagir (pas de sujets plats comme le kiwi).
+- Générateur d'épisodes au bon format : voir `videos/gustave/*.json` (fruits-menteurs, pieuvres-v2, corps-humain,
+  egypte, espace) ; décors dispo : burst, classroom, market, underwater, body, desert, space, china, port, night, lab.
 
 ## Structure (30–45 s, sans étirer)
 | Temps | Partie | Contenu |

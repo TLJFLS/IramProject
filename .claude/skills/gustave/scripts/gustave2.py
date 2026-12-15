@@ -156,7 +156,99 @@ def bg_classroom(title="", **_):
     return im
 
 
-BGS = {"burst": bg_burst, "china": bg_china, "port": bg_port, "night": bg_night, "lab": bg_lab,
+def _emoji_on(im, e, x, y, size, rot=0):
+    sp = R.emoji_img(e, size)
+    if sp:
+        if rot:
+            sp = sp.rotate(rot, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(sp, (int(x - sp.width / 2), int(y - sp.height / 2)))
+
+
+def bg_market(**_):
+    im = grad((255, 236, 200), (245, 210, 160), 0, 1450)
+    d = ImageDraw.Draw(im)
+    for k in range(0, W, 120):  # store rayé
+        d.rectangle((k, 230, k + 60, 420), fill=(230, 60, 60, 255))
+        d.rectangle((k + 60, 230, k + 120, 420), fill=(255, 250, 240, 255))
+    for k in range(0, W, 60):
+        d.pieslice((k, 390, k + 60, 450), 0, 180, fill=(230, 60, 60, 255) if (k // 60) % 2 == 0 else (255, 250, 240, 255))
+    d.rectangle((0, 1250, W, H), fill=(150, 95, 55, 255))  # étal en bois
+    for y in (1290, 1370, 1450):
+        d.line([(0, y), (W, y)], fill=(120, 75, 40, 255), width=5)
+    r = random.Random(4)
+    for row, (y, fruits) in enumerate([(1235, "🍎🍊🍋🍐🍇🍓🍌🍑🍉🍍"), (1180, "🍓🍒🍎🍊🍋🍐🍇🍌🍑🥭")]):
+        x = -20 + row * 40
+        while x < W + 60:
+            _emoji_on(im, r.choice(list(fruits)), x, y, 110, r.randint(-25, 25))
+            x += 80
+    return im
+
+
+def bg_underwater(**_):
+    im = grad((40, 170, 210), (5, 40, 100), 0, H)
+    rays = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    rd = ImageDraw.Draw(rays)
+    for k in range(6):
+        x = 80 + k * 190
+        rd.polygon([(x, 0), (x + 90, 0), (x + 260, 1500), (x + 120, 1500)], fill=(255, 255, 255, 40))
+    im.alpha_composite(rays.filter(ImageFilter.GaussianBlur(25)))
+    d = ImageDraw.Draw(im)
+    ridge(d, 1500, 90, (215, 190, 130, 255), 9)
+    for sx in (70, 170, 930, 1010):  # algues
+        pts = [(sx + 25 * math.sin(y / 60), y) for y in range(1600, 900, -20)]
+        d.line(pts, fill=(40, 150, 90, 255), width=26)
+    r = random.Random(8)
+    for _ in range(40):
+        x, y, s = r.randint(0, W), r.randint(0, 1500), r.randint(6, 22)
+        d.ellipse((x - s, y - s, x + s, y + s), outline=(200, 240, 255, 255), width=3)
+    return im
+
+
+def bg_body(**_):
+    im = grad((255, 150, 160), (190, 40, 70), 0, H)
+    blobs = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    bd = ImageDraw.Draw(blobs)
+    r = random.Random(12)
+    for _ in range(26):  # globules
+        x, y, s = r.randint(-50, W + 50), r.randint(0, H), r.randint(50, 120)
+        bd.ellipse((x - s, y - s * 0.7, x + s, y + s * 0.7), fill=(230, 50, 70, 200))
+        bd.ellipse((x - s * 0.5, y - s * 0.3, x + s * 0.5, y + s * 0.3), fill=(200, 30, 55, 220))
+    im.alpha_composite(blobs.filter(ImageFilter.GaussianBlur(3)))
+    return im
+
+
+def bg_desert(**_):
+    im = grad((120, 190, 255), (255, 225, 170), 0, 1200)
+    d = ImageDraw.Draw(im)
+    d.ellipse((780, 220, 960, 400), fill=(255, 240, 150, 255))
+    for px, pw, col in [(330, 520, (225, 185, 110)), (760, 360, (205, 160, 90)), (120, 240, (215, 175, 100))]:
+        d.polygon([(px - pw / 2, 1180), (px + pw / 2, 1180), (px, 1180 - pw * 0.65)], fill=col + (255,))
+        d.polygon([(px, 1180 - pw * 0.65), (px + pw / 2, 1180), (px + pw * 0.12, 1180)], fill=tuple(int(c * 0.8) for c in col) + (255,))
+    ridge(d, 1300, 120, (240, 200, 130, 255), 5)
+    d.rectangle((0, 1420, W, H), fill=(230, 185, 115, 255))
+    ridge(d, 1500, 90, (215, 165, 100, 255), 6)
+    return im
+
+
+def bg_space(**_):
+    im = grad((5, 5, 25), (35, 15, 70), 0, H)
+    neb = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    nd = ImageDraw.Draw(neb)
+    nd.ellipse((-200, 300, 700, 1100), fill=(160, 60, 200, 70))
+    nd.ellipse((500, 900, 1300, 1600), fill=(40, 120, 220, 60))
+    im.alpha_composite(neb.filter(ImageFilter.GaussianBlur(120)))
+    d = ImageDraw.Draw(im)
+    r = random.Random(6)
+    for _ in range(220):
+        x, y, s = r.randint(0, W), r.randint(0, H), r.choice([1, 2, 2, 3, 4])
+        d.ellipse((x - s, y - s, x + s, y + s), fill=(255, 255, 240, 255))
+    d.ellipse((760, 1150, 1000, 1390), fill=(230, 170, 90, 255))  # planète à anneaux
+    d.arc((680, 1230, 1080, 1310), 160, 380, fill=(250, 220, 160, 255), width=12)
+    return im
+
+
+BGS = {"market": bg_market, "underwater": bg_underwater, "body": bg_body, "desert": bg_desert, "space": bg_space,
+       "burst": bg_burst, "china": bg_china, "port": bg_port, "night": bg_night, "lab": bg_lab,
        "classroom": bg_classroom}
 
 # ---------- éléments animés ----------

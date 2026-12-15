@@ -1,0 +1,458 @@
+{
+  "slug": "corps-humain",
+  "brand": "M. GUSTAVE · TON CORPS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Tu n'es pas vraiment… humain ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🧍",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "humain",
+          "text": "PAS HUMAIN ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "humain"
+      ],
+      "punch": [
+        "humain"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "TON CORPS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur ton corps…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🧠",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "body",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : le matin, tu es environ un centimètre plus grand que le soir !",
+        "La nuit, ton dos se détasse."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "centimètre",
+          "emoji": "📏",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "centimètre",
+          "text": "+1 CM",
+          "x": 700,
+          "y": 560,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 96,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "matin",
+          "emoji": "🌅",
+          "x": 780,
+          "y": 800,
+          "size": 150,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "emoji",
+          "at": "nuit",
+          "emoji": "🛏️",
+          "x": 300,
+          "y": 820,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "centimètre"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "body",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : ton cœur bat environ cent mille fois par jour.",
+        "Sans aucune pause !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "cœur",
+          "emoji": "🫀",
+          "x": 540,
+          "y": 540,
+          "size": 260,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "cent",
+          "text": "100 000 / JOUR",
+          "x": 540,
+          "y": 790,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 80,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "cent"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "space",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : ton corps brille dans le noir !",
+        "Mais mille fois trop faiblement pour tes yeux.",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "brille",
+          "emoji": "✨",
+          "x": 300,
+          "y": 520,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "brille",
+          "emoji": "🧍",
+          "x": 540,
+          "y": 560,
+          "size": 260,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "sticker",
+          "at": "mille",
+          "text": "x1000 TROP FAIBLE",
+          "x": 540,
+          "y": 760,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 70,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "Gustave",
+          "text": "✅ VÉRIFIÉ",
+          "x": 540,
+          "y": 860,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "brille"
+      ],
+      "react": [
+        "brille"
+      ],
+      "points": []
+    },
+    {
+      "bg": "body",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : il y a plus de bactéries dans ton corps…",
+        "que de cellules humaines ! Environ trente-huit mille milliards."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "bactéries",
+          "emoji": "🦠",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "bactéries+0.2",
+          "emoji": "🦠",
+          "x": 560,
+          "y": 500,
+          "size": 170,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "emoji",
+          "at": "bactéries+0.4",
+          "emoji": "🦠",
+          "x": 800,
+          "y": 580,
+          "size": 190,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "sticker",
+          "at": "humaines",
+          "text": "🦠 > 🧍",
+          "x": 540,
+          "y": 760,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 90,
+          "rot": -3,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "trente",
+          "text": "38 000 MILLIARDS",
+          "x": 540,
+          "y": 940,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 66,
+          "rot": 3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "humaines"
+      ],
+      "react": [
+        "humaines"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🧍 Tu n'es pas vraiment… humain 🤯\n\n1️⃣ Tu es 1 cm plus grand le matin 📏\n2️⃣ Ton cœur bat 100 000 fois par jour 🫀\n3️⃣ Ton corps brille dans le noir ✨\n4️⃣ Tu as plus de bactéries que de cellules humaines 🦠\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#corpshumain #biologie #sante #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

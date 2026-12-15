@@ -1,0 +1,475 @@
+{
+  "slug": "fruits-menteurs",
+  "brand": "M. GUSTAVE · LES FRUITS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Ta fraise te ment depuis toujours ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🍓",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "ment",
+          "text": "LA FRAISE TE MENT ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "ment"
+      ],
+      "punch": [
+        "ment"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES FRUITS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les fruits…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🍌",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "market",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : la fraise n'est PAS une baie…",
+        "mais la banane, si !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "fraise",
+          "emoji": "🍓",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "PAS",
+          "text": "❌ PAS UNE BAIE",
+          "x": 300,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 54,
+          "rot": -5,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "banane",
+          "emoji": "🍌",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "si",
+          "text": "✅ BAIE",
+          "x": 780,
+          "y": 780,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": 4,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "banane"
+      ],
+      "react": [
+        "si"
+      ],
+      "points": []
+    },
+    {
+      "bg": "market",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : les petits grains sur la fraise ?",
+        "Ce sont ses vrais fruits ! Environ deux cents par fraise."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "grains",
+          "emoji": "🍓",
+          "x": 540,
+          "y": 560,
+          "size": 300,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "grains+0.3",
+          "emoji": "🔍",
+          "x": 760,
+          "y": 470,
+          "size": 170,
+          "anim": "pop",
+          "float": false
+        },
+        {
+          "type": "sticker",
+          "at": "deux",
+          "text": "≈ 200 VRAIS FRUITS",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 70,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "vrais"
+      ],
+      "react": [],
+      "points": [
+        "grains"
+      ]
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : la cacahuète n'est pas une noix.",
+        "C'est une légumineuse : la cousine du petit pois !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "cacahuète",
+          "emoji": "🥜",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "noix",
+          "text": "PAS UNE NOIX",
+          "x": 300,
+          "y": 760,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 54,
+          "rot": -4,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "pois",
+          "emoji": "🫛",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "cousine",
+          "text": "COUSINES",
+          "x": 780,
+          "y": 760,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 4
+        },
+        {
+          "type": "sticker",
+          "at": "Gustave",
+          "text": "✅ VÉRIFIÉ",
+          "x": 540,
+          "y": 860,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "cousine"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : la banane est… radioactive !",
+        "À cause de son potassium. Mais pas de panique : il en faudrait des millions d'un coup pour être en danger."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "banane",
+          "emoji": "🍌",
+          "x": 540,
+          "y": 560,
+          "size": 280,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "radioactive",
+          "emoji": "☢️",
+          "x": 820,
+          "y": 470,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "potassium",
+          "text": "POTASSIUM 40",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "millions",
+          "text": "des MILLIONS d'un coup",
+          "x": 540,
+          "y": 800,
+          "color": "#2ecc71",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": 3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "radioactive"
+      ],
+      "react": [
+        "radioactive"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🍓 Ta fraise te ment depuis toujours 🤯\n\n1️⃣ La fraise n'est pas une baie… la banane, si 🍌\n2️⃣ Les grains de la fraise sont ses vrais fruits\n3️⃣ La cacahuète est la cousine du petit pois 🥜\n4️⃣ La banane est radioactive ☢️\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#fruit #fraise #banane #botanique #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
