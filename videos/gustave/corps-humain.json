@@ -286,16 +286,16 @@
           "sfx": "ding"
         },
         {
-          "type": "sticker",
+          "type": "stamp",
           "at": "Gustave",
-          "text": "✅ VÉRIFIÉ",
-          "x": 540,
-          "y": 860,
-          "color": "#2ecc71",
-          "fg": "#ffffff",
-          "size": 72,
-          "rot": -3,
-          "sfx": "ding"
+          "text": "✓ VÉRIFIÉ",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
         }
       ],
       "punch": [

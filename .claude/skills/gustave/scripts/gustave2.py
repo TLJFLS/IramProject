@@ -153,6 +153,7 @@ def bg_lab(**_):
 
 def bg_classroom(title="", **_):
     im = G.classroom(title)
+    G.clock_hands(im, 3.0)
     return im
 
 
@@ -486,7 +487,7 @@ def build(ep, tmp):
             d = len(a) / SR
             G.SCRIPT.append((t, t + d, text, starts))
             for w, st in zip(G.display_words(text), starts):
-                words.append((t + st, G._norm(w)))
+                words.append((t + st, G._norm(w), G._norm(re.split("[’']", w)[-1])))
             audio.append((t, a))
             t += d + sc.get("gap", 0.08)
         t += sc.get("pad", 0.25)
@@ -496,8 +497,8 @@ def build(ep, tmp):
                 return _s0 + v
             target = G._norm(v.split("+")[0])
             off = float(v.split("+")[1]) if "+" in v else 0.0
-            for tw, w in _w:
-                if w.startswith(target) or target.startswith(w) and len(w) > 2:
+            for tw, w, w2 in _w:  # w2 : sans l'élision (« l'iPhone » -> « iphone »)
+                if any(x.startswith(target) or (target.startswith(x) and len(x) > 2) for x in (w, w2) if x):
                     return tw + off
             print(f"  ! mot introuvable « {v} », pris au début de la scène", flush=True)
             return _s0 + off

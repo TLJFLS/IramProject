@@ -44,7 +44,7 @@ def episode(slug, brand, theme, hook, hook_emoji, hook_sticker, facts, caption, 
              "points": f.get("points", [])}
         if i == 2:  # gimmick
             s["lines"].append("Gustave a vérifié.")
-            s["elements"].append(stk("✅ VÉRIFIÉ", "Gustave", 540, 860, "#2ecc71", "#ffffff", 72, -3, sfx="ding"))
+            s["elements"].append(E("stamp", "Gustave", text="✓ VÉRIFIÉ", x=780, y=430, color="#1f9a4a", size=64, rot=-10, anim="stamp", sfx="stamp"))
         if i == 3:
             s["lines"].insert(0, {"say": "Accrochez vos lunettes !", "pitch": "+10Hz"})
             s["elements"].insert(0, emo("👓", "lunettes", 540, 520, 220, until="Numéro", sfx="drumroll", float=False))
@@ -79,7 +79,7 @@ episode("fruits-menteurs", "M. GUSTAVE · LES FRUITS", "les fruits",
              "punch": ["cousine"]},
             {"bg": "lab", "lines": ["Numéro 4 : la banane est… radioactive !", "À cause de son potassium. Mais pas de panique : il en faudrait des millions d'un coup pour être en danger."],
              "els": [emo("🍌", "banane", 540, 560, 280, sfx="pop"), emo("☢️", "radioactive", 820, 470, 170, sfx="boing"),
-                     stk("POTASSIUM 40", "potassium", 540, 800, "#ffd23c", size=66, sfx="pop"),
+                     stk("POTASSIUM 40", "potassium", 540, 800, "#ffd23c", size=66, sfx="pop", until="millions"),
                      stk("des MILLIONS d'un coup", "millions", 540, 800, "#2ecc71", "#ffffff", 60, 3, sfx="ding")],
              "punch": ["radioactive"], "react": ["radioactive"]},
         ],
@@ -135,7 +135,7 @@ episode("corps-humain", "M. GUSTAVE · TON CORPS", "ton corps",
         ("🧠", "😱"))
 
 episode("egypte", "M. GUSTAVE · L'ÉGYPTE", "l'Égypte",
-        "Cléopâtre a vécu plus près de toi… que des pyramides ! 🤯", "🔺", ("CLÉOPÂTRE ?!", "Cléopâtre"),
+        "Cléopâtre a vécu plus près de toi… que des pyramides ! 🤯", "👑", ("CLÉOPÂTRE ?!", "Cléopâtre"),
         [
             {"bg": "desert", "lines": ["Numéro 1 : la grande pyramide a été construite environ 2 500 ans avant Cléopâtre.", "Cléopâtre est plus proche de l'iPhone !"],
              "els": [emo("🔺", "pyramide", 300, 560, 220, sfx="pop"), stk("2 500 ANS AVANT", "2", 540, 790, "#ffd23c", size=72, sfx="ding"),
@@ -155,7 +155,7 @@ episode("egypte", "M. GUSTAVE · L'ÉGYPTE", "l'Égypte",
              "punch": ["momies"], "react": ["momies"]},
         ],
         "🔺 Cléopâtre a vécu plus près de toi que des pyramides 🤯\n\n1️⃣ Cléopâtre est plus proche de l'iPhone que des pyramides 📱\n2️⃣ La pyramide était blanche et brillante ✨\n3️⃣ Plus haut monument du monde pendant 3 800 ans 🏆\n4️⃣ En Europe, on a mangé des momies 🧟\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\n" + ABO + "\n\n#egypte #histoire #pyramides #cleopatre " + TAGS,
-        ("🔺", "😱"))
+        ("🐫", "😱"))
 
 episode("espace", "M. GUSTAVE · L'ESPACE", "l'espace",
         "Sur Vénus, une journée dure plus longtemps qu'une année ! 🤯", "🪐", ("VÉNUS ?!", "Vénus"),
