@@ -8,6 +8,10 @@ description: Génère des vidéos TikTok éducatives avec Mr. Gustave (petit pro
 L'utilisateur donne un ou plusieurs sujets (« 5 vidéos : les requins, les pyramides, le cerveau… »).
 Pour chaque sujet tu produis un MP4 prêt à poster + sa description. Pas de questions, sauf sujet incompréhensible.
 
+**Depuis le 15/12 : appliquer d'abord la direction artistique v2 de `DIRECTION.md`** (mini-spectacle de 30–45 s,
+Gustave projeté dans le sujet, tableau de production + titres/hashtags/miniature). Elle prime sur les règles
+ci-dessous en cas de conflit (durée, structure, ton).
+
 ## Étapes (pour chaque sujet)
 
 1. **Rechercher** 3 faits surprenants et **vérifiés** (WebSearch si disponible ; sinon uniquement des faits
