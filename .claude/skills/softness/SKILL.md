@@ -115,6 +115,10 @@ Jeux ajoutés :
   en diagonale ; au-dessus du goulot la pâte épouse le cône (`FUN_K`) ; dur, l'objet reste coincé dans le cône ;
   mou, il coule en boudin par le goulot jusqu'au trou du socle. Verre sans ombre (`visible_shadow = False`).
 
+- `pics` (15/12) : planche à clous, plaque d'acier percée hérissée de ~250 pics dorés (un seul maillage partagé),
+  4 pieds dorés ; dur, l'objet repose sur les pointes ; mou, il s'enfonce (`st["lift"]`, enveloppe `state()`),
+  les clous le transpercent et la pâte passe par le trou central.
+
 ## Publication manuelle
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :

@@ -52,6 +52,7 @@ WORM = []                        # boudin de pâte qui voyage dans le tuyau
 TRAMP_Z, TRAMP_R, TRAMP_HOLE = 1.5, 1.3, 0.22  # trampoline : hauteur de la toile, rayon, trou central
 FUN_NECK, FUN_GAP, FUN_TOP, FUN_RIM = 2.2, 0.2, 3.3, 1.25  # entonnoir : haut du goulot, rayon du goulot, bord, rayon du bord
 FUN_K = (FUN_RIM - FUN_GAP) / (FUN_TOP - FUN_NECK)          # pente du cône (rayon gagné par unité de hauteur)
+PICS_Z, PICS_H, PICS_GAP = 1.6, 0.38, 0.4  # planche à clous : dessus de la plaque, hauteur des pics, rayon du trou
 TRAMP = []                       # toile élastique + bague du trou (déformées à chaque image)
 
 
@@ -209,6 +210,8 @@ def set_game(game):
         PLANE, GAP = SAB_NECK, SAB_HOLE
     elif game == "entonnoir":  # grand entonnoir de verre : la pâte molle coule par le goulot jusqu'au trou
         PLANE, GAP = FUN_NECK, FUN_GAP
+    elif game == "pics":  # planche à clous dorés : dure, l'objet repose sur les pointes ; molle, il s'empale et passe
+        PLANE, GAP = PICS_Z, PICS_GAP
     elif game == "trampoline":  # toile élastique percée au centre : dure, l'objet rebondit ; molle, il passe
         PLANE, GAP = TRAMP_Z, TRAMP_HOLE
     elif game in ("tuyaux", "spirale", "escalier"):  # la pâte part en boudin dans un long tuyau de verre courbé
@@ -468,6 +471,20 @@ def state(s, t):
     return st
 
 
+_state_raw = state
+
+
+def state(s, t):
+    st = _state_raw(s, t)
+    if GAME == "pics":  # hauteur des pointes sous l'objet : il s'enfonce entre les clous s'il est mou
+        tau = t - math.sqrt(2 * 1.25 / 9.8)
+        sink = 0.0
+        if st["hit"] and not st["free"] and s >= 0.25:
+            sink = min(1.0, (s - 0.25) / 0.45) * ease(tau / 0.35)
+        st["lift"] = PICS_H * (1 - sink)
+    return st
+
+
 def deform(st):
     """Position de chaque sommet (N x 3) pour un état donné."""
     if st["free"] or not st["hit"]:
@@ -524,6 +541,8 @@ def deform(st):
         nip = (z < PLANE) & (z > GEAR_Z - GEAR_R * 0.9)
         kx = np.where(nip, np.minimum(1.0, GAP / np.maximum(rad, 1e-4)), 1.0)
         rad = np.where(nip, np.minimum(rad * 1.25, 0.6), rad)
+    if GAME == "pics":  # la partie au-dessus de la plaque est portée par les pointes
+        z = np.where(z >= PLANE - 1e-6, z + st.get("lift", 0.0), z)
     if GAME == "entonnoir":  # au-dessus du goulot, la pâte épouse le cône de l'entonnoir
         rad = np.where(z >= PLANE, np.minimum(rad, GAP * 0.95 + (z - PLANE) * FUN_K * 0.97), rad)
     x = COS * rad * kx + st["jx"]
@@ -803,6 +822,49 @@ def build_scene(color, res, samples):
                 rot = (math.pi / 2, 0, 0) if axis == 0 else (0, math.pi / 2, 0)
                 bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=2.54, location=loc, rotation=rot)
                 bpy.context.object.data.materials.append(gold)
+    if GAME == "pics":  # plaque d'acier sombre percée, forêt de pics dorés, 4 pieds dorés
+        steel = mat("acier_sombre", (0.2, 0.2, 0.24), 0.3, 1.0)
+        th = 0.16
+        bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=1.3, depth=th, location=(0, 0, PICS_Z - th / 2))
+        plate = bpy.context.object
+        bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=PICS_GAP, depth=1, location=(0, 0, PICS_Z))
+        hc = bpy.context.object
+        pm = plate.modifiers.new("trou", "BOOLEAN")
+        pm.operation, pm.object = "DIFFERENCE", hc
+        bpy.context.view_layer.objects.active = plate
+        bpy.ops.object.modifier_apply(modifier="trou")
+        bpy.data.objects.remove(hc)
+        plate.data.materials.append(steel)
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.3, minor_radius=0.05, major_segments=128, location=(0, 0, PICS_Z - th / 2))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_torus_add(major_radius=PICS_GAP + 0.01, minor_radius=0.03, major_segments=64, location=(0, 0, PICS_Z))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        bpy.ops.mesh.primitive_cone_add(vertices=16, radius1=0.045, radius2=0.0, depth=PICS_H, location=(0, 0, 0))
+        cone = bpy.context.object
+        cone.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
+        sp_ = 0.16
+        n_ = 0
+        for i in range(-9, 10):
+            for j in range(-9, 10):
+                x0 = (i + 0.5 * (j % 2)) * sp_
+                y0 = j * sp_ * 0.87
+                rr = math.hypot(x0, y0)
+                if rr < PICS_GAP + 0.07 or rr > 1.2:
+                    continue
+                ob = cone if n_ == 0 else bpy.data.objects.new("pic", cone.data)
+                if n_:
+                    sc.collection.objects.link(ob)
+                ob.location = (x0, y0, PICS_Z + PICS_H / 2)
+                n_ += 1
+        for k in range(4):
+            a = math.pi / 4 + k * math.pi / 2
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.07, depth=PICS_Z - th,
+                                                location=(1.12 * math.cos(a), 1.12 * math.sin(a), (PICS_Z - th) / 2))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
     if GAME == "entonnoir":  # entonnoir de verre clair (cône + goulot), bord et bague dorés, 3 pieds dorés
         fglass = bpy.data.materials.new("verre")
         fglass.use_nodes = True
@@ -1218,12 +1280,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 4.9) if GAME == "pics" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1544,7 +1606,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
