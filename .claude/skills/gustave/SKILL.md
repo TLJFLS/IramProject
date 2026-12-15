@@ -12,6 +12,13 @@ Pour chaque sujet tu produis un MP4 prêt à poster + sa description. Pas de que
 Gustave projeté dans le sujet, tableau de production + titres/hashtags/miniature). Elle prime sur les règles
 ci-dessous en cas de conflit (durée, structure, ton).
 
+**Moteur v2 (mini-spectacle)** : `scripts/gustave2.py` + épisode « scènes » (modèle : `videos/gustave/kiwi.json`).
+Chaque scène : `bg` (burst, classroom, china, port, night, lab — ajouter un décor dans `BGS` si besoin), `lines`
+(texte ou {say, pitch, rate}), `gustave` (x, y, scale, enter jump/slide/fall, flip, float), `elements` (emoji,
+sticker, stamp, cross, bars, kiwibird ; `at` = secondes ou mot prononcé, `sfx` = whoosh/pop/ding/boing/stamp/
+scratch/drumroll/tada/gasp), `react`, `punch`, `points`, `badge`, `transition` (whip/flash/cut).
+`python3 .claude/skills/gustave/scripts/gustave2.py videos/gustave/<slug>.json --out-dir videos/gustave` (≈ 3 min).
+
 ## Étapes (pour chaque sujet)
 
 1. **Rechercher** 3 faits surprenants et **vérifiés** (WebSearch si disponible ; sinon uniquement des faits
