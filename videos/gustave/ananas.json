@@ -1,0 +1,477 @@
+{
+  "slug": "ananas",
+  "brand": "M. GUSTAVE · L'ANANAS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Quand tu manges un ananas… lui aussi te mange ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🍍",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "mange",
+          "text": "IL TE MANGE ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "mange"
+      ],
+      "punch": [
+        "mange"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "L'ANANAS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur l'ananas…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🍍",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "market",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : l'ananas n'est pas UN fruit…",
+        "c'est jusqu'à deux cents petites baies soudées ensemble !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "ananas",
+          "emoji": "🍍",
+          "x": 540,
+          "y": 560,
+          "size": 300,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "fruit",
+          "text": "PAS UN FRUIT",
+          "x": 540,
+          "y": 800,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -4,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "baies",
+          "text": "≈ 200 BAIES SOUDÉES",
+          "x": 540,
+          "y": 960,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": 3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "baies"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : il faut presque deux ans pour faire pousser un seul ananas.",
+        "Et le plant n'en donne qu'un à la fois !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "pousser",
+          "emoji": "🌱",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "ans",
+          "emoji": "⏳",
+          "x": 780,
+          "y": 540,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "ans",
+          "text": "≈ 2 ANS",
+          "x": 540,
+          "y": 780,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 96,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "un",
+          "text": "1 SEUL ANANAS 🍍",
+          "x": 540,
+          "y": 960,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 60,
+          "rot": 3
+        }
+      ],
+      "punch": [
+        "ans"
+      ],
+      "react": [
+        "seul"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : au 18e siècle en Angleterre, on LOUAIT des ananas…",
+        "juste pour frimer en soirée !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "LOUAIT",
+          "emoji": "🍍",
+          "x": 540,
+          "y": 520,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "Angleterre",
+          "emoji": "🎩",
+          "x": 280,
+          "y": 560,
+          "size": 180,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "LOUAIT",
+          "text": "ANANAS À LOUER",
+          "x": 540,
+          "y": 780,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -3,
+          "sfx": "stamp"
+        },
+        {
+          "type": "emoji",
+          "at": "frimer",
+          "emoji": "💎",
+          "x": 800,
+          "y": 820,
+          "size": 170,
+          "anim": "pop",
+          "float": true,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "LOUAIT"
+      ],
+      "react": [
+        "frimer"
+      ],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : l'ananas contient une enzyme, la bromélaïne…",
+        "qui attaque les protéines de ta bouche. C'est pour ça que ta langue picote : il te mange un peu !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "enzyme",
+          "emoji": "🍍",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "langue",
+          "emoji": "👅",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "bromélaïne",
+          "text": "BROMÉLAÏNE",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding",
+          "until": "langue"
+        },
+        {
+          "type": "sticker",
+          "at": "mange",
+          "text": "IL TE MANGE 😱",
+          "x": 540,
+          "y": 800,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 76,
+          "rot": 3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "mange"
+      ],
+      "react": [
+        "mange"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🍍 Quand tu manges un ananas… il te mange aussi 🤯\n\n1️⃣ L'ananas = jusqu'à 200 baies soudées\n2️⃣ Presque 2 ans pour en faire pousser un ⏳\n3️⃣ Au 18e siècle, on LOUAIT des ananas pour frimer 🎩\n4️⃣ Sa bromélaïne attaque ta langue 👅\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#ananas #fruit #nourriture #histoire #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

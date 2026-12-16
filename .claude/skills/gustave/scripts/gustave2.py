@@ -248,9 +248,25 @@ def bg_space(**_):
     return im
 
 
+def bg_jungle(**_):
+    im = grad((150, 215, 120), (40, 110, 50), 0, H)
+    d = ImageDraw.Draw(im)
+    for tx in (60, 300, 820, 1010):  # troncs
+        d.rectangle((tx - 34, 0, tx + 34, 1450), fill=(95, 65, 40, 255))
+    r = random.Random(11)
+    for _ in range(26):  # feuillage
+        x, y, s = r.randint(-40, W + 40), r.randint(-60, 320), r.randint(90, 170)
+        d.ellipse((x - s, y - s, x + s, y + s), fill=(r.randint(30, 60), r.randint(120, 160), r.randint(40, 70), 255))
+    ridge(d, 1420, 60, (120, 80, 45, 255), 5)
+    for _ in range(30):  # feuilles au sol
+        x, y = r.randint(0, W), r.randint(1440, 1900)
+        d.ellipse((x - 40, y - 16, x + 40, y + 16), fill=(r.randint(60, 120), r.randint(130, 170), 50, 255))
+    return im
+
+
 BGS = {"market": bg_market, "underwater": bg_underwater, "body": bg_body, "desert": bg_desert, "space": bg_space,
        "burst": bg_burst, "china": bg_china, "port": bg_port, "night": bg_night, "lab": bg_lab,
-       "classroom": bg_classroom}
+       "classroom": bg_classroom, "jungle": bg_jungle}
 
 # ---------- éléments animés ----------
 

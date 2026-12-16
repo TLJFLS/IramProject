@@ -1,0 +1,481 @@
+{
+  "slug": "fourmis",
+  "brand": "M. GUSTAVE · LES FOURMIS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Il y a deux millions et demi de fourmis… rien que pour toi ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐜",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "millions",
+          "text": "2,5 MILLIONS ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "millions"
+      ],
+      "punch": [
+        "millions"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES FOURMIS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les fourmis…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🐜",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : il y a environ vingt millions de milliards de fourmis sur Terre.",
+        "Plus que les oiseaux et les mammifères sauvages réunis, en poids !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "fourmis",
+          "emoji": "🐜",
+          "x": 300,
+          "y": 560,
+          "size": 180,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "fourmis+0.2",
+          "emoji": "🐜",
+          "x": 540,
+          "y": 520,
+          "size": 160,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "emoji",
+          "at": "fourmis+0.4",
+          "emoji": "🐜",
+          "x": 780,
+          "y": 580,
+          "size": 170,
+          "anim": "pop",
+          "float": true
+        },
+        {
+          "type": "sticker",
+          "at": "vingt",
+          "text": "20 000 000 000 000 000",
+          "x": 540,
+          "y": 780,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 54,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "oiseaux",
+          "emoji": "🐦",
+          "x": 300,
+          "y": 960,
+          "size": 150,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "mammifères",
+          "emoji": "🦁",
+          "x": 780,
+          "y": 960,
+          "size": 150,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "poids"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : les fourmis n'ont pas de poumons !",
+        "Elles respirent par de petits trous sur les côtés du corps."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "poumons",
+          "emoji": "🫁",
+          "x": 540,
+          "y": 540,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "poumons",
+          "text": "PAS DE POUMONS",
+          "x": 540,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -3
+        },
+        {
+          "type": "sticker",
+          "at": "trous",
+          "text": "DES PETITS TROUS 🕳️",
+          "x": 540,
+          "y": 950,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 60,
+          "rot": 3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "poumons"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : certaines cultivent des champignons…",
+        "depuis plus de cinquante millions d'années. Bien avant nous !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "champignons",
+          "emoji": "🍄",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "cultivent",
+          "emoji": "👩‍🌾",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "cinquante",
+          "text": "50 MILLIONS D'ANNÉES",
+          "x": 540,
+          "y": 790,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "cinquante"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : à Bornéo, des fourmis… EXPLOSENT !",
+        "Elles se font éclater pour asperger l'ennemi de colle toxique."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "Bornéo",
+          "emoji": "🐜",
+          "x": 540,
+          "y": 560,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop",
+          "until": "EXPLOSENT"
+        },
+        {
+          "type": "emoji",
+          "at": "EXPLOSENT",
+          "emoji": "💥",
+          "x": 540,
+          "y": 560,
+          "size": 320,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "EXPLOSENT",
+          "text": "ELLES EXPLOSENT 💥",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -3,
+          "sfx": "stamp"
+        },
+        {
+          "type": "sticker",
+          "at": "colle",
+          "text": "COLLE TOXIQUE ☠️",
+          "x": 540,
+          "y": 980,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": 3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "EXPLOSENT"
+      ],
+      "react": [
+        "EXPLOSENT"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🐜 Il y a 2,5 millions de fourmis… rien que pour toi 🤯\n\n1️⃣ 20 millions de milliards de fourmis sur Terre\n2️⃣ Elles n'ont pas de poumons 🫁\n3️⃣ Elles cultivent des champignons depuis 50 millions d'années 🍄\n4️⃣ À Bornéo, des fourmis explosent 💥\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#fourmis #animaux #insectes #nature #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

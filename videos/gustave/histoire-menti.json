@@ -1,0 +1,466 @@
+{
+  "slug": "histoire-menti",
+  "brand": "M. GUSTAVE · L'HISTOIRE",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "L'Histoire t'a menti… et tu y as cru ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "📜",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "menti",
+          "text": "ON T'A MENTI ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "menti"
+      ],
+      "punch": [
+        "menti"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "L'HISTOIRE"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur l'Histoire…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "📜",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : Napoléon n'était PAS petit !",
+        "Environ un mètre soixante-neuf : la taille normale de l'époque."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Napoléon",
+          "emoji": "🎖️",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "PAS",
+          "text": "PAS PETIT",
+          "x": 300,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 64,
+          "rot": -4,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "mètre",
+          "text": "≈ 1,69 m",
+          "x": 760,
+          "y": 560,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 90,
+          "rot": 4,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "PAS"
+      ],
+      "react": [
+        "normale"
+      ],
+      "points": []
+    },
+    {
+      "bg": "port",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : les Vikings n'avaient pas de cornes sur leurs casques.",
+        "C'est un costumier d'opéra qui les a inventées, en 1876 !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Vikings",
+          "emoji": "⛵",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "cornes",
+          "text": "PAS DE CORNES",
+          "x": 540,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": 3,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "opéra",
+          "emoji": "🎭",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "1876",
+          "text": "1876",
+          "x": 780,
+          "y": 960,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -4,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "opéra"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : Einstein n'a jamais raté les maths.",
+        "Avant quinze ans, il maîtrisait déjà le calcul intégral !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Einstein",
+          "emoji": "🧠",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "raté",
+          "text": "JAMAIS RATÉ",
+          "x": 300,
+          "y": 780,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": -4,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "quinze",
+          "text": "∫ AVANT 15 ANS",
+          "x": 760,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 64,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "quinze"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "desert",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : des Romains se rinçaient la bouche… avec de l'urine, pour blanchir leurs dents !",
+        "Et l'empereur Vespasien a même taxé l'urine."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "Romains",
+          "emoji": "🏛️",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "dents",
+          "emoji": "🦷",
+          "x": 780,
+          "y": 540,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "urine",
+          "text": "URINE 🤢",
+          "x": 540,
+          "y": 790,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "gasp",
+          "until": "Vespasien"
+        },
+        {
+          "type": "sticker",
+          "at": "taxé",
+          "text": "TAXE SUR L'URINE 💰",
+          "x": 540,
+          "y": 790,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 64,
+          "rot": 3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "urine"
+      ],
+      "react": [
+        "urine"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "📜 L'Histoire t'a menti… et tu y as cru 🤯\n\n1️⃣ Napoléon n'était pas petit (≈ 1,69 m) 🎖️\n2️⃣ Les Vikings n'avaient pas de cornes ⛵\n3️⃣ Einstein n'a jamais raté les maths 🧠\n4️⃣ Des Romains se rinçaient les dents à l'urine 🦷\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#histoire #napoleon #vikings #rome #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
