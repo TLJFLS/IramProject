@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -17,7 +17,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   sur le bord ; molle, elle s'étire en ruban qui tourbillonne vers le goulot et tombe dans le trou.
 - [x] **presse** (fait 09/12) : presse hydraulique dorée qui descend sur l'objet posé sur une plaque percée ; dure, la presse
   s'arrête ; molle, la pâte jaillit par les trous (inspiration : vidéos « hydraulic press vs »).
-- [ ] **rouleaux** : deux rouleaux de pâtissier en marbre qui laminent l'objet en feuille de plus en plus fine.
+- [x] **rouleaux** (fait 16/12) : deux rouleaux de pâtissier en marbre qui laminent l'objet en feuille de plus en plus fine.
 - [ ] **hachoir** : grille de hachoir à viande ; la pâte ressort en dizaines de petits boudins qui s'enroulent.
 - [x] **pics** (fait 15/12) : planche de clous dorés ; dure, l'objet rebondit ; molle, il s'enfonce et passe entre les pics.
 - [ ] **ventilateur** : hélice qui tourne sous une grille ; la pâte molle est découpée en tranches qui volent.
@@ -59,3 +59,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   découpe la gelée en deux moitiés qui glissent dans le trou (inspiration : « Jello Soft Body Progressive Cutting », Vimeo).
 - [ ] **pyramide de gelée** : l'objet est une pyramide translucide qu'une presse écrase lentement ; molle, elle
   s'étale et coule par les bords (inspiration : « hydraulic press compresses translucent jelly pyramid », Dailymotion).
+- [ ] **pâte à nouilles** : l'objet passe dans une machine à pâtes dorée et ressort en larges rubans ondulés
+  (inspiration : vidéos « pasta machine satisfying » / ASMR de laminage de pâte).
+- [ ] **bille sur fil** : l'objet tombe sur un fil d'or tendu ; dur, il rebondit comme sur une corde ; mou, le fil le
+  traverse et le coupe en deux moitiés qui tombent (inspiration : « wire cutter soft body » satisfying).

@@ -198,7 +198,7 @@ def set_game(game):
     GAME = game
     if game == "tube":
         PLANE, GAP = TUBE_TOP, TUBE_IN
-    elif game == "engrenages":  # l'objet repose dans le creux entre les deux engrenages
+    elif game in ("engrenages", "rouleaux"):  # l'objet repose dans le creux entre les deux engrenages
         PLANE = GEAR_Z + math.sqrt((GEAR_R + R0) ** 2 - GEAR_X ** 2) - R0
         GAP = 0.09
     elif game == "etoile":  # plaque percée d'une étoile : la pâte ressort en boudin étoilé
@@ -607,7 +607,7 @@ def deform(st):
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
     kx = np.ones_like(rad)
-    if GAME == "engrenages" and not (st["free"] or not st["hit"]):
+    if GAME in ("engrenages", "rouleaux") and not (st["free"] or not st["hit"]):
         # entre les engrenages la pâte est laminée : très fine en x, large en y
         nip = (z < PLANE) & (z > GEAR_Z - GEAR_R * 0.9)
         kx = np.where(nip, np.minimum(1.0, GAP / np.maximum(rad, 1e-4)), 1.0)
@@ -815,6 +815,52 @@ def build_scene(color, res, samples):
             bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.045, depth=GEAR_Z - GEAR_R * 0.6,
                                                 location=(side * GEAR_X, -0.5, (GEAR_Z - GEAR_R * 0.6) / 2))
             bpy.context.object.data.materials.append(chrome)
+    if GAME == "rouleaux":  # deux rouleaux de pâtissier en marbre blanc veiné, poignées et bagues dorées
+        wm = bpy.data.materials.new("marbre_blanc")
+        wm.use_nodes = True
+        nt = wm.node_tree
+        b = nt.nodes["Principled BSDF"]
+        b.inputs["Roughness"].default_value = 0.18
+        n = nt.nodes.new("ShaderNodeTexNoise")
+        n.inputs["Scale"].default_value = 2.2
+        n.inputs["Detail"].default_value = 15
+        n.inputs["Distortion"].default_value = 3.5
+        ramp = nt.nodes.new("ShaderNodeValToRGB")
+        ramp.color_ramp.elements[0].color = (0.25, 0.26, 0.3, 1)
+        ramp.color_ramp.elements[1].color = (0.95, 0.95, 0.96, 1)
+        ramp.color_ramp.elements[0].position = 0.47
+        ramp.color_ramp.elements[1].position = 0.53
+        tc = nt.nodes.new("ShaderNodeTexCoord")
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+        nt.links.new(n.outputs["Fac"], ramp.inputs["Fac"])
+        nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+        for side in (-1, 1):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=96, radius=GEAR_R, depth=2.1, location=(side * GEAR_X, 0, GEAR_Z),
+                                                rotation=(math.pi / 2, 0, 0))
+            r = bpy.context.object
+            r.data.materials.append(wm)
+            bpy.ops.object.shade_smooth()
+            bev = r.modifiers.new("bev", "BEVEL")
+            bev.width, bev.segments = 0.06, 4
+            r["sens"] = side
+            blades.append(r)
+            for yy in (-1.0, 1.0):  # bagues dorées aux bouts
+                bpy.ops.mesh.primitive_torus_add(major_radius=GEAR_R - 0.02, minor_radius=0.045, location=(side * GEAR_X, yy * 0.95, GEAR_Z),
+                                                 rotation=(math.pi / 2, 0, 0))
+                bpy.context.object.data.materials.append(gold)
+            # axe + poignées dorées
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.09, depth=3.3, location=(side * GEAR_X, 0, GEAR_Z),
+                                                rotation=(math.pi / 2, 0, 0))
+            bpy.context.object.data.materials.append(gold)
+            for yy in (-1, 1):
+                bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.17, depth=0.55, location=(side * GEAR_X, yy * 1.6, GEAR_Z),
+                                                    rotation=(math.pi / 2, 0, 0))
+                h = bpy.context.object
+                h.data.materials.append(gold)
+                bpy.ops.object.shade_smooth()
+                bpy.ops.mesh.primitive_cylinder_add(vertices=16, radius=0.05, depth=GEAR_Z,
+                                                    location=(side * GEAR_X, yy * 1.6, GEAR_Z / 2))
+                bpy.context.object.data.materials.append(chrome)
     if GAME == "tamis":  # passoire : plaque percée de 19 petits trous
         plate_mat = mat("plaque", (0.95, 0.95, 0.97), 0.15, 1.0)
         th = SIEVE_TH
@@ -1439,10 +1485,13 @@ def build_scene(color, res, samples):
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.75 if GAME in ("tube", "engrenages", "etoile", "coeur", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.75 if GAME in ("tube", "engrenages", "rouleaux", "etoile", "coeur", "tamis") else 1.45))
     if GAME == "catapulte":  # cadrage décalé pour voir la bascule et toute la hauteur du tube
         camo.location = (0.25, -8.6, 3.0)
         target = Vector((0.25, 0, 2.4))
+    if GAME == "rouleaux":  # vue de trois quarts pour voir la longueur des rouleaux
+        camo.location = (-3.4, -7.4, 4.3)
+        target = Vector((0, 0, 1.55))
     camo.rotation_euler = (target - camo.location).to_track_quat("-Z", "Y").to_euler()
     sc.render.engine = "CYCLES"
     sc.cycles.device = "CPU"
@@ -1598,7 +1647,7 @@ def render_frame(cap, blades, s, t, gt, path):
         ring.location.z = zb + 0.16
         rod.location.z = zb + 0.32 + 4.0
     for k, b in enumerate(blades):
-        if GAME == "engrenages":
+        if GAME in ("engrenages", "rouleaux"):
             b.rotation_euler.y = b["sens"] * gt * 2.2 + (0.2 if b["sens"] > 0 else 0.0)
         else:
             b.rotation_euler.z = (1 if k % 2 else -1) * gt * 9.0
@@ -1783,7 +1832,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

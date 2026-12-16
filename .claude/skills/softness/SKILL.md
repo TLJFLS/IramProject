@@ -128,3 +128,6 @@ Jeux ajoutés :
 
 Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description type :
 « 0 % à 100 % de softness 😳 Laquelle est la plus satisfaisante ? #satisfying #blender #3d #asmr #softness »
+
+- `rouleaux` (16/12) : deux rouleaux de pâtissier en marbre blanc veiné (bagues, axes et poignées dorés) qui tournent
+  en sens inverse au-dessus du trou ; même mécanique que `engrenages` (la pâte est laminée en x) ; vue de trois quarts.
