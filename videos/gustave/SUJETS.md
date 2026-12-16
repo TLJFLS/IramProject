@@ -12,14 +12,17 @@ Ne jamais refaire un sujet déjà fait. Sujets variés qui font réagir (pas de 
 | 15/12 | La pieuvre | pieuvres-v2 | non |
 | 15/12 | L'Égypte | egypte | non |
 | 15/12 | L'espace | espace | non |
+| 16/12 | L'ananas | ananas | non |
+| 16/12 | L'Histoire t'a menti | histoire-menti | non |
+| 16/12 | Les fourmis | fourmis | non |
 
 Anciens (v1, à ne pas refaire tels quels) : requins, bananes, café, cerveau, chats, chocolat, miel, pieuvres, pizza,
 pyramides, volcans.
 
 ## Idées à piocher
-- L'ananas qui te mange (bromélaïne) · les noix de cajou toxiques dans leur coque · le pamplemousse et les médicaments
-- Napoléon n'était pas petit · les Vikings n'avaient pas de cornes · les dinosaures et les poules
-- Les abeilles · les fourmis · les requins (v2) · les chats (v2) · les chiens · les dauphins · les éléphants
+les noix de cajou toxiques dans leur coque · le pamplemousse et les médicaments
+- Les dinosaures et les poules
+- Les abeilles · les requins (v2) · les chats (v2) · les chiens · les dauphins · les éléphants
 - Le sommeil · les rêves · les yeux · la peau · le cerveau (v2)
 - Le chocolat (v2) · le café (v2) · le sucre · le sel · le McDo · le Coca-Cola
 - Les volcans (v2) · la foudre · les océans · l'Antarctique · le Titanic · la Tour Eiffel · Paris · l'argent
