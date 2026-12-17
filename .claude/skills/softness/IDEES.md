@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -25,7 +25,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [x] **sablier** (fait 11/12) : sablier de verre au col étroit ; la pâte molle s'écoule comme du miel du haut vers le bas.
 - [ ] **toboggan** : toboggan ouvert avec bosses et looping ; la pâte molle glisse en ruban jusqu'au trou.
 - [x] **trampoline** (fait 12/12) : filet élastique avec un trou au centre ; dure, rebonds ; molle, elle s'étire et passe.
-- [ ] **anneau** : anneau doré qui descend le long de l'objet et l'étrangle ; molle, la pâte gonfle en
+- [x] **anneau** (fait 17/12, version anneau doré fixe) : anneau doré qui descend le long de l'objet et l'étrangle ; molle, la pâte gonfle en
   dessous et au-dessus comme un sablier puis est coupée en deux (inspiration : « soft gold object vs moving torus »).
 - [x] **verre** (fait 10/12) : l'objet tombe dans un verre à pied ; dure, il reste coincé sur le bord ; molle, il coule et
   remplit le verre comme une gelée (inspiration : compilations « pouring into a glass » satisfying).
@@ -63,3 +63,8 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   (inspiration : vidéos « pasta machine satisfying » / ASMR de laminage de pâte).
 - [ ] **bille sur fil** : l'objet tombe sur un fil d'or tendu ; dur, il rebondit comme sur une corde ; mou, le fil le
   traverse et le coupe en deux moitiés qui tombent (inspiration : « wire cutter soft body » satisfying).
+- [ ] **barreaux** : une rangée de barreaux verticaux dorés très serrés ; molle, la pâte se divise et passe entre les
+  barreaux en plusieurs rubans qui se recollent dessous (inspiration : clips Snapchat « softness simulation », sphère
+  qui passe à travers des barreaux verticaux).
+- [ ] **épluchage** : une lame dorée tourne autour de l'objet et l'épluche en ruban spiralé ; dur, la lame glisse ;
+  mou, le ruban se déroule jusqu'au trou (inspiration : OmniBody, soft bodies qu'on coupe et épluche, SIGGRAPH 2026, 80.lv).

@@ -52,7 +52,8 @@ WORM = []                        # boudin de pâte qui voyage dans le tuyau
 TRAMP_Z, TRAMP_R, TRAMP_HOLE = 1.5, 1.3, 0.22  # trampoline : hauteur de la toile, rayon, trou central
 FUN_NECK, FUN_GAP, FUN_TOP, FUN_RIM = 2.2, 0.2, 3.3, 1.25  # entonnoir : haut du goulot, rayon du goulot, bord, rayon du bord
 FUN_K = (FUN_RIM - FUN_GAP) / (FUN_TOP - FUN_NECK)          # pente du cône (rayon gagné par unité de hauteur)
-PICS_Z, PICS_H, PICS_GAP = 1.6, 0.38, 0.4  # planche à clous : dessus de la plaque, hauteur des pics, rayon du trou
+PICS_Z, PICS_H, PICS_GAP = 1.6, 0.38, 0.4
+ANN_Z, ANN_GAP, ANN_W = 2.0, 0.2, 0.13   # anneau : hauteur du col, rayon du passage, rayon du jonc doré  # planche à clous : dessus de la plaque, hauteur des pics, rayon du trou
 CATA_X0, CATA_XP, CATA_ZP, CATA_L = -0.8, 0.1, 0.75, 0.9   # catapulte : x du plateau, pivot (x, z), demi-longueur
 CATA_TH = math.radians(14)                                   # inclinaison de la bascule
 CATA_R, CATA_TUBE, CATA_BELL = 0.2, 0.29, 3.55               # rayon de la bille, du tube, bas de la cloche
@@ -216,6 +217,8 @@ def set_game(game):
         PLANE, GAP = SAB_NECK, SAB_HOLE
     elif game == "entonnoir":  # grand entonnoir de verre : la pâte molle coule par le goulot jusqu'au trou
         PLANE, GAP = FUN_NECK, FUN_GAP
+    elif game == "anneau":  # anneau doré suspendu : la pâte molle s'étrangle en sablier et passe au travers
+        PLANE, GAP = ANN_Z, ANN_GAP
     elif game == "pics":  # planche à clous dorés : dure, l'objet repose sur les pointes ; molle, il s'empale et passe
         PLANE, GAP = PICS_Z, PICS_GAP
     elif game == "catapulte":  # bascule : l'objet tombe sur un bout, la bille d'acier part de l'autre dans un tube
@@ -1391,6 +1394,39 @@ def build_scene(color, res, samples):
         o.location = (sx * dpos, sy * dpos, PLANE - 0.04 - (0.045 if k % 2 else 0.0))
         o.data.materials.append(chrome) if k == 0 else None
         blades.append(o)
+    if GAME == "anneau":  # anneau doré tenu par deux bras sur deux colonnes chromées, perles qui tournent
+        bpy.ops.mesh.primitive_torus_add(major_radius=ANN_GAP + ANN_W, minor_radius=ANN_W, major_segments=96,
+                                         minor_segments=24, location=(0, 0, ANN_Z))
+        bpy.ops.object.shade_smooth()
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.mesh.primitive_torus_add(major_radius=ANN_GAP + 2 * ANN_W + 0.035, minor_radius=0.035,
+                                         major_segments=96, minor_segments=12, location=(0, 0, ANN_Z))
+        bpy.ops.object.shade_smooth()
+        bpy.context.object.data.materials.append(chrome)
+        rr = ANN_GAP + 2 * ANN_W + 0.035
+        for side in (1, -1):
+            x0, x1 = side * (rr + 0.02), side * 1.35
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=0.045, depth=abs(x1 - x0),
+                                                location=((x0 + x1) / 2, 0, ANN_Z), rotation=(0, math.pi / 2, 0))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.09, depth=ANN_Z + 0.3, location=(x1, 0, (ANN_Z + 0.3) / 2))
+            bpy.ops.object.shade_smooth()
+            bpy.context.object.data.materials.append(chrome)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.14, location=(x1, 0, ANN_Z + 0.32))
+            bpy.ops.object.shade_smooth()
+            bpy.context.object.data.materials.append(gold)
+        piv = bpy.data.objects.new("perles", None)
+        sc.collection.objects.link(piv)
+        piv.location = (0, 0, ANN_Z)
+        for k in range(10):
+            a_ = k * 2 * math.pi / 10
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=0.05, location=(rr * math.cos(a_), rr * math.sin(a_), ANN_Z + 0.03))
+            bpy.ops.object.shade_smooth()
+            o_ = bpy.context.object
+            o_.data.materials.append(gold)
+            o_.parent = piv
+            o_.location = (rr * math.cos(a_), rr * math.sin(a_), 0.03)
+        blades.append(piv)
     # capsule
     me = bpy.data.meshes.new("capsule")
     me.from_pydata([(0, 0, 0)] * len(VH), [], FACES)
@@ -1480,12 +1516,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 4.9) if GAME == "pics" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis") else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 4.9) if GAME == "pics" else (0, -7.4, 5.6) if GAME == "anneau" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.75 if GAME in ("tube", "engrenages", "rouleaux", "etoile", "coeur", "tamis") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.7 if GAME == "anneau" else 1.75 if GAME in ("tube", "engrenages", "rouleaux", "etoile", "coeur", "tamis") else 1.45))
     if GAME == "catapulte":  # cadrage décalé pour voir la bascule et toute la hauteur du tube
         camo.location = (0.25, -8.6, 3.0)
         target = Vector((0.25, 0, 2.4))
@@ -1832,7 +1868,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux", "anneau"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")

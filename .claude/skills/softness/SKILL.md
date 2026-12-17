@@ -131,3 +131,7 @@ Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description ty
 
 - `rouleaux` (16/12) : deux rouleaux de pâtissier en marbre blanc veiné (bagues, axes et poignées dorés) qui tournent
   en sens inverse au-dessus du trou ; même mécanique que `engrenages` (la pâte est laminée en x) ; vue de trois quarts.
+
+- `anneau` (17/12) : anneau doré épais (perles chromées qui tournent) tenu par deux bras sur deux colonnes chromées,
+  au-dessus du socle ; dure, l'objet reste posé sur l'anneau ; molle, il s'étrangle en sablier à travers et tombe dans
+  le trou. Même moteur de passage que `scies` (PLANE = ANN_Z, GAP = ANN_GAP), caméra plus haute pour voir dans l'anneau.
