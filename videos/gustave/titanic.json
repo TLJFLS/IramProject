@@ -1,0 +1,456 @@
+{
+  "slug": "titanic",
+  "brand": "M. GUSTAVE · LE TITANIC",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Un livre a raconté le naufrage du Titanic… 14 ans AVANT ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🚢",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "AVANT",
+          "text": "14 ANS AVANT ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "AVANT"
+      ],
+      "punch": [
+        "AVANT"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LE TITANIC"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur le Titanic…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🚢",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "port",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : le Titanic n'avait que vingt canots de sauvetage.",
+        "Assez pour environ la moitié des gens à bord !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Titanic",
+          "emoji": "🚢",
+          "x": 540,
+          "y": 540,
+          "size": 260,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "vingt",
+          "text": "20 CANOTS",
+          "x": 300,
+          "y": 790,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "moitié",
+          "text": "½ DES PASSAGERS",
+          "x": 760,
+          "y": 950,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": 3,
+          "sfx": "boing"
+        }
+      ],
+      "punch": [
+        "moitié"
+      ],
+      "react": [
+        "moitié"
+      ],
+      "points": []
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : l'épave n'a été retrouvée qu'en 1985…",
+        "par presque quatre mille mètres de fond !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "retrouvée",
+          "emoji": "🔦",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "1985",
+          "text": "1985",
+          "x": 760,
+          "y": 560,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 96,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "fond",
+          "text": "≈ 3 800 m DE FOND",
+          "x": 540,
+          "y": 820,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 64,
+          "rot": -3,
+          "sfx": "boing"
+        }
+      ],
+      "punch": [
+        "fond"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "underwater",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : une bactérie découverte sur l'épave porte son nom…",
+        "et elle est en train de grignoter le métal du Titanic !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "bactérie",
+          "emoji": "🦠",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "nom",
+          "text": "HALOMONAS TITANICAE",
+          "x": 540,
+          "y": 790,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 54,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "grignoter",
+          "emoji": "🍽️",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "grignoter"
+      ],
+      "react": [
+        "grignoter"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : en 1898, un roman raconte un paquebot géant, le Titan…",
+        "qui coule dans l'Atlantique après avoir heurté un iceberg. Quatorze ans avant le Titanic !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "roman",
+          "emoji": "📖",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "Titan",
+          "text": "« LE TITAN »",
+          "x": 760,
+          "y": 560,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 70,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "iceberg",
+          "emoji": "🧊",
+          "x": 540,
+          "y": 800,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing",
+          "until": "Quatorze"
+        },
+        {
+          "type": "sticker",
+          "at": "Quatorze",
+          "text": "14 ANS AVANT 😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 76,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "Quatorze"
+      ],
+      "react": [
+        "Quatorze"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🚢 Un livre a raconté le naufrage du Titanic… 14 ans AVANT 🤯\n\n1️⃣ Seulement 20 canots : de quoi sauver la moitié des gens\n2️⃣ L'épave retrouvée en 1985, à ≈ 3 800 m 🔦\n3️⃣ Une bactérie qui porte son nom grignote l'épave 🦠\n4️⃣ En 1898, un roman racontait le Titan qui coule contre un iceberg 📖\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#titanic #histoire #mystere #ocean #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

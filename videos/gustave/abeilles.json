@@ -1,0 +1,452 @@
+{
+  "slug": "abeilles",
+  "brand": "M. GUSTAVE · LES ABEILLES",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Une abeille travaille toute sa vie… pour un douzième de cuillère de miel ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐝",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "miel",
+          "text": "SEULEMENT ÇA ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "miel"
+      ],
+      "punch": [
+        "miel"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES ABEILLES"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les abeilles…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🐝",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : en toute sa vie, une abeille ouvrière produit…",
+        "environ un douzième de cuillère à café de miel !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "abeille",
+          "emoji": "🐝",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "cuillère",
+          "emoji": "🥄",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "douzième",
+          "text": "1/12 DE CUILLÈRE",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "douzième"
+      ],
+      "react": [
+        "miel"
+      ],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : pour dire où sont les fleurs, les abeilles dansent !",
+        "La danse indique la direction et la distance."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "dansent",
+          "emoji": "💃",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "fleurs",
+          "emoji": "🌸",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "direction",
+          "text": "LA DANSE GPS 🧭",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": 3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "dansent"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : en laboratoire, des abeilles ont appris à reconnaître des visages humains en photo !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "abeilles",
+          "emoji": "🐝",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "visages",
+          "emoji": "🧑",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "reconnaître",
+          "text": "ELLES RECONNAISSENT TA TÊTE",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 50,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "visages"
+      ],
+      "react": [
+        "visages"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : quand le mâle s'accouple avec la reine…",
+        "une partie de son corps est arrachée. Et il en meurt !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "reine",
+          "emoji": "👑",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "mâle",
+          "emoji": "🐝",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop",
+          "until": "arrachée"
+        },
+        {
+          "type": "emoji",
+          "at": "arrachée",
+          "emoji": "💥",
+          "x": 780,
+          "y": 560,
+          "size": 260,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "meurt",
+          "text": "IL EN MEURT 😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 80,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "meurt"
+      ],
+      "react": [
+        "meurt"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🐝 Une abeille travaille toute sa vie… pour 1/12 de cuillère de miel 🤯\n\n1️⃣ Toute une vie = 1/12 de cuillère à café de miel 🥄\n2️⃣ Elles dansent pour indiquer les fleurs 💃\n3️⃣ Elles ont appris à reconnaître des visages humains 🧑\n4️⃣ Le mâle meurt en s'accouplant avec la reine 💥\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#abeilles #animaux #insectes #nature #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
