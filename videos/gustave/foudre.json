@@ -1,0 +1,478 @@
+{
+  "slug": "foudre",
+  "brand": "M. GUSTAVE · LA FOUDRE",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Cet homme a été frappé par la foudre sept fois… et il a survécu ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "⚡",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "survécu",
+          "text": "7 FOIS ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "survécu"
+      ],
+      "punch": [
+        "survécu"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LA FOUDRE"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur la foudre…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "⚡",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : en ce moment même, la foudre frappe la Terre…",
+        "environ quarante fois par seconde !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Terre",
+          "emoji": "🌍",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "foudre",
+          "emoji": "⚡",
+          "x": 780,
+          "y": 540,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "quarante",
+          "text": "≈ 40 / SECONDE",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "quarante"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "desert",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : quand la foudre tombe sur du sable…",
+        "elle le fait fondre et le transforme en tubes de verre !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "foudre",
+          "emoji": "⚡",
+          "x": 300,
+          "y": 540,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "emoji",
+          "at": "sable",
+          "emoji": "🏜️",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "verre",
+          "text": "DU VERRE !",
+          "x": 540,
+          "y": 800,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": 3,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "tubes",
+          "text": "FULGURITE",
+          "x": 540,
+          "y": 920,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "verre"
+      ],
+      "react": [
+        "verre"
+      ],
+      "points": []
+    },
+    {
+      "bg": "space",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : un éclair chauffe l'air à près de trente mille degrés…",
+        "environ cinq fois plus chaud que la surface du Soleil !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "degrés",
+          "emoji": "🔥",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "Soleil",
+          "emoji": "☀️",
+          "x": 780,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "trente",
+          "text": "≈ 30 000 °C",
+          "x": 540,
+          "y": 800,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 74,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "cinq",
+          "text": "5× LE SOLEIL",
+          "x": 540,
+          "y": 930,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": 3,
+          "sfx": "boing"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "cinq"
+      ],
+      "react": [
+        "Soleil"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : le garde forestier américain Roy Sullivan a été frappé par la foudre…",
+        "sept fois dans sa vie. Et il a survécu à chaque fois !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "Sullivan",
+          "emoji": "🧑‍🌾",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "foudre",
+          "emoji": "⚡",
+          "x": 780,
+          "y": 540,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch",
+          "until": "sept"
+        },
+        {
+          "type": "sticker",
+          "at": "sept",
+          "text": "7 FOIS ⚡",
+          "x": 780,
+          "y": 560,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "survécu",
+          "text": "TOUJOURS VIVANT 😱",
+          "x": 540,
+          "y": 830,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 66,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "survécu"
+      ],
+      "react": [
+        "survécu"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "⚡ Frappé par la foudre 7 fois… et toujours vivant 🤯\n\n1️⃣ La foudre frappe la Terre ≈ 40 fois par seconde 🌍\n2️⃣ Elle transforme le sable en verre 🏜️\n3️⃣ Un éclair est ≈ 5 fois plus chaud que la surface du Soleil ☀️\n4️⃣ Roy Sullivan a été frappé 7 fois… et a survécu ⚡\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#foudre #orage #meteo #record #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
