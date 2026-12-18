@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -63,8 +63,13 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   (inspiration : vidéos « pasta machine satisfying » / ASMR de laminage de pâte).
 - [ ] **bille sur fil** : l'objet tombe sur un fil d'or tendu ; dur, il rebondit comme sur une corde ; mou, le fil le
   traverse et le coupe en deux moitiés qui tombent (inspiration : « wire cutter soft body » satisfying).
-- [ ] **barreaux** : une rangée de barreaux verticaux dorés très serrés ; molle, la pâte se divise et passe entre les
+- [x] **barreaux** (fait 18/12) : une rangée de barreaux verticaux dorés très serrés ; molle, la pâte se divise et passe entre les
   barreaux en plusieurs rubans qui se recollent dessous (inspiration : clips Snapchat « softness simulation », sphère
   qui passe à travers des barreaux verticaux).
 - [ ] **épluchage** : une lame dorée tourne autour de l'objet et l'épluche en ruban spiralé ; dur, la lame glisse ;
   mou, le ruban se déroule jusqu'au trou (inspiration : OmniBody, soft bodies qu'on coupe et épluche, SIGGRAPH 2026, 80.lv).
+- [ ] **dominos** : une rangée de dominos dorés au bord du socle ; dur, l'objet tombe sur le 1er et fait tomber toute la
+  rangée jusqu'au trou ; mou, il s'écrase et n'en renverse que quelques-uns (inspiration : showcases « From Rigid to Puffy »
+  qui comparent objets durs et mous).
+- [ ] **bouteille** : bouteille de verre couchée au goulot étroit ; dur, l'objet rebondit sur le goulot ; mou, il s'étire,
+  entre dans la bouteille et la remplit (inspiration : clips Snapchat « softness simulation », sphère transparente contre obstacles).
