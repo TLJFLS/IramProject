@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -42,7 +42,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   d'Andreas Wannerstedt, Yanko Design).
 - [ ] **gonfle** : l'objet est posé au-dessus d'un trou et une pompe dorée le gonfle ; dur, il ne bouge pas ; mou, il
   enfle comme un ballon et s'écoule par le trou (inspiration : « inflating abstract shape 3D loop », Envato).
-- [ ] **tuyau souple** : tuyau de caoutchouc transparent plus étroit que l'objet ; on voit le tuyau gonfler comme un
+- [x] **tuyau souple** (fait 19/12, jeu `souple`) : tuyau de caoutchouc transparent plus étroit que l'objet ; on voit le tuyau gonfler comme un
   serpent qui avale, la bosse descend jusqu'au trou (inspiration : « ball moving through a bulging pipe », 3D World).
 - [ ] **coussin à bosses** : l'objet roule sur un tapis de sphères qui s'enfoncent sous lui comme des touches ; mou, il
   épouse les bosses et coule entre elles (inspiration : « Sphere bumping / squeezing », Superhive Market).
@@ -73,3 +73,8 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   qui comparent objets durs et mous).
 - [ ] **bouteille** : bouteille de verre couchée au goulot étroit ; dur, l'objet rebondit sur le goulot ; mou, il s'étire,
   entre dans la bouteille et la remplit (inspiration : clips Snapchat « softness simulation », sphère transparente contre obstacles).
+- [ ] **saucisses** : l'objet tombe dans une petite machine dorée qui le coupe en tronçons réguliers au fur et à mesure
+  qu'il passe ; dur, il bloque à l'entrée ; mou, il ressort en chapelet de petites boules (inspiration : loop « Hot Dog
+  Factory », pack Satisfying Looping Animation, Superhive Market).
+- [ ] **lampe à lave** : l'objet tombe dans une colonne de verre remplie d'huile ; dur, il reste au fond ; mou, il se
+  déforme en grosses gouttes qui montent et redescendent lentement (inspiration : loop « Lava Lamp », même pack).

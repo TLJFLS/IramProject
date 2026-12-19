@@ -107,6 +107,10 @@ Jeux ajoutés :
   molle, la pâte se divise en 4 rubans plats (`RIBBONS`, longueur = volume passé / section des fentes) qui passent
   entre les barreaux en éventail et tombent dans le trou.
 
+- `souple` (19/12) : tuyau de caoutchouc turquoise opaque, étroit, planté dans le trou du socle ; la pâte molle y entre
+  (même progression que `tube`, en plus généreux) et le tuyau gonfle autour d'elle comme un serpent qui avale : à chaque
+  image son rayon suit le profil de la pâte (`HOSE`, max par anneau interpolé + lèvre évasée), puis revient au repos.
+
 - `trampoline` (12/12) : toile bleu nuit tendue dans un cadre doré (ressorts chromés, 6 pieds dorés), petit trou
   au centre ; la toile s'enfonce à chaque choc (`tramp_dip`) et l'objet descend avec elle ; dur, il rebondit très
   haut ; mou, il s'affaisse dans la toile et passe par le trou vers le socle.

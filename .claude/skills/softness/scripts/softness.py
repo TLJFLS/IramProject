@@ -37,6 +37,8 @@ BAR_R, BAR_YS = 0.065, [-0.6, -0.4, -0.2, 0.0, 0.2, 0.4, 0.6]   # barreaux doré
 BAR_SLOTS = [(-0.3, 0.2), (-0.1, 0.3), (0.1, 0.3), (0.3, 0.2)]  # fentes entre barreaux sous l'objet : (x, demi-largeur du ruban en y)
 RIB_A = 0.06                    # demi-épaisseur des rubans (en x)
 RIBBONS = []  # rubans de pâte qui sortent entre les barreaux
+HOSE_R, HOSE_W = 0.2, 0.05      # tuyau souple : rayon intérieur au repos, épaisseur du caoutchouc
+HOSE = []  # tuyau souple : objet, nb de sommets autour, hauteurs des anneaux
 PIPE_R = 0.26                   # rayon intérieur des tuyaux de verre (tuyaux / spirale)
 PIPE_TOP = {"tuyaux": 3.15, "spirale": 3.3, "escalier": 3.3}
 ESC_A = [(-0.45, 0.35, 2.55), (0.35, 0.68, 2.35), (0.68, 1.0, 2.15)]   # marches (x début, x fin, z dessus)
@@ -201,7 +203,9 @@ def shape_prof():
 def set_game(game):
     global GAME, PLANE, GAP
     GAME = game
-    if game == "tube":
+    if game == "souple":  # tuyau de caoutchouc étroit qui gonfle autour de la pâte molle comme un serpent qui avale
+        PLANE, GAP = TUBE_TOP, HOSE_R
+    elif game == "tube":
         PLANE, GAP = TUBE_TOP, TUBE_IN
     elif game in ("engrenages", "rouleaux"):  # l'objet repose dans le creux entre les deux engrenages
         PLANE = GEAR_Z + math.sqrt((GEAR_R + R0) ** 2 - GEAR_X ** 2) - R0
@@ -365,7 +369,7 @@ def state(s, t):
         st["a"] = press_aeq(s) * ease(tau / 0.08) + (0.03 + 0.2 * s) * math.exp(-5.5 * tau) * math.sin(w * tau)
     st["flat"] = min(0.17, max(0.0, st["a"]) * 0.45)
     # rebonds des capsules dures
-    hard = 0.1 if GAME in ("tube", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "entonnoir", "catapulte") else 0.25
+    hard = 0.1 if GAME in ("tube", "souple", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "entonnoir", "catapulte") else 0.25
     if s < hard:
         h1 = (hard - s) * (6.0 if GAME == "trampoline" else 1.9)  # la toile renvoie l'objet dur bien plus haut
         e = 0.55 if GAME == "trampoline" else 0.42
@@ -450,8 +454,10 @@ def state(s, t):
             st["drop"] = max(0.0, head - PATH["end"])  # la pâte tombe dans le trou du socle (pour le « gloup »)
         st["bl"] = 1.0
         return st
-    if GAME == "tube":
+    if GAME in ("tube", "souple"):
         pts = [(0.1, 0.0), (0.2, 0.04), (0.5, 0.15), (0.75, 0.32), (0.95, 0.6)]
+        if GAME == "souple":  # le caoutchouc se laisse gonfler : la pâte entre bien plus loin
+            pts = [(0.1, 0.0), (0.2, 0.12), (0.5, 0.38), (0.75, 0.62), (0.95, 0.85)]
         fmax = 1.0 if s >= 0.95 else float(np.interp(s, [p[0] for p in pts], [p[1] for p in pts]))
         x = max(0.0, tau - 0.12)
         if fmax < 1.0:
@@ -465,7 +471,7 @@ def state(s, t):
             if tau > done:
                 tp = tau - done
                 st["drop"] = 1.5 * tp + 0.5 * g * tp * tp
-        st["bl"] = 1.0
+        st["bl"] = 0.82 if GAME == "souple" else 1.0
         return st
     # passage entre les scies
     delay = 0.12
@@ -614,7 +620,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "etoile", "coeur", "entonnoir", "tamis", "barreaux", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "souple", "etoile", "coeur", "entonnoir", "tamis", "barreaux", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -781,6 +787,34 @@ def build_scene(color, res, samples):
         bpy.context.object.data.materials.append(gold)
         bpy.ops.mesh.primitive_torus_add(major_radius=TUBE_IN + 0.08, minor_radius=0.04, location=(0, 0, 0.02))
         bpy.context.object.data.materials.append(gold)
+    HOSE.clear()
+    if GAME == "souple":  # tuyau de caoutchouc translucide (surface de révolution recalculée à chaque image)
+        rub = bpy.data.materials.new("caoutchouc")
+        rub.use_nodes = True
+        rb = rub.node_tree.nodes["Principled BSDF"]
+        rb.inputs["Base Color"].default_value = (0.03, 0.32, 0.36, 1)
+        rb.inputs["Roughness"].default_value = 0.18
+        # caoutchouc opaque : on voit la bosse descendre comme un serpent qui avale
+        rb.inputs["Coat Weight"].default_value = 1.0
+        na = 64
+        zs = np.linspace(-1.4, TUBE_TOP, 140)
+        hv = [(0, 0, 0)] * (len(zs) * na)
+        hf = [(i * na + k, i * na + (k + 1) % na, (i + 1) * na + (k + 1) % na, (i + 1) * na + k)
+              for i in range(len(zs) - 1) for k in range(na)]
+        hme = bpy.data.meshes.new("tuyau")
+        hme.from_pydata(hv, [], hf)
+        hme.update()
+        for pl in hme.polygons:
+            pl.use_smooth = True
+        hme.materials.append(rub)
+        ho = bpy.data.objects.new("tuyau", hme)
+        sc.collection.objects.link(ho)
+        sol = ho.modifiers.new("ep", "SOLIDIFY")
+        sol.thickness, sol.offset = HOSE_W, 1.0
+        HOSE.extend([ho, na, zs])
+        bpy.ops.mesh.primitive_torus_add(major_radius=HOSE_R + HOSE_W + 0.06, minor_radius=0.05, location=(0, 0, 0.04))
+        bpy.context.object.data.materials.append(gold)
+        bpy.ops.object.shade_smooth()
     if GAME == "engrenages":  # deux engrenages qui tournent en sens inverse
         teeth_n = 12
         stp = 2 * math.pi / teeth_n
@@ -1560,7 +1594,7 @@ def build_scene(color, res, samples):
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.7 if GAME == "anneau" else 1.75 if GAME in ("tube", "engrenages", "rouleaux", "etoile", "coeur", "tamis", "barreaux") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.7 if GAME == "anneau" else 1.75 if GAME in ("tube", "souple", "engrenages", "rouleaux", "etoile", "coeur", "tamis", "barreaux") else 1.45))
     if GAME == "catapulte":  # cadrage décalé pour voir la bascule et toute la hauteur du tube
         camo.location = (0.25, -8.6, 3.0)
         target = Vector((0.25, 0, 2.4))
@@ -1720,6 +1754,29 @@ def render_frame(cap, blades, s, t, gt, path):
         tob.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
         tob.data.update()
         hr.location.z = PLANE - D + 0.005
+    if HOSE:  # le tuyau épouse la pâte : rayon = max(repos, pâte + jeu), lissé, avec une lèvre évasée en haut
+        ho, na, zs = HOSE
+        P = np.asarray(co, dtype=np.float64).reshape(-1, 3)
+        rr = np.hypot(P[:, 0], P[:, 1])
+        r = np.full_like(zs, HOSE_R)
+        inside = P[:, 2] < PLANE + 0.02
+        if inside.any():  # rayon max de chaque anneau de la pâte, interpolé sur les anneaux du tuyau
+            zr = np.round(P[inside, 2], 4)
+            uz, inv = np.unique(zr, return_inverse=True)
+            ur = np.zeros_like(uz)
+            np.maximum.at(ur, inv, rr[inside])
+            prof = np.interp(zs, uz, ur, left=0.0, right=0.0)
+            k = np.exp(-0.5 * (np.arange(-4, 5) / 1.5) ** 2)
+            prof = np.convolve(np.maximum(prof, 0), k / k.sum(), mode="same")
+            r = np.maximum(r, prof + 0.02)
+        r = r + 0.1 * np.clip((zs - (PLANE - 0.25)) / 0.25, 0, 1) ** 2  # lèvre évasée
+        ang = np.linspace(0, 2 * math.pi, na, endpoint=False)
+        V = np.empty((len(zs), na, 3))
+        V[:, :, 0] = r[:, None] * np.cos(ang)[None, :]
+        V[:, :, 1] = r[:, None] * np.sin(ang)[None, :]
+        V[:, :, 2] = zs[:, None]
+        ho.data.vertices.foreach_set("co", V.astype(np.float32).ravel())
+        ho.data.update()
     cap.data.vertices.foreach_set("co", co)
     cap.data.update()
     if CATA:  # bascule, bille et cloche
@@ -1798,7 +1855,7 @@ def impacts(s):
     g = 9.8
     t_hit = math.sqrt(2 * 1.25 / g)
     hits = [(t_hit, 1.0 - 0.55 * s)]
-    hard = 0.1 if GAME in ("tube", "trampoline", "entonnoir") else 0.25
+    hard = 0.1 if GAME in ("tube", "souple", "trampoline", "entonnoir") else 0.25
     tr = GAME == "trampoline"
     if s < hard:  # rebonds : un choc à chaque retombée
         h = (hard - s) * (6.0 if tr else 1.9)
@@ -1809,9 +1866,9 @@ def impacts(s):
             if h > 0.004:
                 hits.append((t, (1.0 - 0.55 * s) * math.sqrt(h / h0) * 0.8))
     # choc sourd au fond du trou quand la capsule passe entièrement
-    if GAME == "tube" and s >= 0.95:
+    if GAME in ("tube", "souple") and s >= 0.95:
         hits.append((t_hit + 1 / 0.9 + 0.12 + 0.55, 0.35))
-    elif GAME != "tube" and s >= 0.55:
+    elif GAME not in ("tube", "souple") and s >= 0.55:
         hits.append((t_hit + 1 / (0.6 + 2.6 * (s - 0.55)) + 0.12 + 0.45, 0.35))
     return hits
 
@@ -1926,7 +1983,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux", "anneau", "barreaux"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux", "anneau", "barreaux", "souple"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
