@@ -1,0 +1,442 @@
+{
+  "slug": "coca-cola",
+  "brand": "M. GUSTAVE · LE COCA-COLA",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Le Coca-Cola contenait de la… cocaïne ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🥤",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "cocaïne",
+          "text": "DE LA QUOI ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "cocaïne"
+      ],
+      "punch": [
+        "cocaïne"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LE COCA-COLA"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur le Coca-Cola…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🥤",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : le Coca-Cola a été inventé en 1886 par un pharmacien, John Pemberton…",
+        "et il était vendu en pharmacie, comme un remède !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "pharmacien",
+          "emoji": "💊",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "1886",
+          "text": "1886",
+          "x": 760,
+          "y": 560,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 96,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "remède",
+          "text": "UN « REMÈDE » 🧪",
+          "x": 540,
+          "y": 820,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 68,
+          "rot": -3,
+          "sfx": "boing"
+        }
+      ],
+      "punch": [
+        "remède"
+      ],
+      "react": [
+        "remède"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : le Père Noël tout rouge et tout rond qu'on connaît…",
+        "a été popularisé par les pubs Coca-Cola, à partir de 1931 !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Noël",
+          "emoji": "🎅",
+          "x": 300,
+          "y": 560,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "pubs",
+          "emoji": "🥤",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "1931",
+          "text": "PUB DE 1931",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 72,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "popularisé"
+      ],
+      "react": [],
+      "points": []
+    },
+    {
+      "bg": "classroom",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : pendant la guerre, l'Allemagne ne reçoit plus le sirop du Coca…",
+        "alors la filiale allemande invente une autre boisson : le Fanta !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "sirop",
+          "emoji": "🚫",
+          "x": 300,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "Fanta",
+          "emoji": "🍊",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "invente",
+          "text": "LE FANTA EST NÉ",
+          "x": 540,
+          "y": 790,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "Fanta"
+      ],
+      "react": [
+        "Fanta"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : la recette d'origine contenait de l'extrait de feuilles de coca…",
+        "la plante de la cocaïne ! Elle a été retirée au début du vingtième siècle."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "feuilles",
+          "emoji": "🌿",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "recette",
+          "emoji": "🥤",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "cocaïne",
+          "text": "DE LA COCAÏNE 😱",
+          "x": 540,
+          "y": 800,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 72,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "cocaïne"
+      ],
+      "react": [
+        "cocaïne"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🥤 Le Coca-Cola contenait de la… cocaïne 🤯\n\n1️⃣ Inventé en 1886 par un pharmacien, vendu comme remède 💊\n2️⃣ Les pubs Coca ont popularisé le Père Noël rouge dès 1931 🎅\n3️⃣ Le Fanta est né en Allemagne pendant la guerre 🍊\n4️⃣ La recette d'origine contenait de l'extrait de feuilles de coca 🌿\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#cocacola #histoire #boisson #marque #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

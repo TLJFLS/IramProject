@@ -264,9 +264,27 @@ def bg_jungle(**_):
     return im
 
 
+def bg_ice(**_):
+    im = grad((150, 200, 245), (225, 240, 255), 0, 1200)
+    d = ImageDraw.Draw(im)
+    d.ellipse((800, 200, 950, 350), fill=(255, 250, 225, 255))
+    for px, pw, col in [(250, 600, (205, 225, 245)), (720, 480, (185, 210, 240)), (1000, 300, (215, 232, 250))]:
+        d.polygon([(px - pw / 2, 1200), (px + pw / 2, 1200), (px, 1200 - pw * 0.8)], fill=col + (255,))
+        d.polygon([(px, 1200 - pw * 0.8), (px + pw / 2, 1200), (px + pw * 0.1, 1200)], fill=tuple(int(c * 0.88) for c in col) + (255,))
+        d.polygon([(px, 1200 - pw * 0.8), (px - pw * 0.12, 1200 - pw * 0.62), (px + pw * 0.12, 1200 - pw * 0.62)], fill=(255, 255, 255, 255))
+    ridge(d, 1300, 110, (235, 245, 255, 255), 5)
+    d.rectangle((0, 1420, W, H), fill=(245, 250, 255, 255))
+    ridge(d, 1500, 80, (220, 235, 250, 255), 6)
+    r = random.Random(9)
+    for _ in range(90):
+        x, y, sz = r.randint(0, W), r.randint(0, 1400), r.choice([3, 4, 5])
+        d.ellipse((x - sz, y - sz, x + sz, y + sz), fill=(255, 255, 255, 230))
+    return im
+
+
 BGS = {"market": bg_market, "underwater": bg_underwater, "body": bg_body, "desert": bg_desert, "space": bg_space,
        "burst": bg_burst, "china": bg_china, "port": bg_port, "night": bg_night, "lab": bg_lab,
-       "classroom": bg_classroom, "jungle": bg_jungle}
+       "classroom": bg_classroom, "jungle": bg_jungle, "ice": bg_ice}
 
 # ---------- éléments animés ----------
 
