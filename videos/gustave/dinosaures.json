@@ -1,0 +1,443 @@
+{
+  "slug": "dinosaures",
+  "brand": "M. GUSTAVE · LES DINOSAURES",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Ton poulet est un… dinosaure ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐔",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "dinosaure",
+          "text": "UN QUOI ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "dinosaure"
+      ],
+      "punch": [
+        "dinosaure"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES DINOSAURES"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les dinosaures…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🦖",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : les dinosaures ont régné sur la Terre pendant environ 165 millions d'années…",
+        "nous, les humains, on existe depuis à peine 300 000 ans !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "dinosaures",
+          "emoji": "🦕",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "165",
+          "text": "165 MILLIONS D'ANNÉES",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "humains",
+          "emoji": "🧍",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        }
+      ],
+      "punch": [
+        "humains"
+      ],
+      "react": [
+        "humains"
+      ],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : le T-rex a vécu plus près de toi dans le temps…",
+        "que du stégosaure ! Plus de 80 millions d'années les séparent."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "T-rex",
+          "emoji": "🦖",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "stégosaure",
+          "emoji": "🦕",
+          "x": 780,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "80",
+          "text": "80 MILLIONS D'ANNÉES D'ÉCART",
+          "x": 540,
+          "y": 800,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 50,
+          "rot": 3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "stégosaure"
+      ],
+      "react": [
+        "stégosaure"
+      ],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : en 2005, des chercheurs ont dissous un os de T-rex vieux de 68 millions d'années…",
+        "et ils ont trouvé dedans des vaisseaux sanguins encore souples !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "os",
+          "emoji": "🦴",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "chercheurs",
+          "emoji": "🔬",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "souples",
+          "text": "ENCORE SOUPLES 🩸",
+          "x": 540,
+          "y": 800,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 64,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "souples"
+      ],
+      "react": [
+        "souples"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : les oiseaux SONT des dinosaures…",
+        "et les protéines du T-rex ressemblent le plus à celles… du poulet et de l'autruche !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "oiseaux",
+          "emoji": "🦖",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "poulet",
+          "emoji": "🐔",
+          "x": 780,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "autruche",
+          "text": "COUSIN DU T-REX 😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "poulet"
+      ],
+      "react": [
+        "poulet"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🐔 Ton poulet est un… dinosaure 🤯\n\n1️⃣ Les dinosaures ont régné ~165 millions d'années, nous à peine 300 000 ans 🦕\n2️⃣ Le T-rex a vécu plus près de toi que du stégosaure 🦖\n3️⃣ On a trouvé des vaisseaux sanguins souples dans un os de T-rex 🦴\n4️⃣ Les oiseaux sont des dinosaures : les protéines du T-rex ressemblent à celles du poulet 🐔\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#dinosaures #trex #dinosaure #paleontologie #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

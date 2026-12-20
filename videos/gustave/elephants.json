@@ -1,0 +1,444 @@
+{
+  "slug": "elephants",
+  "brand": "M. GUSTAVE · LES ÉLÉPHANTS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Les éléphants s'appellent… par leur prénom ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐘",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "prénom",
+          "text": "PAR LEUR PRÉNOM ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "prénom"
+      ],
+      "punch": [
+        "prénom"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES ÉLÉPHANTS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les éléphants…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🐘",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : l'éléphant est le seul grand mammifère… qui ne peut pas sauter !",
+        "Il garde toujours au moins un pied au sol."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "éléphant",
+          "emoji": "🐘",
+          "x": 300,
+          "y": 560,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "sauter",
+          "emoji": "🦘",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "pied",
+          "text": "IMPOSSIBLE DE SAUTER",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "sauter"
+      ],
+      "react": [
+        "sauter"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : une maman éléphant reste enceinte… vingt-deux mois !",
+        "Presque deux ans : le record chez les mammifères."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "maman",
+          "emoji": "🤰",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "vingt-deux",
+          "text": "22 MOIS",
+          "x": 760,
+          "y": 560,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 90,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "record",
+          "text": "RECORD 🏆",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "vingt-deux"
+      ],
+      "react": [
+        "vingt-deux"
+      ],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : les éléphants captent les vibrations du sol avec leurs pieds…",
+        "et peuvent ainsi « entendre » des appels venus de très loin !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "pieds",
+          "emoji": "👣",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "entendre",
+          "emoji": "👂",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "loin",
+          "text": "ILS ÉCOUTENT AVEC LES PIEDS",
+          "x": 540,
+          "y": 800,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 48,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "pieds"
+      ],
+      "react": [
+        "entendre"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : une étude de 2024 a montré que les éléphants d'Afrique…",
+        "utilisent un appel différent pour chaque individu. Comme… un prénom !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "Afrique",
+          "emoji": "🐘",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "appel",
+          "emoji": "🔊",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "prénom",
+          "text": "UN PRÉNOM 😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 76,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "prénom"
+      ],
+      "react": [
+        "prénom"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🐘 Les éléphants s'appellent… par leur prénom 🤯\n\n1️⃣ L'éléphant ne peut pas sauter 🦘\n2️⃣ 22 mois de grossesse : le record des mammifères 🤰\n3️⃣ Ils « entendent » les vibrations du sol avec leurs pieds 👣\n4️⃣ Une étude de 2024 : chaque éléphant a son propre « prénom » 🔊\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#elephant #elephants #animaux #nature #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}

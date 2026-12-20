@@ -24,14 +24,16 @@ Ne jamais refaire un sujet déjà fait. Sujets variés qui font réagir (pas de 
 | 19/12 | Le Coca-Cola | coca-cola | non |
 | 19/12 | Les chiens | chiens | non |
 | 19/12 | L'Antarctique | antarctique | non |
+| 20/12 | Les dinosaures | dinosaures | non |
+| 20/12 | Les éléphants | elephants | non |
+| 20/12 | L'argent | argent | non |
 
 Anciens (v1, à ne pas refaire tels quels) : requins, bananes, café, cerveau, chats, chocolat, miel, pieuvres, pizza,
 pyramides, volcans.
 
 ## Idées à piocher
 les noix de cajou toxiques dans leur coque · le pamplemousse et les médicaments
-- Les dinosaures et les poules
-- les requins (v2) · les chats (v2) · les dauphins · les éléphants
+- les requins (v2) · les chats (v2) · les dauphins
 - les rêves · la peau · le cerveau (v2)
 - Le chocolat (v2) · le café (v2) · le sucre · le sel · le McDo
-- Les volcans (v2) · les océans · Paris · l'argent
+- Les volcans (v2) · les océans · Paris
