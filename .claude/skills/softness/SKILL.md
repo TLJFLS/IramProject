@@ -110,6 +110,8 @@ Jeux ajoutés :
 - `souple` (19/12) : tuyau de caoutchouc turquoise opaque, étroit, planté dans le trou du socle ; la pâte molle y entre
   (même progression que `tube`, en plus généreux) et le tuyau gonfle autour d'elle comme un serpent qui avale : à chaque
   image son rayon suit le profil de la pâte (`HOSE`, max par anneau interpolé + lèvre évasée), puis revient au repos.
+- `fil` (20/12) : un fil d'or tendu entre deux colonnes chromées au-dessus du trou (caméra de biais pour voir le fil) ;
+  dure, l'objet repose en équilibre sur le fil ; molle, le fil le tranche en deux moitiés qui s'écartent et tombent dans le trou.
 
 - `trampoline` (12/12) : toile bleu nuit tendue dans un cadre doré (ressorts chromés, 6 pieds dorés), petit trou
   au centre ; la toile s'enfonce à chaque choc (`tramp_dip`) et l'objet descend avec elle ; dur, il rebondit très

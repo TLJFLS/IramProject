@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12), fil (20/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -61,7 +61,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   s'étale et coule par les bords (inspiration : « hydraulic press compresses translucent jelly pyramid », Dailymotion).
 - [ ] **pâte à nouilles** : l'objet passe dans une machine à pâtes dorée et ressort en larges rubans ondulés
   (inspiration : vidéos « pasta machine satisfying » / ASMR de laminage de pâte).
-- [ ] **bille sur fil** : l'objet tombe sur un fil d'or tendu ; dur, il rebondit comme sur une corde ; mou, le fil le
+- [x] **bille sur fil** (fait 20/12, jeu `fil`) : l'objet tombe sur un fil d'or tendu ; dur, il rebondit comme sur une corde ; mou, le fil le
   traverse et le coupe en deux moitiés qui tombent (inspiration : « wire cutter soft body » satisfying).
 - [x] **barreaux** (fait 18/12) : une rangée de barreaux verticaux dorés très serrés ; molle, la pâte se divise et passe entre les
   barreaux en plusieurs rubans qui se recollent dessous (inspiration : clips Snapchat « softness simulation », sphère
@@ -78,3 +78,8 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   Factory », pack Satisfying Looping Animation, Superhive Market).
 - [ ] **lampe à lave** : l'objet tombe dans une colonne de verre remplie d'huile ; dur, il reste au fond ; mou, il se
   déforme en grosses gouttes qui montent et redescendent lentement (inspiration : loop « Lava Lamp », même pack).
+- [ ] **planche de Galton** : l'objet tombe sur une planche verticale de chevilles dorées en quinconce ; dur, il rebondit
+  de cheville en cheville comme au flipper ; mou, il s'enroule autour de chaque cheville et coule lentement jusqu'au trou
+  (idée du 20/12, inspiration : boucles géométriques « Fibonacci » satisfying, TurboSquid).
+- [ ] **double fil** : deux fils d'or croisés en X au-dessus du trou ; molle, la pâte est tranchée en quatre quartiers
+  qui s'ouvrent comme une fleur (déclinaison de `fil`, idée du 20/12).
