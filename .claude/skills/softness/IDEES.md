@@ -81,5 +81,9 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [ ] **planche de Galton** : l'objet tombe sur une planche verticale de chevilles dorées en quinconce ; dur, il rebondit
   de cheville en cheville comme au flipper ; mou, il s'enroule autour de chaque cheville et coule lentement jusqu'au trou
   (idée du 20/12, inspiration : boucles géométriques « Fibonacci » satisfying, TurboSquid).
-- [ ] **double fil** : deux fils d'or croisés en X au-dessus du trou ; molle, la pâte est tranchée en quatre quartiers
+- [x] **double fil** (fait 21/12, jeu `croix`) : deux fils d'or croisés en X au-dessus du trou ; molle, la pâte est tranchée en quatre quartiers
   qui s'ouvrent comme une fleur (déclinaison de `fil`, idée du 20/12).
+- [ ] **guillotine douce** : une lame dorée tombe d'en haut sur l'objet posé ; dur, la lame rebondit ; mou, elle le
+  traverse et les deux moitiés s'écartent en tremblant (inspiration : « soft golden cube getting crushed », 80.lv).
+- [ ] **cube de gelée** : l'objet devient un cube translucide qui tremble sous une presse à grille ; mou, il ressort
+  en petits cubes (inspiration : « Soft body jelly animation », Blendswap).

@@ -38,6 +38,8 @@ BAR_SLOTS = [(-0.3, 0.2), (-0.1, 0.3), (0.1, 0.3), (0.3, 0.2)]  # fentes entre b
 RIB_A = 0.06                    # demi-épaisseur des rubans (en x)
 FIL_R, FIL_SLOTS, FIL_A = 0.028, [(-0.22, 0.34), (0.22, 0.34)], 0.17  # fil à couper : rayon du fil, deux moitiés (x, demi-largeur y), demi-épaisseur
 RIBBONS = []  # rubans de pâte qui sortent entre les barreaux
+QUARTERS = []  # croix : quatre quartiers de pâte tranchés par les deux fils
+CROIX_Q, CROIX_A = 0.2, 0.19  # croix : décalage des quartiers depuis le centre, rayon d'un quartier
 HOSE_R, HOSE_W = 0.2, 0.05      # tuyau souple : rayon intérieur au repos, épaisseur du caoutchouc
 HOSE = []  # tuyau souple : objet, nb de sommets autour, hauteurs des anneaux
 PIPE_R = 0.26                   # rayon intérieur des tuyaux de verre (tuyaux / spirale)
@@ -219,6 +221,8 @@ def set_game(game):
     elif game == "tamis":  # passoire : la pâte ressort en dizaines de spaghettis
         PLANE, GAP = STAR_TOP, SIEVE_R
     elif game == "fil":  # fil d'or tendu : dure, l'objet repose dessus ; molle, le fil le tranche en deux moitiés
+        PLANE, GAP = STAR_TOP, SIEVE_R
+    elif game == "croix":  # deux fils d'or croisés : molle, la pâte est tranchée en quatre quartiers qui s'ouvrent
         PLANE, GAP = STAR_TOP, SIEVE_R
     elif game == "barreaux":  # barreaux dorés serrés : la pâte molle se divise en rubans qui passent entre eux
         PLANE, GAP = STAR_TOP, SIEVE_R
@@ -604,9 +608,9 @@ def deform(st):
             if GAME == "tamis":  # la partie passée est dans les spaghettis : on la cache dans la plaque
                 z[low] = PLANE - SIEVE_TH / 2
                 rad[low] = np.minimum(rad[low], R0)
-            if GAME in ("barreaux", "fil"):  # la partie passée est dans les rubans : aplatie entre les barreaux
-                z[low] = PLANE - (FIL_R if GAME == "fil" else BAR_R)
-                rad[low] = np.minimum(rad[low], 0.02 if GAME == "fil" else R0 * 0.9)
+            if GAME in ("barreaux", "fil", "croix"):  # la partie passée est dans les rubans : aplatie entre les barreaux
+                z[low] = PLANE - (BAR_R if GAME == "barreaux" else FIL_R)
+                rad[low] = np.minimum(rad[low], R0 * 0.9 if GAME == "barreaux" else 0.02)
             if GAME in ("tuyaux", "spirale", "escalier"):  # la partie passée est dans le boudin : cachée dans l'embouchure
                 z[low] = PLANE - 0.05
                 rad[low] = np.minimum(rad[low], GAP * 0.9)
@@ -623,7 +627,7 @@ def deform(st):
             qc = st["flat"] if f < 0.02 else 0.0
             z[up] = PLANE + Hu * np.clip((q - qc) / (1 - qc), 0, None)
             rad[up] = Ru * shape(q)
-        if 0.0 < f < 1.0 and GAME not in ("tube", "souple", "etoile", "coeur", "entonnoir", "tamis", "barreaux", "fil", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
+        if 0.0 < f < 1.0 and GAME not in ("tube", "souple", "etoile", "coeur", "entonnoir", "tamis", "barreaux", "fil", "croix", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier"):  # col de pâte entre les scies
             rad = np.maximum(rad, GAP * np.exp(-((z - PLANE) / 0.12) ** 2))
             rad = np.where(np.abs(z - PLANE) < 0.05, np.minimum(rad, GAP), rad)
         z = z if Vl > 0 else z
@@ -925,6 +929,21 @@ def build_scene(color, res, samples):
             bpy.context.object.data.materials.append(gold)
             bpy.ops.object.shade_smooth()
             bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.13, location=(0, side * 1.17, STAR_TOP + 0.18))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+    if GAME == "croix":  # deux fils d'or croisés en X entre quatre colonnes chromées coiffées de boules dorées
+        for k, ang in enumerate((math.pi / 4, -math.pi / 4)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=24, radius=FIL_R, depth=2.6,
+                                                location=(0, 0, STAR_TOP - FIL_R - 2 * FIL_R * k),
+                                                rotation=(math.pi / 2, 0, ang))
+            bpy.context.object.data.materials.append(gold)
+            bpy.ops.object.shade_smooth()
+        for ang in (math.pi / 4, 3 * math.pi / 4, 5 * math.pi / 4, 7 * math.pi / 4):
+            cx, cy = 1.3 * math.cos(ang), 1.3 * math.sin(ang)
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=0.08, depth=STAR_TOP + 0.1, location=(cx, cy, (STAR_TOP + 0.1) / 2))
+            bpy.context.object.data.materials.append(chrome)
+            bpy.ops.object.shade_smooth()
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=16, radius=0.13, location=(cx, cy, STAR_TOP + 0.18))
             bpy.context.object.data.materials.append(gold)
             bpy.ops.object.shade_smooth()
     if GAME == "barreaux":  # rangée de barreaux dorés serrés, sur un cadre doré porté par 4 colonnes
@@ -1547,6 +1566,18 @@ def build_scene(color, res, samples):
                 bpy.context.view_layer.objects.active = o
                 bpy.ops.object.shade_smooth()
             RIBBONS.append((cyl, tip, b, sy))
+    QUARTERS.clear()
+    if GAME == "croix":  # un quartier par secteur entre les fils : cylindre + bout arrondi, même matière que l'objet
+        for qx, qy in ((1, 0), (0, 1), (-1, 0), (0, -1)):
+            bpy.ops.mesh.primitive_cylinder_add(vertices=32, radius=1, depth=1)
+            cyl = bpy.context.object
+            bpy.ops.mesh.primitive_uv_sphere_add(segments=32, ring_count=12, radius=1)
+            tip = bpy.context.object
+            for o in (cyl, tip):
+                o.data.materials.append(m)
+                bpy.context.view_layer.objects.active = o
+                bpy.ops.object.shade_smooth()
+            QUARTERS.append((cyl, tip, qx, qy))
     WORM.clear()
     if GAME in ("tuyaux", "spirale", "escalier"):  # boudin : anneaux (bout arrondi, corps, bout arrondi) + 2 pôles
         nw, kc, mb = 24, 8, 220
@@ -1609,12 +1640,12 @@ def build_scene(color, res, samples):
                                ((0, 4, 6), 600, 4, (math.radians(-40), 0, 0))]:
         bpy.ops.object.light_add(type="AREA", location=loc, rotation=rot)
         bpy.context.object.data.energy, bpy.context.object.data.size = en, size
-    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis", "barreaux") else (-3.6, -7.4, 4.6) if GAME == "fil" else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 4.9) if GAME == "pics" else (0, -7.4, 5.6) if GAME == "anneau" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
+    bpy.ops.object.camera_add(location=(0, -8.2, 4.6) if GAME in ("etoile", "tamis", "barreaux") else (-3.6, -7.4, 4.6) if GAME == "fil" else (0, -7.6, 5.4) if GAME == "croix" else (0, -7.0, 6.0) if GAME == "coeur" else (0, -8.4, 5.0) if GAME == "entonnoir" else (0, -7.6, 4.9) if GAME == "pics" else (0, -7.4, 5.6) if GAME == "anneau" else (0, -7.6, 5.2) if GAME == "trampoline" else (0, -8.6, 4.4) if GAME in ("presse", "verre", "sablier") else
                               (0, -7.1, 3.9) if GAME in ("tuyaux", "spirale", "escalier") else (0, -8.2, 3.1))
     camo = bpy.context.object
     sc.camera = camo
     camo.data.lens = 40
-    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.7 if GAME == "anneau" else 1.75 if GAME in ("tube", "souple", "engrenages", "rouleaux", "etoile", "coeur", "tamis", "barreaux", "fil") else 1.45))
+    target = Vector((0, 0, 2.25 if GAME in ("tuyaux", "spirale", "escalier") else 2.7 if GAME == "presse" else 2.85 if GAME == "verre" else 2.8 if GAME == "sablier" else 1.85 if GAME == "trampoline" else 2.05 if GAME == "coeur" else 2.15 if GAME == "entonnoir" else 1.75 if GAME == "pics" else 1.7 if GAME == "anneau" else 1.75 if GAME in ("tube", "souple", "engrenages", "rouleaux", "etoile", "coeur", "tamis", "barreaux", "fil", "croix") else 1.45))
     if GAME == "catapulte":  # cadrage décalé pour voir la bascule et toute la hauteur du tube
         camo.location = (0.25, -8.6, 3.0)
         target = Vector((0.25, 0, 2.4))
@@ -1689,6 +1720,25 @@ def render_frame(cap, blades, s, t, gt, path):
                 tip.scale = (ra, b * w, min(b, 0.1 if GAME != "fil" else 0.2))
                 tip.location = p0 + d * L
                 tip.rotation_euler = (0, -tilt, 0)
+    if QUARTERS:  # quatre quartiers qui descendent en s'ouvrant comme une fleur
+        f = 0.0 if (st["free"] or not st["hit"]) else st["f"]
+        top = PLANE - 4 * FIL_R
+        for cyl, tip, qx, qy in QUARTERS:
+            L = min(f * VOL / (4 * math.pi * CROIX_A ** 2), top - 0.25)
+            vis = L > 0.01
+            cyl.hide_render = tip.hide_render = not vis
+            if vis:
+                tilt = 0.22 * min(1.0, L / 0.7) + 0.04 * math.sin(4.0 * t + 3 * qx + 5 * qy) * min(1.0, L)
+                d = Vector((math.sin(tilt) * qx, math.sin(tilt) * qy, -math.cos(tilt)))
+                p0 = Vector((CROIX_Q * qx, CROIX_Q * qy, top - st["drop"]))
+                w = 1.0 + 0.1 * math.sin(3.0 * t + 2 * qx + 3 * qy) * min(1.0, L)
+                q = (-d).to_track_quat("Z", "Y").to_euler()
+                cyl.scale = (CROIX_A * w, CROIX_A * w, L)
+                cyl.location = p0 + d * (L / 2)
+                cyl.rotation_euler = q
+                tip.scale = (CROIX_A * w, CROIX_A * w, CROIX_A)
+                tip.location = p0 + d * L
+                tip.rotation_euler = q
     if WORM:  # boudin dans le tuyau : longueur = volume passé / section du tuyau
         wo, nw, kc, mb = WORM[0]
         f = 0.0 if (st["free"] or not st["hit"]) else st["f"]
@@ -2004,7 +2054,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default="videos/softness/softness.mp4")
     ap.add_argument("--steps", default="0,20,50,75,100")
-    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux", "anneau", "barreaux", "souple", "fil"])
+    ap.add_argument("--game", default="scies", choices=["scies", "tube", "grille", "engrenages", "etoile", "tamis", "tuyaux", "spirale", "escalier", "presse", "verre", "sablier", "trampoline", "coeur", "entonnoir", "pics", "catapulte", "rouleaux", "anneau", "barreaux", "souple", "fil", "croix"])
     ap.add_argument("--objet", default="capsule", choices=["capsule", "bille"])
     ap.add_argument("--style", default=None, choices=["rose", "marbre"], help="défaut : marbre pour engrenages, sinon rose")
     ap.add_argument("--color", default="bleu")
