@@ -1,0 +1,454 @@
+{
+  "slug": "reves",
+  "brand": "M. GUSTAVE · LES RÊVES",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "On peut parler… à quelqu'un qui rêve ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "😴",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "rêve",
+          "text": "PENDANT QU'IL DORT ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "rêve"
+      ],
+      "punch": [
+        "rêve"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES RÊVES"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les rêves…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "😴",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : quand tu rêves, ton cerveau paralyse presque tous tes muscles…",
+        "pour t'empêcher de faire tes rêves en vrai !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "rêves",
+          "emoji": "😴",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "cerveau",
+          "emoji": "🧠",
+          "x": 780,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "paralyse",
+          "text": "CORPS PARALYSÉ",
+          "x": 540,
+          "y": 800,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "vrai"
+      ],
+      "react": [
+        "vrai"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : les personnes aveugles de naissance ne voient pas d'images dans leurs rêves…",
+        "elles rêvent en sons, en odeurs et au toucher !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "aveugles",
+          "emoji": "🦯",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "sons",
+          "emoji": "👂",
+          "x": 780,
+          "y": 540,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "odeurs",
+          "emoji": "👃",
+          "x": 540,
+          "y": 800,
+          "size": 180,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "emoji",
+          "at": "toucher",
+          "emoji": "✋",
+          "x": 800,
+          "y": 820,
+          "size": 180,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "sons"
+      ],
+      "react": [
+        "toucher"
+      ],
+      "points": []
+    },
+    {
+      "bg": "classroom",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : ceux qui ont grandi avec la télé en noir et blanc…",
+        "rêvent beaucoup plus souvent en noir et blanc que les jeunes !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "télé",
+          "emoji": "📺",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "jeunes",
+          "text": "⚫ NOIR & BLANC ⚪",
+          "x": 540,
+          "y": 800,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": 3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "jeunes"
+      ],
+      "react": [
+        "jeunes"
+      ],
+      "points": []
+    },
+    {
+      "bg": "lab",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : en 2021, des chercheurs ont posé des calculs à des gens… en plein rêve !",
+        "Et certains ont répondu juste, avec leurs yeux, sans se réveiller !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "chercheurs",
+          "emoji": "🔬",
+          "x": 300,
+          "y": 560,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "calculs",
+          "text": "8 − 6 = ?",
+          "x": 760,
+          "y": 560,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 76,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "yeux",
+          "emoji": "👀",
+          "x": 300,
+          "y": 820,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "réveiller",
+          "text": "RÉPONSE : 2 😱",
+          "x": 620,
+          "y": 840,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "yeux"
+      ],
+      "react": [
+        "yeux"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "😴 On peut parler… à quelqu'un qui rêve 🤯\n\n1️⃣ Quand tu rêves, ton cerveau paralyse tes muscles 🧠\n2️⃣ Les aveugles de naissance rêvent en sons, odeurs et toucher 👂\n3️⃣ Ceux qui ont grandi avec la télé noir et blanc rêvent plus en noir et blanc 📺\n4️⃣ En 2021, des chercheurs ont posé des calculs à des rêveurs… qui ont répondu avec leurs yeux 👀\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#reves #sommeil #cerveau #psychologie #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
