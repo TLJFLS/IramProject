@@ -83,7 +83,11 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   (idée du 20/12, inspiration : boucles géométriques « Fibonacci » satisfying, TurboSquid).
 - [x] **double fil** (fait 21/12, jeu `croix`) : deux fils d'or croisés en X au-dessus du trou ; molle, la pâte est tranchée en quatre quartiers
   qui s'ouvrent comme une fleur (déclinaison de `fil`, idée du 20/12).
-- [ ] **guillotine douce** : une lame dorée tombe d'en haut sur l'objet posé ; dur, la lame rebondit ; mou, elle le
+- [x] **guillotine douce** (fait 22/12 en version « lame » : la lame est fixe, tranchant vers le haut, jeu `lame`) : une lame dorée tombe d'en haut sur l'objet posé ; dur, la lame rebondit ; mou, elle le
   traverse et les deux moitiés s'écartent en tremblant (inspiration : « soft golden cube getting crushed », 80.lv).
 - [ ] **cube de gelée** : l'objet devient un cube translucide qui tremble sous une presse à grille ; mou, il ressort
   en petits cubes (inspiration : « Soft body jelly animation », Blendswap).
+- [ ] **hachoir à ressort** : un couperet doré monté sur ressort frappe l'objet posé ; dur, il rebondit en vibrant ;
+  mou, il le coupe en tranches régulières (inspiration : boucles ASMR « kinetic sand cutting », très vues sur TikTok).
+- [ ] **lame tournante** : la lame `lame` tourne lentement comme une aiguille ; l'objet mou est tranché en spirale
+  (déclinaison de `lame`, idée du 22/12).

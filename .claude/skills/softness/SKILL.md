@@ -112,6 +112,8 @@ Jeux ajoutés :
   image son rayon suit le profil de la pâte (`HOSE`, max par anneau interpolé + lèvre évasée), puis revient au repos.
 - `fil` (20/12) : un fil d'or tendu entre deux colonnes chromées au-dessus du trou (caméra de biais pour voir le fil) ;
   dure, l'objet repose en équilibre sur le fil ; molle, le fil le tranche en deux moitiés qui s'écartent et tombent dans le trou.
+- `lame` (22/12) : une grande lame dorée posée debout sur le socle, tranchant chromé vers le haut, au-dessus du trou ;
+  dure, l'objet repose en équilibre sur le tranchant ; molle, il est coupé en deux moitiés qui glissent de chaque côté de la lame.
 - `croix` (21/12) : deux fils d'or croisés en X entre quatre colonnes chromées au-dessus du trou ; dure, l'objet repose
   sur la croix ; molle, les fils le tranchent en quatre quartiers qui descendent en s'ouvrant comme une fleur et forment un trèfle dans le trou.
 
