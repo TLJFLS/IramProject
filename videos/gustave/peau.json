@@ -8,7 +8,7 @@
       "pad": 0.15,
       "lines": [
         {
-          "say": "Cet animal a les mêmes empreintes… que toi ! 🤯",
+          "say": "Le koala a… tes empreintes ! 🤯",
           "pitch": "+12Hz",
           "rate": "+10%"
         }
@@ -34,7 +34,7 @@
         {
           "type": "sticker",
           "at": "empreintes",
-          "text": "LES MÊMES ?!",
+          "text": "TES EMPREINTES ?!",
           "x": 540,
           "y": 900,
           "color": "#ffffff",
@@ -440,5 +440,5 @@
       ]
     }
   ],
-  "caption": "🐨 Cet animal a les mêmes empreintes… que toi 🤯\n\n1️⃣ Ta peau est ton plus grand organe : ≈ 2 m² 🧍\n2️⃣ Tu perds environ 30 000 cellules de peau par minute ✨\n3️⃣ La chair de poule vient de nos ancêtres poilus 🥶\n4️⃣ Le koala a des empreintes digitales presque identiques aux nôtres ☝️\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#peau #corpshumain #koala #empreintes #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+  "caption": "🐨 Le koala a… tes empreintes 🤯\n\n1️⃣ Ta peau est ton plus grand organe : ≈ 2 m² 🧍\n2️⃣ Tu perds environ 30 000 cellules de peau par minute ✨\n3️⃣ La chair de poule vient de nos ancêtres poilus 🥶\n4️⃣ Le koala a des empreintes digitales presque identiques aux nôtres ☝️\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#peau #corpshumain #koala #empreintes #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
 }

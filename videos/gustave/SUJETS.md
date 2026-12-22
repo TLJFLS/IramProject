@@ -30,13 +30,16 @@ Ne jamais refaire un sujet déjà fait. Sujets variés qui font réagir (pas de 
 | 21/12 | Les requins (v2) | requins-v2 | non |
 | 21/12 | Les rêves | reves | non |
 | 21/12 | Paris | paris | non |
+| 22/12 | Les dauphins | dauphins | non |
+| 22/12 | La peau | peau | non |
+| 22/12 | Le sucre | sucre | non |
 
 Anciens (v1, à ne pas refaire tels quels) : requins, bananes, café, cerveau, chats, chocolat, miel, pieuvres, pizza,
 pyramides, volcans.
 
 ## Idées à piocher
 les noix de cajou toxiques dans leur coque · le pamplemousse et les médicaments
-- les chats (v2) · les dauphins
-- la peau · le cerveau (v2)
-- Le chocolat (v2) · le café (v2) · le sucre · le sel · le McDo
+- les chats (v2)
+- le cerveau (v2)
+- Le chocolat (v2) · le café (v2) · le sel · le McDo
 - Les volcans (v2) · les océans
