@@ -1,52 +1,444 @@
 {
   "slug": "chats",
-  "theme": "les chats",
-  "title": "3 FAITS FOUS SUR LES CHATS 🐱",
-  "intro": {
-    "board": "LES CHATS",
-    "board_sub": "3 faits fous",
-    "emoji": "🐱",
-    "say": [
-      "Ton chat ne sent pas le goût du sucre 🤯",
-      "C'est Mr. Gustave, 3 faits fous !"
-    ]
-  },
-  "facts": [
+  "brand": "M. GUSTAVE · LES CHATS",
+  "scenes": [
     {
-      "title": "Zéro sucré",
-      "emoji": "🍬",
-      "key": "pas de goût sucré",
-      "say": [
-        "Numéro 1 : les chats n'ont pas de récepteur",
-        "pour le goût sucré !"
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Ton chat ne miaule… que pour toi ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🐱",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "toi",
+          "text": "QUE POUR TOI ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "toi"
+      ],
+      "punch": [
+        "toi"
       ]
     },
     {
-      "title": "Gros dormeurs",
-      "emoji": "😴",
-      "key": "12 à 16 h par jour",
-      "say": [
-        "Numéro 2 : un chat dort",
-        "entre 12 et 16 heures par jour !"
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES CHATS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les chats…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🐱",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
       ]
     },
     {
-      "title": "Miaou",
-      "emoji": "🗣️",
-      "key": "miaou = pour toi",
-      "say": [
-        "Numéro 3 : les chats adultes miaulent",
-        "surtout pour parler aux humains !"
+      "bg": "classroom",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : entre adultes, les chats ne miaulent presque jamais…",
+        "le miaou, c'est surtout pour parler aux humains !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "chats",
+          "emoji": "🐱",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "jamais",
+          "emoji": "🙊",
+          "x": 780,
+          "y": 560,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "humains",
+          "text": "MIAOU = POUR TOI 🫵",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 60,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "humains"
+      ],
+      "react": [
+        "humains"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : un chat dort environ deux tiers de sa vie…",
+        "jusqu'à seize heures par jour !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "dort",
+          "emoji": "😴",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "tiers",
+          "text": "2/3 DE SA VIE",
+          "x": 760,
+          "y": 560,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "seize",
+          "text": "16 H / JOUR",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 72,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "seize"
+      ],
+      "react": [
+        "seize"
+      ],
+      "points": []
+    },
+    {
+      "bg": "market",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : les chats ne sentent pas le goût sucré…",
+        "à cause d'un gène cassé !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "sucré",
+          "emoji": "🍭",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "goût",
+          "text": "GOÛT SUCRÉ ❌",
+          "x": 760,
+          "y": 560,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "gène",
+          "emoji": "🧬",
+          "x": 540,
+          "y": 820,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "gène"
+      ],
+      "react": [
+        "gène"
+      ],
+      "points": []
+    },
+    {
+      "bg": "space",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : en 1963, la France a envoyé un chat dans l'espace…",
+        "Félicette, une chatte errante de Paris ! Et elle est revenue vivante."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "espace",
+          "emoji": "🚀",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "Félicette",
+          "emoji": "🐈",
+          "x": 780,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "vivante",
+          "text": "CHATSTRONAUTE 🇫🇷😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 60,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "vivante"
+      ],
+      "react": [
+        "vivante"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
       ]
     }
   ],
-  "outro": {
-    "board": "Like si t'en savais aucun !",
-    "emoji": "👍",
-    "say": [
-      "Like si t'en savais aucun ! 👍"
-    ]
-  },
-  "music": false,
-  "caption": "🐱 Ton chat ne sent pas le goût du sucre !\n\n1️⃣ Aucun récepteur pour le goût sucré 🍬\n2️⃣ Il dort entre 12 et 16 heures par jour 😴\n3️⃣ Les chats adultes miaulent surtout pour les humains 🗣️\n\nLequel t'a le plus choqué ? 1, 2 ou 3 ? 👇\nAbonne-toi pour un fait fou chaque jour avec Mr. Gustave 🤓\n\n#chat #chats #animaux #science #lesaviezvous #apprendresurtiktok #culturegenerale #education #fyp #pourtoi"
+  "caption": "🐱 Ton chat ne miaule… que pour toi 🤯\n\n1️⃣ Entre adultes, les chats ne miaulent presque jamais 🙊\n2️⃣ Un chat dort environ 2/3 de sa vie 😴\n3️⃣ Les chats ne sentent pas le goût sucré 🍭\n4️⃣ En 1963, la France a envoyé une chatte dans l'espace : Félicette 🚀\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#chat #chats #felicette #animaux #espace #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
 }
