@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12), fil (20/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12), fil (20/12), croix (21/12), lame (22/12), slalom (23/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -78,7 +78,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   Factory », pack Satisfying Looping Animation, Superhive Market).
 - [ ] **lampe à lave** : l'objet tombe dans une colonne de verre remplie d'huile ; dur, il reste au fond ; mou, il se
   déforme en grosses gouttes qui montent et redescendent lentement (inspiration : loop « Lava Lamp », même pack).
-- [ ] **planche de Galton** : l'objet tombe sur une planche verticale de chevilles dorées en quinconce ; dur, il rebondit
+- [x] (fait 23/12 : `slalom`) **planche de Galton** : l'objet tombe sur une planche verticale de chevilles dorées en quinconce ; dur, il rebondit
   de cheville en cheville comme au flipper ; mou, il s'enroule autour de chaque cheville et coule lentement jusqu'au trou
   (idée du 20/12, inspiration : boucles géométriques « Fibonacci » satisfying, TurboSquid).
 - [x] **double fil** (fait 21/12, jeu `croix`) : deux fils d'or croisés en X au-dessus du trou ; molle, la pâte est tranchée en quatre quartiers
@@ -91,3 +91,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   mou, il le coupe en tranches régulières (inspiration : boucles ASMR « kinetic sand cutting », très vues sur TikTok).
 - [ ] **lame tournante** : la lame `lame` tourne lentement comme une aiguille ; l'objet mou est tranché en spirale
   (déclinaison de `lame`, idée du 22/12).
+
+### 23/12
+- [ ] **fracture** : inversion du principe — dur, l'objet se fend en éclats de verre sur un piquet doré ; mou, il s'enroule autour sans casser. (Inspiration : OmniBody, SIGGRAPH 2026, soft body qui se coupe/se brise en temps réel — 80.lv)
+- [ ] **chenille gummy** : l'objet mou rampe en ondulant sous une arche basse dorée ; dur, il reste coincé devant. (Inspiration : squishy simulations type « gummy caterpillars », MIT/SIGGRAPH)

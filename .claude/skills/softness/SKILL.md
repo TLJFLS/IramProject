@@ -149,3 +149,6 @@ Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description ty
 - `anneau` (17/12) : anneau doré épais (perles chromées qui tournent) tenu par deux bras sur deux colonnes chromées,
   au-dessus du socle ; dure, l'objet reste posé sur l'anneau ; molle, il s'étrangle en sablier à travers et tombe dans
   le trou. Même moteur de passage que `scies` (PLANE = ANN_Z, GAP = ANN_GAP), caméra plus haute pour voir dans l'anneau.
+- `slalom` (23/12) : planche de Galton (fond de marbre blanc, piquets dorés en quinconce) sous l'embouchure ;
+  la pâte sort en boudin qui serpente entre 3 piquets (droite, gauche, droite) et, à 100 %, plonge dans le trou.
+  Chemin dans `build_path()`, `PATH["stop"]` arrête le bout avant la chute finale aux paliers < 100 %.
