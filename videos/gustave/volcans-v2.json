@@ -1,0 +1,443 @@
+{
+  "slug": "volcans-v2",
+  "brand": "M. GUSTAVE · LES VOLCANS",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Un volcan est né… dans un champ de maïs ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "🌋",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "maïs",
+          "text": "DANS UN CHAMP ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "maïs"
+      ],
+      "punch": [
+        "maïs"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LES VOLCANS"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur les volcans…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "🌋",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "space",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : le plus grand volcan connu est sur Mars…",
+        "Olympus Mons, environ deux fois et demie la hauteur de l'Everest !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Mars",
+          "emoji": "🔴",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "Olympus",
+          "emoji": "🌋",
+          "x": 780,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "Everest",
+          "text": "≈ 2,5 × EVEREST",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 64,
+          "rot": -3,
+          "sfx": "ding"
+        }
+      ],
+      "punch": [
+        "Everest"
+      ],
+      "react": [
+        "Everest"
+      ],
+      "points": []
+    },
+    {
+      "bg": "ice",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : en 1815, le volcan Tambora a explosé en Indonésie…",
+        "et l'année suivante, l'Europe n'a pas eu d'été !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "explosé",
+          "emoji": "💥",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "été",
+          "text": "1816 : PAS D'ÉTÉ ❄️",
+          "x": 760,
+          "y": 580,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 50,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "Europe",
+          "emoji": "🥶",
+          "x": 540,
+          "y": 820,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "été"
+      ],
+      "react": [
+        "été"
+      ],
+      "points": []
+    },
+    {
+      "bg": "night",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : pendant certaines éruptions, des éclairs…",
+        "jaillissent en plein dans le nuage de cendres !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "éruptions",
+          "emoji": "🌋",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "éclairs",
+          "emoji": "⚡",
+          "x": 780,
+          "y": 640,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "cendres",
+          "text": "ORAGE VOLCANIQUE",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 58,
+          "rot": -3,
+          "sfx": "ding"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "cendres"
+      ],
+      "react": [
+        "cendres"
+      ],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : en 1943 au Mexique, un paysan a vu la terre s'ouvrir dans son champ de maïs…",
+        "un volcan est né sous ses yeux, et il a grandi jusqu'à plus de quatre cents mètres !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "maïs",
+          "emoji": "🌽",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "volcan",
+          "emoji": "🌋",
+          "x": 780,
+          "y": 560,
+          "size": 240,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "mètres",
+          "text": "+ DE 400 m 😱",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 70,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "mètres"
+      ],
+      "react": [
+        "mètres"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "🌋 Un volcan est né… dans un champ de maïs 🤯\n\n1️⃣ Le plus grand volcan connu est sur Mars : ≈ 2,5 fois l'Everest 🔴\n2️⃣ En 1815, le Tambora a privé l'Europe d'été en 1816 ❄️\n3️⃣ Des éclairs jaillissent parfois dans les nuages de cendres ⚡\n4️⃣ En 1943, le Paricutin est né dans un champ de maïs au Mexique et a dépassé 400 m 🌽\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#volcan #volcans #mars #mexique #nature #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
