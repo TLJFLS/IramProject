@@ -4,7 +4,7 @@ Alimenté chaque jour par la tâche créative (recherche web + imagination). Une
 progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son nom dans `softness.py`).
 
 ## Faits
-- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12), fil (20/12), croix (21/12), lame (22/12), slalom (23/12)
+- [x] scies, tube, grille, engrenages, etoile (22/11), tamis (29/11), tuyaux (05/12), spirale (05/12), escalier (06/12), presse (09/12), verre (10/12), sablier (11/12), trampoline (12/12), coeur (13/12), entonnoir (14/12), pics (15/12), catapulte (15/12), rouleaux (16/12), anneau (17/12), barreaux (18/12), souple (19/12), fil (20/12), croix (21/12), lame (22/12), slalom (23/12), sapin (24/12)
 
 ## À faire
 - [x] **catapulte** (fait 15/12, idée de l'utilisateur) : l'objet tombe sur un bouton/levier relié à un ressort
@@ -95,3 +95,8 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 ### 23/12
 - [ ] **fracture** : inversion du principe — dur, l'objet se fend en éclats de verre sur un piquet doré ; mou, il s'enroule autour sans casser. (Inspiration : OmniBody, SIGGRAPH 2026, soft body qui se coupe/se brise en temps réel — 80.lv)
 - [ ] **chenille gummy** : l'objet mou rampe en ondulant sous une arche basse dorée ; dur, il reste coincé devant. (Inspiration : squishy simulations type « gummy caterpillars », MIT/SIGGRAPH)
+
+### 24/12
+- [x] (fait 24/12 : `sapin`) **guirlande** : la pâte molle s'enroule en guirlande autour d'un sapin de Noël avant de tomber dans le trou. (Inspiration : guirlandes procédurales des animations de Noël 3D — 80.lv, « festive animation with a naughty dog »)
+- [ ] **boule de Noël** : une boule de verre suspendue, percée en bas ; dure, l'objet rebondit sur le crochet ; mou, il coule dans la boule et la remplit de neige colorée. (Inspiration : loops de boules de Noël qui se balancent — Motion Array)
+- [ ] **cheminée** : l'objet descend par une cheminée de briques étroite ; dur, il reste coincé dans le conduit ; mou, il glisse jusqu'à l'âtre doré. (Idée de saison)

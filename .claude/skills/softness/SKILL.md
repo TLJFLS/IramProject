@@ -152,3 +152,5 @@ Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description ty
 - `slalom` (23/12) : planche de Galton (fond de marbre blanc, piquets dorés en quinconce) sous l'embouchure ;
   la pâte sort en boudin qui serpente entre 3 piquets (droite, gauche, droite) et, à 100 %, plonge dans le trou.
   Chemin dans `build_path()`, `PATH["stop"]` arrête le bout avant la chute finale aux paliers < 100 %.
+- `sapin` (24/12) : sapin vert flottant décoré de boules rouges et dorées sous l'embouchure ; la pâte sort en guirlande
+  fine (`PIPE_R` = 0,17 pour ce jeu) qui fait 2 tours du sapin en descendant, puis passe dessous et, à 100 %, plonge dans le trou.
