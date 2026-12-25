@@ -39,10 +39,13 @@ Ne jamais refaire un sujet déjà fait. Sujets variés qui font réagir (pas de 
 | 24/12 | Noël | noel | non |
 | 24/12 | Le cerveau (v2) | cerveau-v2 | non |
 | 24/12 | Les volcans (v2) | volcans-v2 | non |
+| 25/12 | Le café (v2) | cafe-v2 | non |
+| 25/12 | Les pandas | pandas | non |
+| 25/12 | La Lune | lune | non |
 
 Anciens (v1, à ne pas refaire tels quels) : requins, bananes, café, cerveau, chats, chocolat, miel, pieuvres, pizza,
 pyramides, volcans.
 
 ## Idées à piocher
 les noix de cajou toxiques dans leur coque · le pamplemousse et les médicaments
-- le café (v2) · le sel · le McDo
+- le sel · le McDo
