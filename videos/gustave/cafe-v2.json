@@ -1,0 +1,444 @@
+{
+  "slug": "cafe-v2",
+  "brand": "M. GUSTAVE · LE CAFÉ",
+  "scenes": [
+    {
+      "bg": "burst",
+      "lead": 0.05,
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Le café le plus cher du monde… sort des fesses d'un animal ! 🤯",
+          "pitch": "+12Hz",
+          "rate": "+10%"
+        }
+      ],
+      "gustave": {
+        "x": 700,
+        "y": 1560,
+        "scale": 1.25,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": 0.0,
+          "emoji": "☕",
+          "x": 540,
+          "y": 560,
+          "size": 430,
+          "anim": "pop",
+          "float": true,
+          "sfx": "scratch"
+        },
+        {
+          "type": "sticker",
+          "at": "animal",
+          "text": "DES FESSES ?!",
+          "x": 540,
+          "y": 900,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 66,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "react": [
+        "animal"
+      ],
+      "punch": [
+        "animal"
+      ]
+    },
+    {
+      "bg": "classroom",
+      "bg_args": {
+        "title": "LE CAFÉ"
+      },
+      "transition": "flash",
+      "pad": 0.15,
+      "lines": [
+        "C'est Mr. Gustave : 4 faits fous sur le café…",
+        {
+          "say": "et attention, le 4e va vous choquer !",
+          "pitch": "+8Hz"
+        }
+      ],
+      "gustave": {
+        "x": 690,
+        "y": 1600,
+        "scale": 1.15,
+        "enter": "none"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "4",
+          "text": "4 FAITS FOUS",
+          "x": 540,
+          "y": 520,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 80,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "attention",
+          "emoji": "☕",
+          "x": 250,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "choquer",
+          "emoji": "😱",
+          "x": 830,
+          "y": 790,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "choquer",
+          "text": "LE 4e VA VOUS CHOQUER",
+          "x": 540,
+          "y": 700,
+          "color": "#ff3d7f",
+          "fg": "#ffffff",
+          "size": 56,
+          "rot": 3
+        }
+      ],
+      "points": [
+        0.2
+      ],
+      "react": [
+        "choquer"
+      ]
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°1",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 1 : le grain de café n'est pas un grain…",
+        "c'est la graine d'un petit fruit rouge, la cerise de café !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "fruit",
+          "emoji": "🍒",
+          "x": 300,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "graine",
+          "text": "C'EST UNE GRAINE",
+          "x": 760,
+          "y": 580,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 50,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "sticker",
+          "at": "cerise",
+          "text": "CERISE DE CAFÉ 🍒",
+          "x": 540,
+          "y": 820,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 60,
+          "rot": -3,
+          "sfx": "pop"
+        }
+      ],
+      "punch": [
+        "cerise"
+      ],
+      "react": [
+        "cerise"
+      ],
+      "points": []
+    },
+    {
+      "bg": "desert",
+      "badge": "FAIT N°2",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 2 : en 1511, à La Mecque, le café a été interdit…",
+        "et des stocks de café ont été brûlés en public !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Mecque",
+          "emoji": "🕌",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "interdit",
+          "text": "INTERDIT ⛔",
+          "x": 760,
+          "y": 580,
+          "color": "#ffffff",
+          "fg": "#1a1a24",
+          "size": 62,
+          "rot": 4,
+          "sfx": "stamp"
+        },
+        {
+          "type": "emoji",
+          "at": "brûlés",
+          "emoji": "🔥",
+          "x": 540,
+          "y": 820,
+          "size": 210,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        }
+      ],
+      "punch": [
+        "brûlés"
+      ],
+      "react": [
+        "brûlés"
+      ],
+      "points": []
+    },
+    {
+      "bg": "classroom",
+      "badge": "FAIT N°3",
+      "pad": 0.15,
+      "lines": [
+        "Numéro 3 : selon son secrétaire, Beethoven comptait…",
+        "soixante grains de café pour chaque tasse !",
+        "Gustave a vérifié."
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "slide"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "Beethoven",
+          "emoji": "🎹",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "sticker",
+          "at": "soixante",
+          "text": "60 GRAINS",
+          "x": 760,
+          "y": 660,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 70,
+          "rot": 4,
+          "sfx": "ding"
+        },
+        {
+          "type": "emoji",
+          "at": "tasse",
+          "emoji": "☕",
+          "x": 540,
+          "y": 840,
+          "size": 200,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "stamp",
+          "at": "Gustave",
+          "text": "VÉRIFIÉ !",
+          "x": 780,
+          "y": 430,
+          "color": "#1f9a4a",
+          "size": 64,
+          "rot": -10,
+          "anim": "stamp",
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "soixante"
+      ],
+      "react": [
+        "soixante"
+      ],
+      "points": []
+    },
+    {
+      "bg": "jungle",
+      "badge": "FAIT N°4",
+      "pad": 0.15,
+      "lines": [
+        {
+          "say": "Accrochez vos lunettes !",
+          "pitch": "+10Hz"
+        },
+        "Numéro 4 : en Indonésie, le kopi luwak est fait avec des grains…",
+        "mangés puis rejetés dans le caca d'un petit animal, la civette !"
+      ],
+      "gustave": {
+        "x": 730,
+        "y": 1580,
+        "scale": 1.15,
+        "enter": "fall"
+      },
+      "elements": [
+        {
+          "type": "emoji",
+          "at": "lunettes",
+          "emoji": "👓",
+          "x": 540,
+          "y": 520,
+          "size": 220,
+          "anim": "pop",
+          "float": false,
+          "until": "Numéro",
+          "sfx": "drumroll"
+        },
+        {
+          "type": "emoji",
+          "at": "Indonésie",
+          "emoji": "🇮🇩",
+          "x": 300,
+          "y": 560,
+          "size": 220,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "civette",
+          "emoji": "🦝",
+          "x": 780,
+          "y": 560,
+          "size": 230,
+          "anim": "pop",
+          "float": true,
+          "sfx": "boing"
+        },
+        {
+          "type": "sticker",
+          "at": "civette",
+          "text": "CAFÉ AU CACA 💩",
+          "x": 540,
+          "y": 820,
+          "color": "#e8332a",
+          "fg": "#ffffff",
+          "size": 66,
+          "rot": -3,
+          "sfx": "stamp"
+        }
+      ],
+      "punch": [
+        "civette"
+      ],
+      "react": [
+        "civette"
+      ],
+      "points": []
+    },
+    {
+      "bg": "burst",
+      "bg_args": {
+        "c1": [
+          120,
+          220,
+          140
+        ],
+        "c2": [
+          70,
+          180,
+          100
+        ]
+      },
+      "transition": "flash",
+      "pad": 0.5,
+      "lines": [
+        "Et ça, on ne vous l'apprend pas à l'école !",
+        "Lequel t'a le plus choqué ? Dis-le en commentaire !"
+      ],
+      "gustave": {
+        "x": 640,
+        "y": 1560,
+        "scale": 1.3,
+        "enter": "jump"
+      },
+      "elements": [
+        {
+          "type": "sticker",
+          "at": "choqué",
+          "text": "1, 2, 3 ou 4 ? 👇",
+          "x": 540,
+          "y": 600,
+          "color": "#ffd23c",
+          "fg": "#1a1a24",
+          "size": 84,
+          "rot": -3,
+          "sfx": "pop"
+        },
+        {
+          "type": "emoji",
+          "at": "commentaire",
+          "emoji": "💬",
+          "x": 820,
+          "y": 820,
+          "size": 190,
+          "anim": "pop",
+          "float": true,
+          "sfx": "pop"
+        }
+      ]
+    }
+  ],
+  "caption": "☕ Le café le plus cher du monde… sort des fesses d'un animal 🤯\n\n1️⃣ Le grain de café est la graine d'un fruit : la cerise de café 🍒\n2️⃣ En 1511, le café a été interdit à La Mecque 🔥\n3️⃣ Beethoven comptait 60 grains par tasse (selon son secrétaire) 🎹\n4️⃣ Le kopi luwak est fait avec des grains passés par le caca d'une civette 💩\n\nLequel t'a le plus choqué ? 1, 2, 3 ou 4 ? 👇\nAbonne-toi pour plus de faits fous avec M. Gustave 🤓\n\n#cafe #coffee #beethoven #kopiluwak #histoire #lesaviezvous #culturegenerale #apprendresurtiktok #science #fyp #pourtoi"
+}
