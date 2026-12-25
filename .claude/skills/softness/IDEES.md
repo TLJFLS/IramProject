@@ -73,7 +73,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
   qui comparent objets durs et mous).
 - [ ] **bouteille** : bouteille de verre couchée au goulot étroit ; dur, l'objet rebondit sur le goulot ; mou, il s'étire,
   entre dans la bouteille et la remplit (inspiration : clips Snapchat « softness simulation », sphère transparente contre obstacles).
-- [ ] **saucisses** : l'objet tombe dans une petite machine dorée qui le coupe en tronçons réguliers au fur et à mesure
+- [x] (fait 25/12 : `saucisses`) **saucisses** : l'objet tombe dans une petite machine dorée qui le coupe en tronçons réguliers au fur et à mesure
   qu'il passe ; dur, il bloque à l'entrée ; mou, il ressort en chapelet de petites boules (inspiration : loop « Hot Dog
   Factory », pack Satisfying Looping Animation, Superhive Market).
 - [ ] **lampe à lave** : l'objet tombe dans une colonne de verre remplie d'huile ; dur, il reste au fond ; mou, il se
@@ -100,3 +100,7 @@ progression claire de 0 à 100 %. Cocher `[x]` quand le jeu est fait (avec son n
 - [x] (fait 24/12 : `sapin`) **guirlande** : la pâte molle s'enroule en guirlande autour d'un sapin de Noël avant de tomber dans le trou. (Inspiration : guirlandes procédurales des animations de Noël 3D — 80.lv, « festive animation with a naughty dog »)
 - [ ] **boule de Noël** : une boule de verre suspendue, percée en bas ; dure, l'objet rebondit sur le crochet ; mou, il coule dans la boule et la remplit de neige colorée. (Inspiration : loops de boules de Noël qui se balancent — Motion Array)
 - [ ] **cheminée** : l'objet descend par une cheminée de briques étroite ; dur, il reste coincé dans le conduit ; mou, il glisse jusqu'à l'âtre doré. (Idée de saison)
+
+### 25/12
+- [ ] **cloche dorée** : l'objet tombe sur une grande cloche dorée retournée ; dur, il rebondit avec un « DING » ; mou, il nappe la cloche et glisse sur ses flancs jusqu'au trou. (Inspiration : série « weirdly satisfying » de Blender, épisode à la cloche dorée — 80.lv)
+- [ ] **fondue** : l'objet se pose sur une plaque dorée chauffée (lueur orange) ; dur, il reste intact ; mou, il fond, devient liquide et coule par une rigole jusqu'au trou. (Inspiration : « State Change : Soft-Body → Liquid », Vimeo)

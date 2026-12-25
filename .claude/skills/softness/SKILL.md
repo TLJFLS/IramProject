@@ -154,3 +154,8 @@ Format vertical 9:16 compatible Reels Facebook / TikTok / Shorts. Description ty
   Chemin dans `build_path()`, `PATH["stop"]` arrête le bout avant la chute finale aux paliers < 100 %.
 - `sapin` (24/12) : sapin vert flottant décoré de boules rouges et dorées sous l'embouchure ; la pâte sort en guirlande
   fine (`PIPE_R` = 0,17 pour ce jeu) qui fait 2 tours du sapin en descendant, puis passe dessous et, à 100 %, plonge dans le trou.
+
+
+- `saucisses` (25/12) : machine à saucisses (caisson émail rouge, liserés et manivelle dorés) sous l'embouchure ; la pâte
+  ressort du caisson en chapelet de boules (rayon du boudin pincé tous les `SAU_P`) qui file dans un tuyau de verre en
+  S ; à 100 % tout le chapelet plonge dans le trou. Paliers avancés car le début du boudin est caché dans le caisson.
